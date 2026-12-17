@@ -1,0 +1,2851 @@
+{
+ "versao": 1,
+ "observacao": "Tabelas de bitolas do Peso de metal. Medidas em mm; kgM é o kg/m de catálogo para aço carbono (quando existe, vale mais que a geometria). Para editar, mantenha o mesmo formato.",
+ "tabelas": [
+  {
+   "perfil": "barra_redonda",
+   "fonte": "Bitolas comerciais em polegada (mercado brasileiro). kg/m calculado pela geometria da seção.",
+   "bitolas": [
+    {
+     "nome": "1/4\" (6,35 mm)",
+     "medidas": {
+      "d": 6.35
+     }
+    },
+    {
+     "nome": "5/16\" (7,94 mm)",
+     "medidas": {
+      "d": 7.94
+     }
+    },
+    {
+     "nome": "3/8\" (9,52 mm)",
+     "medidas": {
+      "d": 9.52
+     }
+    },
+    {
+     "nome": "1/2\" (12,7 mm)",
+     "medidas": {
+      "d": 12.7
+     }
+    },
+    {
+     "nome": "5/8\" (15,88 mm)",
+     "medidas": {
+      "d": 15.88
+     }
+    },
+    {
+     "nome": "3/4\" (19,05 mm)",
+     "medidas": {
+      "d": 19.05
+     }
+    },
+    {
+     "nome": "7/8\" (22,22 mm)",
+     "medidas": {
+      "d": 22.22
+     }
+    },
+    {
+     "nome": "1\" (25,4 mm)",
+     "medidas": {
+      "d": 25.4
+     }
+    },
+    {
+     "nome": "1 1/4\" (31,75 mm)",
+     "medidas": {
+      "d": 31.75
+     }
+    },
+    {
+     "nome": "1 1/2\" (38,1 mm)",
+     "medidas": {
+      "d": 38.1
+     }
+    },
+    {
+     "nome": "1 3/4\" (44,45 mm)",
+     "medidas": {
+      "d": 44.45
+     }
+    },
+    {
+     "nome": "2\" (50,8 mm)",
+     "medidas": {
+      "d": 50.8
+     }
+    }
+   ]
+  },
+  {
+   "perfil": "barra_quadrada",
+   "fonte": "Bitolas comerciais em polegada (mercado brasileiro). kg/m calculado pela geometria da seção.",
+   "bitolas": [
+    {
+     "nome": "1/4\" (6,35 mm)",
+     "medidas": {
+      "a": 6.35
+     }
+    },
+    {
+     "nome": "5/16\" (7,94 mm)",
+     "medidas": {
+      "a": 7.94
+     }
+    },
+    {
+     "nome": "3/8\" (9,52 mm)",
+     "medidas": {
+      "a": 9.52
+     }
+    },
+    {
+     "nome": "1/2\" (12,7 mm)",
+     "medidas": {
+      "a": 12.7
+     }
+    },
+    {
+     "nome": "5/8\" (15,88 mm)",
+     "medidas": {
+      "a": 15.88
+     }
+    },
+    {
+     "nome": "3/4\" (19,05 mm)",
+     "medidas": {
+      "a": 19.05
+     }
+    },
+    {
+     "nome": "7/8\" (22,22 mm)",
+     "medidas": {
+      "a": 22.22
+     }
+    },
+    {
+     "nome": "1\" (25,4 mm)",
+     "medidas": {
+      "a": 25.4
+     }
+    },
+    {
+     "nome": "1 1/4\" (31,75 mm)",
+     "medidas": {
+      "a": 31.75
+     }
+    },
+    {
+     "nome": "1 1/2\" (38,1 mm)",
+     "medidas": {
+      "a": 38.1
+     }
+    },
+    {
+     "nome": "1 3/4\" (44,45 mm)",
+     "medidas": {
+      "a": 44.45
+     }
+    },
+    {
+     "nome": "2\" (50,8 mm)",
+     "medidas": {
+      "a": 50.8
+     }
+    }
+   ]
+  },
+  {
+   "perfil": "barra_sextavada",
+   "fonte": "Bitolas comerciais em polegada (mercado brasileiro). kg/m calculado pela geometria da seção. Medida entre faces.",
+   "bitolas": [
+    {
+     "nome": "1/4\" (6,35 mm)",
+     "medidas": {
+      "d": 6.35
+     }
+    },
+    {
+     "nome": "5/16\" (7,94 mm)",
+     "medidas": {
+      "d": 7.94
+     }
+    },
+    {
+     "nome": "3/8\" (9,52 mm)",
+     "medidas": {
+      "d": 9.52
+     }
+    },
+    {
+     "nome": "1/2\" (12,7 mm)",
+     "medidas": {
+      "d": 12.7
+     }
+    },
+    {
+     "nome": "5/8\" (15,88 mm)",
+     "medidas": {
+      "d": 15.88
+     }
+    },
+    {
+     "nome": "3/4\" (19,05 mm)",
+     "medidas": {
+      "d": 19.05
+     }
+    },
+    {
+     "nome": "7/8\" (22,22 mm)",
+     "medidas": {
+      "d": 22.22
+     }
+    },
+    {
+     "nome": "1\" (25,4 mm)",
+     "medidas": {
+      "d": 25.4
+     }
+    },
+    {
+     "nome": "1 1/4\" (31,75 mm)",
+     "medidas": {
+      "d": 31.75
+     }
+    },
+    {
+     "nome": "1 1/2\" (38,1 mm)",
+     "medidas": {
+      "d": 38.1
+     }
+    },
+    {
+     "nome": "1 3/4\" (44,45 mm)",
+     "medidas": {
+      "d": 44.45
+     }
+    },
+    {
+     "nome": "2\" (50,8 mm)",
+     "medidas": {
+      "d": 50.8
+     }
+    }
+   ]
+  },
+  {
+   "perfil": "barra_chata",
+   "fonte": "Bitolas comerciais em polegada (mercado brasileiro). kg/m calculado pela geometria da seção.",
+   "bitolas": [
+    {
+     "nome": "1/2\" × 1/8\"",
+     "medidas": {
+      "l": 12.7,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "1/2\" × 3/16\"",
+     "medidas": {
+      "l": 12.7,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "1/2\" × 1/4\"",
+     "medidas": {
+      "l": 12.7,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "5/8\" × 1/8\"",
+     "medidas": {
+      "l": 15.88,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "5/8\" × 3/16\"",
+     "medidas": {
+      "l": 15.88,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "5/8\" × 1/4\"",
+     "medidas": {
+      "l": 15.88,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "5/8\" × 5/16\"",
+     "medidas": {
+      "l": 15.88,
+      "e": 7.94
+     }
+    },
+    {
+     "nome": "3/4\" × 1/8\"",
+     "medidas": {
+      "l": 19.05,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "3/4\" × 3/16\"",
+     "medidas": {
+      "l": 19.05,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "3/4\" × 1/4\"",
+     "medidas": {
+      "l": 19.05,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "3/4\" × 5/16\"",
+     "medidas": {
+      "l": 19.05,
+      "e": 7.94
+     }
+    },
+    {
+     "nome": "3/4\" × 3/8\"",
+     "medidas": {
+      "l": 19.05,
+      "e": 9.52
+     }
+    },
+    {
+     "nome": "1\" × 1/8\"",
+     "medidas": {
+      "l": 25.4,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "1\" × 3/16\"",
+     "medidas": {
+      "l": 25.4,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "1\" × 1/4\"",
+     "medidas": {
+      "l": 25.4,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "1\" × 5/16\"",
+     "medidas": {
+      "l": 25.4,
+      "e": 7.94
+     }
+    },
+    {
+     "nome": "1\" × 3/8\"",
+     "medidas": {
+      "l": 25.4,
+      "e": 9.52
+     }
+    },
+    {
+     "nome": "1\" × 1/2\"",
+     "medidas": {
+      "l": 25.4,
+      "e": 12.7
+     }
+    },
+    {
+     "nome": "1 1/4\" × 1/8\"",
+     "medidas": {
+      "l": 31.75,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "1 1/4\" × 3/16\"",
+     "medidas": {
+      "l": 31.75,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "1 1/4\" × 1/4\"",
+     "medidas": {
+      "l": 31.75,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "1 1/4\" × 5/16\"",
+     "medidas": {
+      "l": 31.75,
+      "e": 7.94
+     }
+    },
+    {
+     "nome": "1 1/4\" × 3/8\"",
+     "medidas": {
+      "l": 31.75,
+      "e": 9.52
+     }
+    },
+    {
+     "nome": "1 1/4\" × 1/2\"",
+     "medidas": {
+      "l": 31.75,
+      "e": 12.7
+     }
+    },
+    {
+     "nome": "1 1/2\" × 1/8\"",
+     "medidas": {
+      "l": 38.1,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "1 1/2\" × 3/16\"",
+     "medidas": {
+      "l": 38.1,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "1 1/2\" × 1/4\"",
+     "medidas": {
+      "l": 38.1,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "1 1/2\" × 5/16\"",
+     "medidas": {
+      "l": 38.1,
+      "e": 7.94
+     }
+    },
+    {
+     "nome": "1 1/2\" × 3/8\"",
+     "medidas": {
+      "l": 38.1,
+      "e": 9.52
+     }
+    },
+    {
+     "nome": "1 1/2\" × 1/2\"",
+     "medidas": {
+      "l": 38.1,
+      "e": 12.7
+     }
+    },
+    {
+     "nome": "2\" × 1/8\"",
+     "medidas": {
+      "l": 50.8,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "2\" × 3/16\"",
+     "medidas": {
+      "l": 50.8,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "2\" × 1/4\"",
+     "medidas": {
+      "l": 50.8,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "2\" × 5/16\"",
+     "medidas": {
+      "l": 50.8,
+      "e": 7.94
+     }
+    },
+    {
+     "nome": "2\" × 3/8\"",
+     "medidas": {
+      "l": 50.8,
+      "e": 9.52
+     }
+    },
+    {
+     "nome": "2\" × 1/2\"",
+     "medidas": {
+      "l": 50.8,
+      "e": 12.7
+     }
+    },
+    {
+     "nome": "2 1/2\" × 1/8\"",
+     "medidas": {
+      "l": 63.5,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "2 1/2\" × 3/16\"",
+     "medidas": {
+      "l": 63.5,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "2 1/2\" × 1/4\"",
+     "medidas": {
+      "l": 63.5,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "2 1/2\" × 5/16\"",
+     "medidas": {
+      "l": 63.5,
+      "e": 7.94
+     }
+    },
+    {
+     "nome": "2 1/2\" × 3/8\"",
+     "medidas": {
+      "l": 63.5,
+      "e": 9.52
+     }
+    },
+    {
+     "nome": "2 1/2\" × 1/2\"",
+     "medidas": {
+      "l": 63.5,
+      "e": 12.7
+     }
+    },
+    {
+     "nome": "3\" × 1/8\"",
+     "medidas": {
+      "l": 76.2,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "3\" × 3/16\"",
+     "medidas": {
+      "l": 76.2,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "3\" × 1/4\"",
+     "medidas": {
+      "l": 76.2,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "3\" × 5/16\"",
+     "medidas": {
+      "l": 76.2,
+      "e": 7.94
+     }
+    },
+    {
+     "nome": "3\" × 3/8\"",
+     "medidas": {
+      "l": 76.2,
+      "e": 9.52
+     }
+    },
+    {
+     "nome": "3\" × 1/2\"",
+     "medidas": {
+      "l": 76.2,
+      "e": 12.7
+     }
+    },
+    {
+     "nome": "4\" × 1/8\"",
+     "medidas": {
+      "l": 101.6,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "4\" × 3/16\"",
+     "medidas": {
+      "l": 101.6,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "4\" × 1/4\"",
+     "medidas": {
+      "l": 101.6,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "4\" × 5/16\"",
+     "medidas": {
+      "l": 101.6,
+      "e": 7.94
+     }
+    },
+    {
+     "nome": "4\" × 3/8\"",
+     "medidas": {
+      "l": 101.6,
+      "e": 9.52
+     }
+    },
+    {
+     "nome": "4\" × 1/2\"",
+     "medidas": {
+      "l": 101.6,
+      "e": 12.7
+     }
+    }
+   ]
+  },
+  {
+   "perfil": "tubo_quadrado",
+   "fonte": "Metalon e tubos de aço com costura: medidas e paredes comuns no mercado (chapas #20 0,90 a 3,00 mm). kg/m calculado pela geometria, sem descontar o raio dos cantos.",
+   "bitolas": [
+    {
+     "nome": "20 × 20 mm, parede 0,9",
+     "medidas": {
+      "a": 20,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "20 × 20 mm, parede 1,2",
+     "medidas": {
+      "a": 20,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "20 × 20 mm, parede 1,5",
+     "medidas": {
+      "a": 20,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "20 × 20 mm, parede 2",
+     "medidas": {
+      "a": 20,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "25 × 25 mm, parede 0,9",
+     "medidas": {
+      "a": 25,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "25 × 25 mm, parede 1,2",
+     "medidas": {
+      "a": 25,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "25 × 25 mm, parede 1,5",
+     "medidas": {
+      "a": 25,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "25 × 25 mm, parede 2",
+     "medidas": {
+      "a": 25,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "30 × 30 mm, parede 0,9",
+     "medidas": {
+      "a": 30,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "30 × 30 mm, parede 1,2",
+     "medidas": {
+      "a": 30,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "30 × 30 mm, parede 1,5",
+     "medidas": {
+      "a": 30,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "30 × 30 mm, parede 2",
+     "medidas": {
+      "a": 30,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "30 × 30 mm, parede 2,65",
+     "medidas": {
+      "a": 30,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "30 × 30 mm, parede 3",
+     "medidas": {
+      "a": 30,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "40 × 40 mm, parede 0,9",
+     "medidas": {
+      "a": 40,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "40 × 40 mm, parede 1,2",
+     "medidas": {
+      "a": 40,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "40 × 40 mm, parede 1,5",
+     "medidas": {
+      "a": 40,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "40 × 40 mm, parede 2",
+     "medidas": {
+      "a": 40,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "40 × 40 mm, parede 2,65",
+     "medidas": {
+      "a": 40,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "40 × 40 mm, parede 3",
+     "medidas": {
+      "a": 40,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "50 × 50 mm, parede 0,9",
+     "medidas": {
+      "a": 50,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "50 × 50 mm, parede 1,2",
+     "medidas": {
+      "a": 50,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "50 × 50 mm, parede 1,5",
+     "medidas": {
+      "a": 50,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "50 × 50 mm, parede 2",
+     "medidas": {
+      "a": 50,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "50 × 50 mm, parede 2,65",
+     "medidas": {
+      "a": 50,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "50 × 50 mm, parede 3",
+     "medidas": {
+      "a": 50,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "60 × 60 mm, parede 0,9",
+     "medidas": {
+      "a": 60,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "60 × 60 mm, parede 1,2",
+     "medidas": {
+      "a": 60,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "60 × 60 mm, parede 1,5",
+     "medidas": {
+      "a": 60,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "60 × 60 mm, parede 2",
+     "medidas": {
+      "a": 60,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "60 × 60 mm, parede 2,65",
+     "medidas": {
+      "a": 60,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "60 × 60 mm, parede 3",
+     "medidas": {
+      "a": 60,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "70 × 70 mm, parede 0,9",
+     "medidas": {
+      "a": 70,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "70 × 70 mm, parede 1,2",
+     "medidas": {
+      "a": 70,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "70 × 70 mm, parede 1,5",
+     "medidas": {
+      "a": 70,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "70 × 70 mm, parede 2",
+     "medidas": {
+      "a": 70,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "70 × 70 mm, parede 2,65",
+     "medidas": {
+      "a": 70,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "70 × 70 mm, parede 3",
+     "medidas": {
+      "a": 70,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "80 × 80 mm, parede 1,5",
+     "medidas": {
+      "a": 80,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "80 × 80 mm, parede 2",
+     "medidas": {
+      "a": 80,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "80 × 80 mm, parede 2,65",
+     "medidas": {
+      "a": 80,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "80 × 80 mm, parede 3",
+     "medidas": {
+      "a": 80,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "100 × 100 mm, parede 1,5",
+     "medidas": {
+      "a": 100,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "100 × 100 mm, parede 2",
+     "medidas": {
+      "a": 100,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "100 × 100 mm, parede 2,65",
+     "medidas": {
+      "a": 100,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "100 × 100 mm, parede 3",
+     "medidas": {
+      "a": 100,
+      "e": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "perfil": "tubo_retangular",
+   "fonte": "Metalon e tubos de aço com costura: medidas e paredes comuns no mercado (chapas #20 0,90 a 3,00 mm). kg/m calculado pela geometria, sem descontar o raio dos cantos.",
+   "bitolas": [
+    {
+     "nome": "30 × 20 mm, parede 0,9",
+     "medidas": {
+      "l": 30,
+      "h": 20,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "30 × 20 mm, parede 1,2",
+     "medidas": {
+      "l": 30,
+      "h": 20,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "30 × 20 mm, parede 1,5",
+     "medidas": {
+      "l": 30,
+      "h": 20,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "30 × 20 mm, parede 2",
+     "medidas": {
+      "l": 30,
+      "h": 20,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "40 × 20 mm, parede 0,9",
+     "medidas": {
+      "l": 40,
+      "h": 20,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "40 × 20 mm, parede 1,2",
+     "medidas": {
+      "l": 40,
+      "h": 20,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "40 × 20 mm, parede 1,5",
+     "medidas": {
+      "l": 40,
+      "h": 20,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "40 × 20 mm, parede 2",
+     "medidas": {
+      "l": 40,
+      "h": 20,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "40 × 30 mm, parede 0,9",
+     "medidas": {
+      "l": 40,
+      "h": 30,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "40 × 30 mm, parede 1,2",
+     "medidas": {
+      "l": 40,
+      "h": 30,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "40 × 30 mm, parede 1,5",
+     "medidas": {
+      "l": 40,
+      "h": 30,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "40 × 30 mm, parede 2",
+     "medidas": {
+      "l": 40,
+      "h": 30,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "40 × 30 mm, parede 2,65",
+     "medidas": {
+      "l": 40,
+      "h": 30,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "40 × 30 mm, parede 3",
+     "medidas": {
+      "l": 40,
+      "h": 30,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "50 × 20 mm, parede 0,9",
+     "medidas": {
+      "l": 50,
+      "h": 20,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "50 × 20 mm, parede 1,2",
+     "medidas": {
+      "l": 50,
+      "h": 20,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "50 × 20 mm, parede 1,5",
+     "medidas": {
+      "l": 50,
+      "h": 20,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "50 × 20 mm, parede 2",
+     "medidas": {
+      "l": 50,
+      "h": 20,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "50 × 30 mm, parede 0,9",
+     "medidas": {
+      "l": 50,
+      "h": 30,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "50 × 30 mm, parede 1,2",
+     "medidas": {
+      "l": 50,
+      "h": 30,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "50 × 30 mm, parede 1,5",
+     "medidas": {
+      "l": 50,
+      "h": 30,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "50 × 30 mm, parede 2",
+     "medidas": {
+      "l": 50,
+      "h": 30,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "50 × 30 mm, parede 2,65",
+     "medidas": {
+      "l": 50,
+      "h": 30,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "50 × 30 mm, parede 3",
+     "medidas": {
+      "l": 50,
+      "h": 30,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "60 × 20 mm, parede 0,9",
+     "medidas": {
+      "l": 60,
+      "h": 20,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "60 × 20 mm, parede 1,2",
+     "medidas": {
+      "l": 60,
+      "h": 20,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "60 × 20 mm, parede 1,5",
+     "medidas": {
+      "l": 60,
+      "h": 20,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "60 × 20 mm, parede 2",
+     "medidas": {
+      "l": 60,
+      "h": 20,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "60 × 40 mm, parede 0,9",
+     "medidas": {
+      "l": 60,
+      "h": 40,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "60 × 40 mm, parede 1,2",
+     "medidas": {
+      "l": 60,
+      "h": 40,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "60 × 40 mm, parede 1,5",
+     "medidas": {
+      "l": 60,
+      "h": 40,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "60 × 40 mm, parede 2",
+     "medidas": {
+      "l": 60,
+      "h": 40,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "60 × 40 mm, parede 2,65",
+     "medidas": {
+      "l": 60,
+      "h": 40,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "60 × 40 mm, parede 3",
+     "medidas": {
+      "l": 60,
+      "h": 40,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "70 × 30 mm, parede 0,9",
+     "medidas": {
+      "l": 70,
+      "h": 30,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "70 × 30 mm, parede 1,2",
+     "medidas": {
+      "l": 70,
+      "h": 30,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "70 × 30 mm, parede 1,5",
+     "medidas": {
+      "l": 70,
+      "h": 30,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "70 × 30 mm, parede 2",
+     "medidas": {
+      "l": 70,
+      "h": 30,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "70 × 30 mm, parede 2,65",
+     "medidas": {
+      "l": 70,
+      "h": 30,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "70 × 30 mm, parede 3",
+     "medidas": {
+      "l": 70,
+      "h": 30,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "80 × 40 mm, parede 1,5",
+     "medidas": {
+      "l": 80,
+      "h": 40,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "80 × 40 mm, parede 2",
+     "medidas": {
+      "l": 80,
+      "h": 40,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "80 × 40 mm, parede 2,65",
+     "medidas": {
+      "l": 80,
+      "h": 40,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "80 × 40 mm, parede 3",
+     "medidas": {
+      "l": 80,
+      "h": 40,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "100 × 40 mm, parede 1,5",
+     "medidas": {
+      "l": 100,
+      "h": 40,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "100 × 40 mm, parede 2",
+     "medidas": {
+      "l": 100,
+      "h": 40,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "100 × 40 mm, parede 2,65",
+     "medidas": {
+      "l": 100,
+      "h": 40,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "100 × 40 mm, parede 3",
+     "medidas": {
+      "l": 100,
+      "h": 40,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "100 × 50 mm, parede 1,5",
+     "medidas": {
+      "l": 100,
+      "h": 50,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "100 × 50 mm, parede 2",
+     "medidas": {
+      "l": 100,
+      "h": 50,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "100 × 50 mm, parede 2,65",
+     "medidas": {
+      "l": 100,
+      "h": 50,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "100 × 50 mm, parede 3",
+     "medidas": {
+      "l": 100,
+      "h": 50,
+      "e": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "perfil": "tubo_redondo",
+   "fonte": "Metalon e tubos de aço com costura: medidas e paredes comuns no mercado (chapas #20 0,90 a 3,00 mm). kg/m calculado pela geometria, sem descontar o raio dos cantos.",
+   "bitolas": [
+    {
+     "nome": "1/2\" (12,7 mm), parede 0,9",
+     "medidas": {
+      "d": 12.7,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "1/2\" (12,7 mm), parede 1,2",
+     "medidas": {
+      "d": 12.7,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "1/2\" (12,7 mm), parede 1,5",
+     "medidas": {
+      "d": 12.7,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "5/8\" (15,88 mm), parede 0,9",
+     "medidas": {
+      "d": 15.88,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "5/8\" (15,88 mm), parede 1,2",
+     "medidas": {
+      "d": 15.88,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "5/8\" (15,88 mm), parede 1,5",
+     "medidas": {
+      "d": 15.88,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "3/4\" (19,05 mm), parede 0,9",
+     "medidas": {
+      "d": 19.05,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "3/4\" (19,05 mm), parede 1,2",
+     "medidas": {
+      "d": 19.05,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "3/4\" (19,05 mm), parede 1,5",
+     "medidas": {
+      "d": 19.05,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "3/4\" (19,05 mm), parede 2",
+     "medidas": {
+      "d": 19.05,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "3/4\" (19,05 mm), parede 2,65",
+     "medidas": {
+      "d": 19.05,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "3/4\" (19,05 mm), parede 3",
+     "medidas": {
+      "d": 19.05,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "7/8\" (22,22 mm), parede 0,9",
+     "medidas": {
+      "d": 22.22,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "7/8\" (22,22 mm), parede 1,2",
+     "medidas": {
+      "d": 22.22,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "7/8\" (22,22 mm), parede 1,5",
+     "medidas": {
+      "d": 22.22,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "7/8\" (22,22 mm), parede 2",
+     "medidas": {
+      "d": 22.22,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "7/8\" (22,22 mm), parede 2,65",
+     "medidas": {
+      "d": 22.22,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "7/8\" (22,22 mm), parede 3",
+     "medidas": {
+      "d": 22.22,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "1\" (25,4 mm), parede 0,9",
+     "medidas": {
+      "d": 25.4,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "1\" (25,4 mm), parede 1,2",
+     "medidas": {
+      "d": 25.4,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "1\" (25,4 mm), parede 1,5",
+     "medidas": {
+      "d": 25.4,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "1\" (25,4 mm), parede 2",
+     "medidas": {
+      "d": 25.4,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "1\" (25,4 mm), parede 2,65",
+     "medidas": {
+      "d": 25.4,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "1\" (25,4 mm), parede 3",
+     "medidas": {
+      "d": 25.4,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "1 1/4\" (31,75 mm), parede 0,9",
+     "medidas": {
+      "d": 31.75,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "1 1/4\" (31,75 mm), parede 1,2",
+     "medidas": {
+      "d": 31.75,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "1 1/4\" (31,75 mm), parede 1,5",
+     "medidas": {
+      "d": 31.75,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "1 1/4\" (31,75 mm), parede 2",
+     "medidas": {
+      "d": 31.75,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "1 1/4\" (31,75 mm), parede 2,65",
+     "medidas": {
+      "d": 31.75,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "1 1/4\" (31,75 mm), parede 3",
+     "medidas": {
+      "d": 31.75,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "1 1/2\" (38,1 mm), parede 0,9",
+     "medidas": {
+      "d": 38.1,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "1 1/2\" (38,1 mm), parede 1,2",
+     "medidas": {
+      "d": 38.1,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "1 1/2\" (38,1 mm), parede 1,5",
+     "medidas": {
+      "d": 38.1,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "1 1/2\" (38,1 mm), parede 2",
+     "medidas": {
+      "d": 38.1,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "1 1/2\" (38,1 mm), parede 2,65",
+     "medidas": {
+      "d": 38.1,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "1 1/2\" (38,1 mm), parede 3",
+     "medidas": {
+      "d": 38.1,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "2\" (50,8 mm), parede 0,9",
+     "medidas": {
+      "d": 50.8,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "2\" (50,8 mm), parede 1,2",
+     "medidas": {
+      "d": 50.8,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "2\" (50,8 mm), parede 1,5",
+     "medidas": {
+      "d": 50.8,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "2\" (50,8 mm), parede 2",
+     "medidas": {
+      "d": 50.8,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "2\" (50,8 mm), parede 2,65",
+     "medidas": {
+      "d": 50.8,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "2\" (50,8 mm), parede 3",
+     "medidas": {
+      "d": 50.8,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "2 1/2\" (63,5 mm), parede 0,9",
+     "medidas": {
+      "d": 63.5,
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "2 1/2\" (63,5 mm), parede 1,2",
+     "medidas": {
+      "d": 63.5,
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "2 1/2\" (63,5 mm), parede 1,5",
+     "medidas": {
+      "d": 63.5,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "2 1/2\" (63,5 mm), parede 2",
+     "medidas": {
+      "d": 63.5,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "2 1/2\" (63,5 mm), parede 2,65",
+     "medidas": {
+      "d": 63.5,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "2 1/2\" (63,5 mm), parede 3",
+     "medidas": {
+      "d": 63.5,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "3\" (76,2 mm), parede 1,5",
+     "medidas": {
+      "d": 76.2,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "3\" (76,2 mm), parede 2",
+     "medidas": {
+      "d": 76.2,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "3\" (76,2 mm), parede 2,65",
+     "medidas": {
+      "d": 76.2,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "3\" (76,2 mm), parede 3",
+     "medidas": {
+      "d": 76.2,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "4\" (101,6 mm), parede 1,5",
+     "medidas": {
+      "d": 101.6,
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "4\" (101,6 mm), parede 2",
+     "medidas": {
+      "d": 101.6,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "4\" (101,6 mm), parede 2,65",
+     "medidas": {
+      "d": 101.6,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "4\" (101,6 mm), parede 3",
+     "medidas": {
+      "d": 101.6,
+      "e": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "perfil": "cantoneira_iguais",
+   "fonte": "Cantoneiras laminadas de abas iguais, ASTM A36: kg/m de catálogo (Gerdau, Catálogo de Perfis e Cantoneiras). Conferir com a edição atual do catálogo.",
+   "bitolas": [
+    {
+     "nome": "1/2\" × 1/8\"",
+     "medidas": {
+      "a": 12.7,
+      "e": 3.17
+     },
+     "kgM": 0.55
+    },
+    {
+     "nome": "5/8\" × 1/8\"",
+     "medidas": {
+      "a": 15.88,
+      "e": 3.17
+     },
+     "kgM": 0.71
+    },
+    {
+     "nome": "3/4\" × 1/8\"",
+     "medidas": {
+      "a": 19.05,
+      "e": 3.17
+     },
+     "kgM": 0.87
+    },
+    {
+     "nome": "7/8\" × 1/8\"",
+     "medidas": {
+      "a": 22.22,
+      "e": 3.17
+     },
+     "kgM": 1.04
+    },
+    {
+     "nome": "1\" × 1/8\"",
+     "medidas": {
+      "a": 25.4,
+      "e": 3.17
+     },
+     "kgM": 1.19
+    },
+    {
+     "nome": "1\" × 3/16\"",
+     "medidas": {
+      "a": 25.4,
+      "e": 4.76
+     },
+     "kgM": 1.73
+    },
+    {
+     "nome": "1\" × 1/4\"",
+     "medidas": {
+      "a": 25.4,
+      "e": 6.35
+     },
+     "kgM": 2.22
+    },
+    {
+     "nome": "1 1/4\" × 1/8\"",
+     "medidas": {
+      "a": 31.75,
+      "e": 3.17
+     },
+     "kgM": 1.5
+    },
+    {
+     "nome": "1 1/4\" × 3/16\"",
+     "medidas": {
+      "a": 31.75,
+      "e": 4.76
+     },
+     "kgM": 2.2
+    },
+    {
+     "nome": "1 1/4\" × 1/4\"",
+     "medidas": {
+      "a": 31.75,
+      "e": 6.35
+     },
+     "kgM": 2.86
+    },
+    {
+     "nome": "1 1/2\" × 1/8\"",
+     "medidas": {
+      "a": 38.1,
+      "e": 3.17
+     },
+     "kgM": 1.83
+    },
+    {
+     "nome": "1 1/2\" × 3/16\"",
+     "medidas": {
+      "a": 38.1,
+      "e": 4.76
+     },
+     "kgM": 2.68
+    },
+    {
+     "nome": "1 1/2\" × 1/4\"",
+     "medidas": {
+      "a": 38.1,
+      "e": 6.35
+     },
+     "kgM": 3.48
+    },
+    {
+     "nome": "1 3/4\" × 1/8\"",
+     "medidas": {
+      "a": 44.45,
+      "e": 3.17
+     },
+     "kgM": 2.14
+    },
+    {
+     "nome": "1 3/4\" × 3/16\"",
+     "medidas": {
+      "a": 44.45,
+      "e": 4.76
+     },
+     "kgM": 3.15
+    },
+    {
+     "nome": "1 3/4\" × 1/4\"",
+     "medidas": {
+      "a": 44.45,
+      "e": 6.35
+     },
+     "kgM": 4.12
+    },
+    {
+     "nome": "2\" × 1/8\"",
+     "medidas": {
+      "a": 50.8,
+      "e": 3.17
+     },
+     "kgM": 2.46
+    },
+    {
+     "nome": "2\" × 3/16\"",
+     "medidas": {
+      "a": 50.8,
+      "e": 4.76
+     },
+     "kgM": 3.63
+    },
+    {
+     "nome": "2\" × 1/4\"",
+     "medidas": {
+      "a": 50.8,
+      "e": 6.35
+     },
+     "kgM": 4.75
+    },
+    {
+     "nome": "2\" × 5/16\"",
+     "medidas": {
+      "a": 50.8,
+      "e": 7.94
+     },
+     "kgM": 5.83
+    },
+    {
+     "nome": "2\" × 3/8\"",
+     "medidas": {
+      "a": 50.8,
+      "e": 9.52
+     },
+     "kgM": 6.99
+    },
+    {
+     "nome": "2 1/2\" × 3/16\"",
+     "medidas": {
+      "a": 63.5,
+      "e": 4.76
+     },
+     "kgM": 4.57
+    },
+    {
+     "nome": "2 1/2\" × 1/4\"",
+     "medidas": {
+      "a": 63.5,
+      "e": 6.35
+     },
+     "kgM": 6.1
+    },
+    {
+     "nome": "2 1/2\" × 5/16\"",
+     "medidas": {
+      "a": 63.5,
+      "e": 7.94
+     },
+     "kgM": 7.44
+    },
+    {
+     "nome": "2 1/2\" × 3/8\"",
+     "medidas": {
+      "a": 63.5,
+      "e": 9.52
+     },
+     "kgM": 8.78
+    },
+    {
+     "nome": "3\" × 1/4\"",
+     "medidas": {
+      "a": 76.2,
+      "e": 6.35
+     },
+     "kgM": 7.29
+    },
+    {
+     "nome": "3\" × 5/16\"",
+     "medidas": {
+      "a": 76.2,
+      "e": 7.94
+     },
+     "kgM": 9.08
+    },
+    {
+     "nome": "3\" × 3/8\"",
+     "medidas": {
+      "a": 76.2,
+      "e": 9.52
+     },
+     "kgM": 10.71
+    },
+    {
+     "nome": "3\" × 1/2\"",
+     "medidas": {
+      "a": 76.2,
+      "e": 12.7
+     },
+     "kgM": 14.0
+    },
+    {
+     "nome": "4\" × 1/4\"",
+     "medidas": {
+      "a": 101.6,
+      "e": 6.35
+     },
+     "kgM": 9.82
+    },
+    {
+     "nome": "4\" × 5/16\"",
+     "medidas": {
+      "a": 101.6,
+      "e": 7.94
+     },
+     "kgM": 12.2
+    },
+    {
+     "nome": "4\" × 3/8\"",
+     "medidas": {
+      "a": 101.6,
+      "e": 9.52
+     },
+     "kgM": 14.58
+    },
+    {
+     "nome": "4\" × 1/2\"",
+     "medidas": {
+      "a": 101.6,
+      "e": 12.7
+     },
+     "kgM": 19.05
+    }
+   ]
+  },
+  {
+   "perfil": "cantoneira_desiguais",
+   "fonte": "Medidas comuns de cantoneira de abas desiguais. kg/m calculado pela geometria.",
+   "bitolas": [
+    {
+     "nome": "1 1/2\" × 1\" × 1/8\"",
+     "medidas": {
+      "a": 38.1,
+      "b": 25.4,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "2\" × 1 1/2\" × 3/16\"",
+     "medidas": {
+      "a": 50.8,
+      "b": 38.1,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "2 1/2\" × 1 1/2\" × 1/4\"",
+     "medidas": {
+      "a": 63.5,
+      "b": 38.1,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "3\" × 2\" × 1/4\"",
+     "medidas": {
+      "a": 76.2,
+      "b": 50.8,
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "4\" × 3\" × 5/16\"",
+     "medidas": {
+      "a": 101.6,
+      "b": 76.2,
+      "e": 7.94
+     }
+    }
+   ]
+  },
+  {
+   "perfil": "u_dobrado",
+   "fonte": "Perfis U dobrados a frio em medidas comuns (chapa 2,00 a 4,75 mm). kg/m calculado pela geometria, sem os raios de dobra.",
+   "bitolas": [
+    {
+     "nome": "50 × 25 mm, chapa 2",
+     "medidas": {
+      "h": 50,
+      "b": 25,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "50 × 25 mm, chapa 2,65",
+     "medidas": {
+      "h": 50,
+      "b": 25,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "50 × 25 mm, chapa 3",
+     "medidas": {
+      "h": 50,
+      "b": 25,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "50 × 25 mm, chapa 4,75",
+     "medidas": {
+      "h": 50,
+      "b": 25,
+      "e": 4.75
+     }
+    },
+    {
+     "nome": "75 × 40 mm, chapa 2",
+     "medidas": {
+      "h": 75,
+      "b": 40,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "75 × 40 mm, chapa 2,65",
+     "medidas": {
+      "h": 75,
+      "b": 40,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "75 × 40 mm, chapa 3",
+     "medidas": {
+      "h": 75,
+      "b": 40,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "75 × 40 mm, chapa 4,75",
+     "medidas": {
+      "h": 75,
+      "b": 40,
+      "e": 4.75
+     }
+    },
+    {
+     "nome": "100 × 40 mm, chapa 2",
+     "medidas": {
+      "h": 100,
+      "b": 40,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "100 × 40 mm, chapa 2,65",
+     "medidas": {
+      "h": 100,
+      "b": 40,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "100 × 40 mm, chapa 3",
+     "medidas": {
+      "h": 100,
+      "b": 40,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "100 × 40 mm, chapa 4,75",
+     "medidas": {
+      "h": 100,
+      "b": 40,
+      "e": 4.75
+     }
+    },
+    {
+     "nome": "100 × 50 mm, chapa 2",
+     "medidas": {
+      "h": 100,
+      "b": 50,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "100 × 50 mm, chapa 2,65",
+     "medidas": {
+      "h": 100,
+      "b": 50,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "100 × 50 mm, chapa 3",
+     "medidas": {
+      "h": 100,
+      "b": 50,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "100 × 50 mm, chapa 4,75",
+     "medidas": {
+      "h": 100,
+      "b": 50,
+      "e": 4.75
+     }
+    },
+    {
+     "nome": "127 × 50 mm, chapa 2",
+     "medidas": {
+      "h": 127,
+      "b": 50,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "127 × 50 mm, chapa 2,65",
+     "medidas": {
+      "h": 127,
+      "b": 50,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "127 × 50 mm, chapa 3",
+     "medidas": {
+      "h": 127,
+      "b": 50,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "127 × 50 mm, chapa 4,75",
+     "medidas": {
+      "h": 127,
+      "b": 50,
+      "e": 4.75
+     }
+    },
+    {
+     "nome": "150 × 50 mm, chapa 2",
+     "medidas": {
+      "h": 150,
+      "b": 50,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "150 × 50 mm, chapa 2,65",
+     "medidas": {
+      "h": 150,
+      "b": 50,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "150 × 50 mm, chapa 3",
+     "medidas": {
+      "h": 150,
+      "b": 50,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "150 × 50 mm, chapa 4,75",
+     "medidas": {
+      "h": 150,
+      "b": 50,
+      "e": 4.75
+     }
+    },
+    {
+     "nome": "150 × 60 mm, chapa 2",
+     "medidas": {
+      "h": 150,
+      "b": 60,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "150 × 60 mm, chapa 2,65",
+     "medidas": {
+      "h": 150,
+      "b": 60,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "150 × 60 mm, chapa 3",
+     "medidas": {
+      "h": 150,
+      "b": 60,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "150 × 60 mm, chapa 4,75",
+     "medidas": {
+      "h": 150,
+      "b": 60,
+      "e": 4.75
+     }
+    },
+    {
+     "nome": "200 × 50 mm, chapa 2",
+     "medidas": {
+      "h": 200,
+      "b": 50,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "200 × 50 mm, chapa 2,65",
+     "medidas": {
+      "h": 200,
+      "b": 50,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "200 × 50 mm, chapa 3",
+     "medidas": {
+      "h": 200,
+      "b": 50,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "200 × 50 mm, chapa 4,75",
+     "medidas": {
+      "h": 200,
+      "b": 50,
+      "e": 4.75
+     }
+    },
+    {
+     "nome": "200 × 75 mm, chapa 2",
+     "medidas": {
+      "h": 200,
+      "b": 75,
+      "e": 2.0
+     }
+    },
+    {
+     "nome": "200 × 75 mm, chapa 2,65",
+     "medidas": {
+      "h": 200,
+      "b": 75,
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "200 × 75 mm, chapa 3",
+     "medidas": {
+      "h": 200,
+      "b": 75,
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "200 × 75 mm, chapa 4,75",
+     "medidas": {
+      "h": 200,
+      "b": 75,
+      "e": 4.75
+     }
+    }
+   ]
+  },
+  {
+   "perfil": "u_laminado",
+   "fonte": "Perfil U laminado (padrão americano, ASTM A36): kg/m de catálogo (Gerdau, Catálogo de Perfis). Conferir com a edição atual do catálogo.",
+   "bitolas": [
+    {
+     "nome": "U 3\" × 6,1 kg/m",
+     "medidas": {
+      "h": 76.2
+     },
+     "kgM": 6.1
+    },
+    {
+     "nome": "U 3\" × 7,44 kg/m",
+     "medidas": {
+      "h": 76.2
+     },
+     "kgM": 7.44
+    },
+    {
+     "nome": "U 3\" × 8,93 kg/m",
+     "medidas": {
+      "h": 76.2
+     },
+     "kgM": 8.93
+    },
+    {
+     "nome": "U 4\" × 8,04 kg/m",
+     "medidas": {
+      "h": 101.6
+     },
+     "kgM": 8.04
+    },
+    {
+     "nome": "U 4\" × 10,8 kg/m",
+     "medidas": {
+      "h": 101.6
+     },
+     "kgM": 10.8
+    },
+    {
+     "nome": "U 6\" × 12,2 kg/m",
+     "medidas": {
+      "h": 152.4
+     },
+     "kgM": 12.2
+    },
+    {
+     "nome": "U 6\" × 15,6 kg/m",
+     "medidas": {
+      "h": 152.4
+     },
+     "kgM": 15.6
+    },
+    {
+     "nome": "U 6\" × 19,4 kg/m",
+     "medidas": {
+      "h": 152.4
+     },
+     "kgM": 19.4
+    },
+    {
+     "nome": "U 8\" × 17,1 kg/m",
+     "medidas": {
+      "h": 203.2
+     },
+     "kgM": 17.1
+    },
+    {
+     "nome": "U 8\" × 20,5 kg/m",
+     "medidas": {
+      "h": 203.2
+     },
+     "kgM": 20.5
+    },
+    {
+     "nome": "U 8\" × 27,9 kg/m",
+     "medidas": {
+      "h": 203.2
+     },
+     "kgM": 27.9
+    },
+    {
+     "nome": "U 10\" × 22,8 kg/m",
+     "medidas": {
+      "h": 254.0
+     },
+     "kgM": 22.8
+    },
+    {
+     "nome": "U 10\" × 29,8 kg/m",
+     "medidas": {
+      "h": 254.0
+     },
+     "kgM": 29.8
+    },
+    {
+     "nome": "U 12\" × 30,8 kg/m",
+     "medidas": {
+      "h": 304.8
+     },
+     "kgM": 30.8
+    },
+    {
+     "nome": "U 12\" × 37,2 kg/m",
+     "medidas": {
+      "h": 304.8
+     },
+     "kgM": 37.2
+    }
+   ]
+  },
+  {
+   "perfil": "i_w",
+   "fonte": "Perfis I (padrão americano) e W (abas paralelas, ASTM A572): kg/m de catálogo (Gerdau, Catálogo de Perfis Estruturais). No W, o segundo número já é o kg/m.",
+   "bitolas": [
+    {
+     "nome": "I 3\" × 8,48 kg/m",
+     "kgM": 8.48
+    },
+    {
+     "nome": "I 4\" × 11,46 kg/m",
+     "kgM": 11.46
+    },
+    {
+     "nome": "I 5\" × 14,88 kg/m",
+     "kgM": 14.88
+    },
+    {
+     "nome": "I 6\" × 18,6 kg/m",
+     "kgM": 18.6
+    },
+    {
+     "nome": "I 8\" × 27,38 kg/m",
+     "kgM": 27.38
+    },
+    {
+     "nome": "I 10\" × 37,8 kg/m",
+     "kgM": 37.8
+    },
+    {
+     "nome": "I 12\" × 47,32 kg/m",
+     "kgM": 47.32
+    },
+    {
+     "nome": "W 150 × 13,0",
+     "kgM": 13.0
+    },
+    {
+     "nome": "W 150 × 18,0",
+     "kgM": 18.0
+    },
+    {
+     "nome": "W 150 × 22,5",
+     "kgM": 22.5
+    },
+    {
+     "nome": "W 150 × 24,0",
+     "kgM": 24.0
+    },
+    {
+     "nome": "W 150 × 29,8",
+     "kgM": 29.8
+    },
+    {
+     "nome": "W 150 × 37,1",
+     "kgM": 37.1
+    },
+    {
+     "nome": "W 200 × 15,0",
+     "kgM": 15.0
+    },
+    {
+     "nome": "W 200 × 19,3",
+     "kgM": 19.3
+    },
+    {
+     "nome": "W 200 × 22,5",
+     "kgM": 22.5
+    },
+    {
+     "nome": "W 200 × 26,6",
+     "kgM": 26.6
+    },
+    {
+     "nome": "W 200 × 31,3",
+     "kgM": 31.3
+    },
+    {
+     "nome": "W 200 × 35,9",
+     "kgM": 35.9
+    },
+    {
+     "nome": "W 200 × 46,1",
+     "kgM": 46.1
+    },
+    {
+     "nome": "W 250 × 17,9",
+     "kgM": 17.9
+    },
+    {
+     "nome": "W 250 × 22,3",
+     "kgM": 22.3
+    },
+    {
+     "nome": "W 250 × 25,3",
+     "kgM": 25.3
+    },
+    {
+     "nome": "W 250 × 28,4",
+     "kgM": 28.4
+    },
+    {
+     "nome": "W 250 × 32,7",
+     "kgM": 32.7
+    },
+    {
+     "nome": "W 250 × 38,5",
+     "kgM": 38.5
+    },
+    {
+     "nome": "W 250 × 44,8",
+     "kgM": 44.8
+    },
+    {
+     "nome": "W 310 × 21,0",
+     "kgM": 21.0
+    },
+    {
+     "nome": "W 310 × 23,8",
+     "kgM": 23.8
+    },
+    {
+     "nome": "W 310 × 28,3",
+     "kgM": 28.3
+    },
+    {
+     "nome": "W 310 × 32,7",
+     "kgM": 32.7
+    },
+    {
+     "nome": "W 310 × 38,7",
+     "kgM": 38.7
+    },
+    {
+     "nome": "W 310 × 44,5",
+     "kgM": 44.5
+    },
+    {
+     "nome": "W 310 × 52,0",
+     "kgM": 52.0
+    },
+    {
+     "nome": "W 360 × 32,9",
+     "kgM": 32.9
+    },
+    {
+     "nome": "W 360 × 39,0",
+     "kgM": 39.0
+    },
+    {
+     "nome": "W 360 × 44,0",
+     "kgM": 44.0
+    },
+    {
+     "nome": "W 360 × 51,0",
+     "kgM": 51.0
+    },
+    {
+     "nome": "W 410 × 38,8",
+     "kgM": 38.8
+    },
+    {
+     "nome": "W 410 × 46,1",
+     "kgM": 46.1
+    },
+    {
+     "nome": "W 410 × 53,0",
+     "kgM": 53.0
+    },
+    {
+     "nome": "W 460 × 52,0",
+     "kgM": 52.0
+    },
+    {
+     "nome": "W 460 × 60,0",
+     "kgM": 60.0
+    },
+    {
+     "nome": "W 530 × 66,0",
+     "kgM": 66.0
+    },
+    {
+     "nome": "W 530 × 72,0",
+     "kgM": 72.0
+    },
+    {
+     "nome": "W 610 × 101,0",
+     "kgM": 101.0
+    }
+   ]
+  },
+  {
+   "perfil": "t",
+   "fonte": "Perfil T de abas iguais em medidas comuns. kg/m calculado pela geometria (sem tabela de catálogo nesta versão).",
+   "bitolas": [
+    {
+     "nome": "1\" × 1\" × 1/8\"",
+     "medidas": {
+      "b": 25.4,
+      "h": 25.4,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "1 1/4\" × 1 1/4\" × 1/8\"",
+     "medidas": {
+      "b": 31.75,
+      "h": 31.75,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "1 1/2\" × 1 1/2\" × 1/8\"",
+     "medidas": {
+      "b": 38.1,
+      "h": 38.1,
+      "e": 3.17
+     }
+    },
+    {
+     "nome": "1 1/2\" × 1 1/2\" × 3/16\"",
+     "medidas": {
+      "b": 38.1,
+      "h": 38.1,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "2\" × 2\" × 3/16\"",
+     "medidas": {
+      "b": 50.8,
+      "h": 50.8,
+      "e": 4.76
+     }
+    },
+    {
+     "nome": "2\" × 2\" × 1/4\"",
+     "medidas": {
+      "b": 50.8,
+      "h": 50.8,
+      "e": 6.35
+     }
+    }
+   ]
+  },
+  {
+   "perfil": "chapa",
+   "fonte": "Espessuras comerciais de chapa de aço (bitola MSG e polegada). Digite a largura; o comprimento é o da peça.",
+   "bitolas": [
+    {
+     "nome": "#26 (0,45 mm)",
+     "medidas": {
+      "e": 0.45
+     }
+    },
+    {
+     "nome": "#24 (0,6 mm)",
+     "medidas": {
+      "e": 0.6
+     }
+    },
+    {
+     "nome": "#22 (0,75 mm)",
+     "medidas": {
+      "e": 0.75
+     }
+    },
+    {
+     "nome": "#20 (0,9 mm)",
+     "medidas": {
+      "e": 0.9
+     }
+    },
+    {
+     "nome": "#18 (1,2 mm)",
+     "medidas": {
+      "e": 1.2
+     }
+    },
+    {
+     "nome": "#16 (1,5 mm)",
+     "medidas": {
+      "e": 1.5
+     }
+    },
+    {
+     "nome": "#14 (1,9 mm)",
+     "medidas": {
+      "e": 1.9
+     }
+    },
+    {
+     "nome": "#13 (2,25 mm)",
+     "medidas": {
+      "e": 2.25
+     }
+    },
+    {
+     "nome": "#12 (2,65 mm)",
+     "medidas": {
+      "e": 2.65
+     }
+    },
+    {
+     "nome": "#11 (3 mm)",
+     "medidas": {
+      "e": 3.0
+     }
+    },
+    {
+     "nome": "3/16\" (4,75 mm)",
+     "medidas": {
+      "e": 4.75
+     }
+    },
+    {
+     "nome": "1/4\" (6,35 mm)",
+     "medidas": {
+      "e": 6.35
+     }
+    },
+    {
+     "nome": "5/16\" (8 mm)",
+     "medidas": {
+      "e": 8.0
+     }
+    },
+    {
+     "nome": "3/8\" (9,5 mm)",
+     "medidas": {
+      "e": 9.5
+     }
+    },
+    {
+     "nome": "1/2\" (12,7 mm)",
+     "medidas": {
+      "e": 12.7
+     }
+    },
+    {
+     "nome": "5/8\" (16 mm)",
+     "medidas": {
+      "e": 16.0
+     }
+    },
+    {
+     "nome": "3/4\" (19 mm)",
+     "medidas": {
+      "e": 19.0
+     }
+    },
+    {
+     "nome": "1\" (25,4 mm)",
+     "medidas": {
+      "e": 25.4
+     }
+    }
+   ]
+  }
+ ]
+}
