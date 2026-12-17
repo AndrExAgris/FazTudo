@@ -41,6 +41,10 @@ fun TelaConfiguracoes(
                 "Novos recibos saem com \"Este recibo não substitui nota fiscal.\"", OdIcones.Info,
             )
         }
+        OdGrupoConfig("Cadastros") {
+            OdLinhaValor("Emissores", null, { abrir(Rotas.EMISSORES) }, "Seus dados, logo, Pix e assinatura", Icones.Empresa)
+            OdLinhaValor("Clientes", null, { abrir(Rotas.CLIENTES) }, "Sugeridos ao digitar o nome", Icones.Pessoa)
+        }
         extras()
         OdGrupoConfig(null) {
             OdLinhaValor("Sobre o Faz Tudo", null, { abrir(Rotas.SOBRE) }, icone = OdIcones.Info)

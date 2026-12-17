@@ -69,8 +69,10 @@ class DesenhoAndroid(private val pastaImagens: File) : Medidor {
                 val escala = minOf(op.largura / bmp.width, op.altura / bmp.height)
                 val w = bmp.width * escala
                 val h = bmp.height * escala
-                val x = if (op.alinharDireita) op.x + op.largura - w else op.x
-                c.drawBitmap(bmp, null, RectF(x, op.y, x + w, op.y + h), Paint(Paint.FILTER_BITMAP_FLAG))
+                val x = when (op.alinhar) { Alinhar.Esquerda -> op.x; Alinhar.Centro -> op.x + (op.largura - w) / 2; Alinhar.Direita -> op.x + op.largura - w }
+                // centralizada (assinatura): encosta na linha de baixo; as outras (logo) ficam no topo
+                val y = if (op.alinhar == Alinhar.Centro) op.y + op.altura - h else op.y
+                c.drawBitmap(bmp, null, RectF(x, y, x + w, y + h), Paint(Paint.FILTER_BITMAP_FLAG))
             }
         }
     }

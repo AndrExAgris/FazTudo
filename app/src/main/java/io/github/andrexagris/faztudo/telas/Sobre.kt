@@ -33,10 +33,3 @@ fun TelaSobre(aoVoltar: () -> Unit) {
         }
     }
 }
-
-@Composable
-fun TelaEmBreve(titulo: String, aoVoltar: () -> Unit) {
-    OdTelaApp(titulo, aoVoltar = aoVoltar) { padding ->
-        OdColuna(padding) { OdAjuda("Em construção.") }
-    }
-}

@@ -11,8 +11,8 @@ sealed interface Op
 data class OpTexto(val x: Float, val y: Float, val texto: String, val tamanho: Float, val negrito: Boolean = false, val alinhar: Alinhar = Alinhar.Esquerda, val cor: Long = PRETO) : Op
 data class OpLinha(val x1: Float, val y1: Float, val x2: Float, val y2: Float, val espessura: Float = 0.6f, val cor: Long = CINZA) : Op
 data class OpRetangulo(val x: Float, val y: Float, val largura: Float, val altura: Float, val preenchimento: Long? = null, val borda: Long? = null) : Op
-/** Imagem do arquivo [arquivo], encaixada na caixa sem distorcer, alinhada à esquerda e ao topo. */
-data class OpImagem(val arquivo: String, val x: Float, val y: Float, val largura: Float, val altura: Float, val alinharDireita: Boolean = false) : Op
+/** Imagem do arquivo [arquivo], encaixada na caixa sem distorcer, no topo; na horizontal, conforme [alinhar]. */
+data class OpImagem(val arquivo: String, val x: Float, val y: Float, val largura: Float, val altura: Float, val alinhar: Alinhar = Alinhar.Esquerda) : Op
 
 data class Pagina(val largura: Float, val altura: Float, val ops: List<Op>) {
     val textos: List<String> get() = ops.filterIsInstance<OpTexto>().map { it.texto }

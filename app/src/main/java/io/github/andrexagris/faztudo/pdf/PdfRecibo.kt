@@ -96,7 +96,7 @@ class PdfRecibo(private val m: Medidor) {
             Triple(margem, r.assinaturaRecebedor, "Recebedor: ${e.nomeExibido.ifBlank { "" }}".trimEnd(' ', ':')),
             Triple(margem + larguraAss + 30f, r.assinaturaPagador, "Pagador: ${pagador.nome}".trimEnd(' ', ':')),
         ).forEach { (x, ass, rotulo) ->
-            if (ass != null) ops += OpImagem(ass, x + 10f, y, larguraAss - 20f, alturaAss - 2f)
+            if (ass != null) ops += OpImagem(ass, x + 10f, y, larguraAss - 20f, alturaAss - 2f, Alinhar.Centro)
             ops += OpLinha(x, yLinha, x + larguraAss, yLinha, 0.6f, PRETO)
             val r1 = m.quebrar(rotulo, larguraAss, 8f).first()
             ops += OpTexto(x + larguraAss / 2, yLinha + 10f, r1, 8f, alinhar = Alinhar.Centro, cor = CINZA_TEXTO)

@@ -98,7 +98,7 @@ data class Forma(
     }
 
     companion object {
-        val tipos = listOf("retangulo" to "Retângulo", "circulo" to "Círculo", "tubo" to "Tubo redondo", "triangulo" to "Triângulo")
+        val tipos = listOf("retangulo" to "Retângulo", "circulo" to "Círculo", "tubo" to "Tubo", "triangulo" to "Triângulo")
         fun nomeTipo(t: String) = tipos.firstOrNull { it.first == t }?.second ?: t
         fun nomesMedidas(t: String): Pair<String, String?> = when (t) {
             "retangulo" -> "Largura" to "Altura"
