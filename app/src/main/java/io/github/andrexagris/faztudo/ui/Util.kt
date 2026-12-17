@@ -1,6 +1,7 @@
 package io.github.andrexagris.faztudo.ui
 
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
@@ -38,6 +39,7 @@ fun compartilharPdf(contexto: Context, nome: String, montar: (Medidor) -> List<P
         type = "application/pdf"
         putExtra(Intent.EXTRA_STREAM, uri)
         putExtra(Intent.EXTRA_SUBJECT, nome)
+        clipData = ClipData.newRawUri(nome, uri) // deixa a folha de compartilhar mostrar a prévia
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     contexto.startActivity(Intent.createChooser(envio, "Compartilhar $nome").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

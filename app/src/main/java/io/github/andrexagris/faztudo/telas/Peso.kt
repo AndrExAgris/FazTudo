@@ -89,7 +89,7 @@ fun TelaPeso(aoVoltar: () -> Unit, adicionar: () -> Unit) {
                 return@OdColuna
             }
             val total = Metal.total(lista.map { it.dados })
-            OdResultado(Metal.formatarPeso(total), legenda = "Peso total de ${lista.sumOf { it.dados.quantidade }} peça(s)")
+            OdResultado(Metal.formatarPeso(total), legenda = lista.sumOf { it.dados.quantidade }.let { n -> "Peso total de $n peça" + if (n == 1) "" else "s" })
             OdGrupoConfig(null) {
                 lista.forEach { (id, p) ->
                     LinhaLista(
