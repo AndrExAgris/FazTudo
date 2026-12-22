@@ -1,6 +1,18 @@
 package io.github.andrexagris.faztudo.telas
 
 import androidx.activity.compose.BackHandler
+import io.github.andrexagris.opendesign.odFamiliaCategoria
+import io.github.andrexagris.opendesign.odClicavel
+import io.github.andrexagris.opendesign.OdRaios
+import io.github.andrexagris.opendesign.OdMedidas
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -73,7 +85,10 @@ import kotlinx.serialization.json.Json
 /** [rotulo]: nome curto na lista do que já foi escolhido. */
 enum class Passo(val titulo: String, val rotulo: String = titulo) { Formato("Formato"), Material("Material"), Medida("Medida"), Quantidade("Comprimento e quantidade", "Tamanho"), Resumo("Resumo") }
 
-/** O que já foi escolhido no passo a passo. Voltar a um passo não apaga os outros. */
+/**
+ * O que já foi escolhido no passo a passo. Voltar a um passo não apaga os outros. Comprimento, largura e quantidade
+ * começam vazios: os padrões (6 m; 1 × 2 m nas chapas; 1 peça) só entram ao chegar no passo deles.
+ */
 @Serializable
 data class Rascunho(
     val perfil: String? = null,
@@ -86,11 +101,15 @@ data class Rascunho(
     val customizado: Long? = null,
     /** Perfil customizado de uma peça salva que não está mais entre os perfis salvos. */
     val customizadoEmbutido: PerfilCustomizado? = null,
-    val comprimento: Double? = 6.0,
-    val largura: Double? = 1.0,
-    val comprimentoChapa: Double? = 2.0,
-    val quantidade: Double? = 1.0,
+    val comprimento: Double? = null,
+    val largura: Double? = null,
+    val comprimentoChapa: Double? = null,
+    val quantidade: Double? = null,
 ) {
+    /** Os padrões do passo de comprimento e quantidade, sem trocar o que a pessoa já digitou. */
+    fun comPadroes(superficie: Boolean) = if (superficie) copy(largura = largura ?: 1.0, comprimentoChapa = comprimentoChapa ?: 2.0, quantidade = quantidade ?: 1.0)
+        else copy(comprimento = comprimento ?: 6.0, quantidade = quantidade ?: 1.0)
+
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
         val saver = Saver<Rascunho, String>({ json.encodeToString(serializer(), it) }, { json.decodeFromString(serializer(), it) })
@@ -103,8 +122,8 @@ data class Rascunho(
                 bitola = p.bitola, livre = p.bitola == null, medidas = p.medidas,
                 customizado = p.customizado?.let { c -> salvos.firstOrNull { it.dados == c }?.id },
                 customizadoEmbutido = p.customizado,
-                comprimento = if (sup) 6.0 else p.comprimento, largura = if (sup) p.larguraM else 1.0,
-                comprimentoChapa = if (sup) p.comprimento else 2.0, quantidade = p.quantidade.toDouble(),
+                comprimento = if (sup) null else p.comprimento, largura = if (sup) p.larguraM else null,
+                comprimentoChapa = if (sup) p.comprimento else null, quantidade = p.quantidade.toDouble(),
             )
         }
     }
@@ -206,8 +225,6 @@ fun TelaPeca(id: Long, aoVoltar: () -> Unit, editarCustomizado: (Long) -> Unit) 
     fun pronto(p: Passo) = when (p) {
         Passo.Formato -> formatoOk; Passo.Material -> materialOk; Passo.Medida -> medidaOk; Passo.Quantidade -> quantidadeOk; Passo.Resumo -> quantidadeOk
     }
-    /** Mostra o passo entre os escolhidos: o tamanho continua aparecendo mesmo com a medida por refazer. */
-    fun preenchido(p: Passo) = if (p == Passo.Quantidade) formatoOk && comp > 0 && larg > 0 && qtd > 0 else pronto(p)
     fun voltar() { if (passo.ordinal > 0) passo = Passo.entries[passo.ordinal - 1] else aoVoltar() }
     BackHandler(passo.ordinal > 0) { voltar() }
 
@@ -223,10 +240,12 @@ fun TelaPeca(id: Long, aoVoltar: () -> Unit, editarCustomizado: (Long) -> Unit) 
         destino = null
     }
 
+    // Os padrões de comprimento e quantidade aparecem só quando a pessoa chega nesse passo.
+    LaunchedEffect(passo) { if (passo == Passo.Quantidade && perfil != null) r = r.comPadroes(sup) }
+
     fun escolherFormato(p: Perfil) {
         val mesmo = perfil == p || (perfil?.tela == true && p.tela)
         if (!mesmo) r = r.copy(perfil = p.id, bitola = null, livre = false, medidas = emptyMap())
-        if (r.material == null) r = r.copy(material = bitolas.comuns(p).firstOrNull()?.id ?: Material.ACO)
         avancar(Passo.Material)
     }
     fun criarCustom() {
@@ -239,21 +258,18 @@ fun TelaPeca(id: Long, aoVoltar: () -> Unit, editarCustomizado: (Long) -> Unit) 
         key(passo) {
             OdColuna(padding) {
                 Text("Passo ${passo.ordinal + 1} de ${Passo.entries.size}: ${passo.titulo}", style = OdTema.tipografia.uiSubtitulo, color = OdTema.cores.texto)
-                // O que já foi escolhido; tocar volta ao passo.
-                val escolhidos = Passo.entries.filter { it != passo && it != Passo.Resumo && preenchido(it) }
-                if (escolhidos.isNotEmpty() && perfil != null) OdGrupoConfig(null) {
-                    escolhidos.forEach { p ->
-                        val texto = when (p) {
-                            Passo.Formato -> if (perfil == Perfil.Customizado) "Customizado: ${custom?.nome.orEmpty()}" else perfil.nome
-                            Passo.Material -> nomeMaterial(r.material, r.densidade, bitolas)
-                            Passo.Medida -> if (perfil == Perfil.Customizado) Metal.taxa(valor ?: 0.0, false)
-                                else (bitola?.nome ?: descreverMedidas(perfil, livres) ?: "Medida livre")
-                            Passo.Quantidade -> (if (sup) "${Formatos.numeroCurto(larg)} × ${Formatos.numeroCurto(comp)} m" else "${Formatos.numeroCurto(comp)} m") + ", $qtd peça" + if (qtd == 1) "" else "s"
-                            Passo.Resumo -> ""
-                        }
-                        OdLinhaValor(p.rotulo, texto, { passo = p }, icone = if (p == Passo.Formato) iconeFormato(perfil) else null)
+                // Resumo que cresce: só o que foi escolhido nos passos anteriores; tocar num item volta ao passo.
+                val anteriores = Passo.entries.filter { it.ordinal < passo.ordinal && it != Passo.Resumo && pronto(it) }
+                if (anteriores.isNotEmpty() && perfil != null) ResumoEscolhas(anteriores.map { p ->
+                    p to when (p) {
+                        Passo.Formato -> if (perfil == Perfil.Customizado) "Customizado: ${custom?.nome.orEmpty()}" else perfil.nome
+                        Passo.Material -> nomeMaterial(r.material, r.densidade, bitolas)
+                        Passo.Medida -> if (perfil == Perfil.Customizado) Metal.taxa(valor ?: 0.0, false)
+                            else (bitola?.nome ?: descreverMedidas(perfil, livres) ?: "Medida livre")
+                        Passo.Quantidade -> (if (sup) "${Formatos.numeroCurto(larg)} × ${Formatos.numeroCurto(comp)} m" else "${Formatos.numeroCurto(comp)} m") + ", $qtd peça" + if (qtd == 1) "" else "s"
+                        Passo.Resumo -> ""
                     }
-                }
+                }, iconeFormato(perfil)) { passo = it }
                 when (passo) {
                     Passo.Formato -> PassoFormato(perfil, ::escolherFormato) {
                         if (salvos.isNullOrEmpty()) criarCustom() else folhaCustom = true
@@ -317,7 +333,6 @@ fun TelaPeca(id: Long, aoVoltar: () -> Unit, editarCustomizado: (Long) -> Unit) 
             salvos.orEmpty().forEach { c ->
                 OdLinhaOpcao(c.dados.nome, perfil == Perfil.Customizado && c.id == r.customizado, {
                     r = r.copy(perfil = Perfil.Customizado.id, customizado = c.id, customizadoEmbutido = null, bitola = null, livre = false, medidas = emptyMap())
-                    if (r.material == null) r = r.copy(material = Material.ACO)
                     folhaCustom = false
                     passo = Passo.Material
                 }, descricao = "${Formatos.numero(c.dados.area(), 1)} mm²")
@@ -327,10 +342,37 @@ fun TelaPeca(id: Long, aoVoltar: () -> Unit, editarCustomizado: (Long) -> Unit) 
     }
 }
 
+/** Cor da ferramenta Peso de metal (família Aço do Open Design), na tela inicial e aqui dentro. */
+val COR_PESO = OdCor.Aco
+
+/**
+ * O que já foi escolhido, em fichas na cor da ferramenta ("Barra redonda · Aço carbono · 1/4\""). Cada ficha volta ao
+ * passo dela; a primeira leva o ícone do formato.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ResumoEscolhas(itens: List<Pair<Passo, String>>, icone: ImageVector, voltarPara: (Passo) -> Unit) {
+    val f = odFamiliaCategoria(odCorCategoria(COR_PESO))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(OdEspacos.e2), verticalArrangement = Arrangement.spacedBy(OdEspacos.e2)) {
+        itens.forEach { (p, texto) ->
+            Row(
+                Modifier.heightIn(min = OdMedidas.alvoToque).clip(RoundedCornerShape(OdRaios.painel)).background(f.fundo)
+                    .odClicavel({ voltarPara(p) }, navega = false)
+                    .semantics(mergeDescendants = true) { contentDescription = "${p.rotulo}: $texto. Tocar para mudar" }
+                    .padding(horizontal = OdEspacos.e3, vertical = OdEspacos.e2),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(OdEspacos.e2),
+            ) {
+                if (p == Passo.Formato) Icon(icone, null, Modifier.size(OdMedidas.icone), tint = f.texto)
+                Text(texto, style = OdTema.tipografia.uiMedio, color = f.fundoTexto)
+            }
+        }
+    }
+}
+
 /** Passo 1: grade de cartões por grupo. Três por linha; duas se o nome não couber (tela estreita ou fonte grande). */
 @Composable
 private fun PassoFormato(atual: Perfil?, escolher: (Perfil) -> Unit, customizado: () -> Unit) {
-    val cor = odCorCategoria(OdCor.Cobre)
+    val cor = odCorCategoria(COR_PESO)
     val escala = LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val colunas = if ((maxWidth - 28.dp) / 3 >= 104.dp * escala) 3 else 2

@@ -20,6 +20,10 @@ Itens adiados e ideias para depois.
 - Aço galvanizado usa a densidade do aço: a camada de zinco (cerca de 0,28 kg/m² na Z275) não entra.
 - Referência de telha metálica (a partir de cerca de 5%): não achei fonte de fabricante na pesquisa; as de rampa (NBR 9050:2020) e de fibrocimento (catálogo Brasilit, 5°) foram conferidas.
 
+## Cores livres
+
+- **Cobre** (`OdCor.Cobre`): era a cor do Peso de metal até a 0.2.0; desde a 0.2.1 o Peso de metal usa **Aço** (`OdCor.Aco`). O cobre está disponível para uma ferramenta futura. Cores em uso: Laranja (Orçamento), Esmeralda (Recibo), Violeta (Triângulo), Aço (Peso de metal), Verde-petróleo (Conversor).
+
 ## Adiado
 
 - Logo em SVG: esta versão aceita PNG, JPG e WebP.

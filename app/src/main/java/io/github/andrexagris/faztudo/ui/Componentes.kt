@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -88,6 +89,7 @@ fun LinhaLista(
     descricao: String? = null,
     valor: String? = null,
     icone: ImageVector? = null,
+    corIcone: Color? = null,
     final: @Composable RowScope.() -> Unit = {},
 ) {
     val c = OdTema.cores
@@ -97,7 +99,7 @@ fun LinhaLista(
         horizontalArrangement = Arrangement.spacedBy(OdEspacos.e3),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (icone != null) Icon(icone, null, tint = c.texto2)
+        if (icone != null) Icon(icone, null, tint = corIcone ?: c.texto2)
         Column(Modifier.weight(1f)) {
             Text(titulo, style = OdTema.tipografia.uiMedio, color = c.texto, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (descricao != null) Text(descricao, style = OdTema.tipografia.uiPequeno, color = c.texto2, maxLines = 2, overflow = TextOverflow.Ellipsis)

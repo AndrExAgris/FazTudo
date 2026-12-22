@@ -32,6 +32,8 @@ import io.github.andrexagris.opendesign.OdTema
 import io.github.andrexagris.opendesign.OdTipoBotao
 import io.github.andrexagris.opendesign.OdVazio
 import io.github.andrexagris.opendesign.rememberOdToasts
+import io.github.andrexagris.opendesign.odCorCategoria
+import io.github.andrexagris.opendesign.odFamiliaCategoria
 import kotlinx.coroutines.launch
 
 const val AVISO_PESO = "O peso é uma estimativa: o próprio fabricante trabalha com tolerância (a Gerdau admite 6% no vergalhão, por exemplo)."
@@ -75,6 +77,7 @@ fun TelaPeso(aoVoltar: () -> Unit, abrirPeca: (Long) -> Unit) {
                         descricao = "${Metal.detalhe(p)} · ${material(p)}",
                         valor = Metal.formatarPeso(p.subtotal),
                         icone = Perfil.deId(p.perfil)?.let { iconeFormato(it) },
+                        corIcone = odFamiliaCategoria(odCorCategoria(COR_PESO)).texto,
                     ) {
                         OdBotaoIcone(OdIcones.Lixeira, "Remover peça", {
                             escopo.launch {
