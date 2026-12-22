@@ -21,7 +21,6 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import io.github.andrexagris.faztudo.logica.Forma
 import io.github.andrexagris.faztudo.logica.Formatos
-import io.github.andrexagris.faztudo.logica.Material
 import io.github.andrexagris.faztudo.logica.Metal
 import io.github.andrexagris.faztudo.logica.PerfilCustomizado
 import io.github.andrexagris.faztudo.ui.Campo
@@ -65,7 +64,7 @@ fun TelaPerfilCustomizado(id: Long, aoVoltar: () -> Unit) {
             OdPainel(titulo = "Prévia") {
                 Previa(perfil.formas)
                 LinhaValor("Área da seção", "${Formatos.numero(area, 2)} mm²")
-                if (area > 0) LinhaValor("Em aço carbono", "${Formatos.numero(Metal.kgPorMetro(area, Material.Aco.densidade), 3)} kg/m")
+                if (area > 0) LinhaValor("Em aço carbono", "${Formatos.numero(Metal.kgPorMetro(area, Metal.DENSIDADE_ACO), 3)} kg/m")
                 if (area <= 0) OdAjuda("A área ficou zero ou negativa: confira as formas que subtraem.")
             }
             perfil.formas.forEachIndexed { i, f ->

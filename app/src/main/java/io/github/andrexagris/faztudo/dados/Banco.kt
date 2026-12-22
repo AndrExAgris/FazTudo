@@ -95,6 +95,8 @@ interface Acesso {
     @Query("SELECT * FROM pecas ORDER BY ordem") suspend fun pecasAgora(): List<PecaEntidade>
     @Insert suspend fun inserirPeca(p: PecaEntidade): Long
     @Query("DELETE FROM pecas WHERE id = :id") suspend fun excluirPeca(id: Long)
+    @Query("SELECT * FROM pecas WHERE id = :id") suspend fun peca(id: Long): PecaEntidade?
+    @Query("UPDATE pecas SET json = :json WHERE id = :id") suspend fun atualizarPeca(id: Long, json: String)
     @Query("DELETE FROM pecas") suspend fun limparPecas()
     @Query("SELECT COALESCE(MAX(ordem), 0) FROM pecas") suspend fun maiorOrdem(): Long
 

@@ -1,6 +1,6 @@
 {
- "versao": 1,
- "observacao": "Tabelas de bitolas do Peso de metal. Medidas em mm; kgM é o kg/m de catálogo para aço carbono (quando existe, vale mais que a geometria). Para editar, mantenha o mesmo formato.",
+ "versao": 2,
+ "observacao": "Tabelas do Peso de metal. Medidas em mm. kgM: kg/m de catálogo; kgM2: kg/m² de catálogo (chapas e telas). Sem \"material\", a tabela vale para aço carbono e os valores se ajustam aos outros materiais pela densidade; com \"material\", vale só para ele, sem ajuste. Para editar, mantenha o mesmo formato.",
  "tabelas": [
   {
    "perfil": "barra_redonda",
@@ -2735,7 +2735,7 @@
   },
   {
    "perfil": "chapa",
-   "fonte": "Espessuras comerciais de chapa de aço (bitola MSG e polegada). Digite a largura; o comprimento é o da peça.",
+   "fonte": "Espessuras comerciais de chapa de aço (bitola MSG e polegada). kg/m² = espessura × densidade.",
    "bitolas": [
     {
      "nome": "#26 (0,45 mm)",
@@ -2846,6 +2846,528 @@
      }
     }
    ]
+  },
+  {
+   "perfil": "chapa_xadrez",
+   "fonte": "Fábrica do Projeto, Tabela de Chapa Xadrez – Chapa Piso (peso teórico, atualizada em 29/04/2024). Confere com o SINAPI (chapa xadrez 6,30 mm: 54,53 kg/m²).",
+   "bitolas": [
+    {
+     "nome": "1/8\" (3,00 mm)",
+     "medidas": {
+      "e": 3.0
+     },
+     "kgM2": 27.0
+    },
+    {
+     "nome": "3/16\" (4,75 mm)",
+     "medidas": {
+      "e": 4.75
+     },
+     "kgM2": 41.0
+    },
+    {
+     "nome": "1/4\" (6,30 mm)",
+     "medidas": {
+      "e": 6.3
+     },
+     "kgM2": 54.0
+    },
+    {
+     "nome": "5/16\" (8,00 mm)",
+     "medidas": {
+      "e": 8.0
+     },
+     "kgM2": 68.0
+    },
+    {
+     "nome": "3/8\" (9,50 mm)",
+     "medidas": {
+      "e": 9.5
+     },
+     "kgM2": 81.0
+    }
+   ]
+  },
+  {
+   "perfil": "chapa_xadrez",
+   "material": "aluminio",
+   "fonte": "F.H. Brundle, chapa xadrez de alumínio padrão 5 barras (peso de catálogo por chapa 2000 × 1000 e 2500 × 1250 mm, dividido pela área). Espessura da base, sem o relevo.",
+   "bitolas": [
+    {
+     "nome": "2,0 mm (5 barras)",
+     "medidas": {
+      "e": 2.0
+     },
+     "kgM2": 5.76
+    },
+    {
+     "nome": "3,0 mm (5 barras)",
+     "medidas": {
+      "e": 3.0
+     },
+     "kgM2": 8.72
+    },
+    {
+     "nome": "4,5 mm (5 barras)",
+     "medidas": {
+      "e": 4.5
+     },
+     "kgM2": 13.04
+    },
+    {
+     "nome": "6,0 mm (5 barras)",
+     "medidas": {
+      "e": 6.0
+     },
+     "kgM2": 16.27
+    }
+   ]
+  },
+  {
+   "perfil": "chapa_expandida",
+   "fonte": "Fábrica do Projeto, Tabela de Chapa Expandida EXP / GME (peso aproximado em aço, atualizada em 29/04/2024). Ficaram de fora linhas com valor incoerente na fonte (EXP-5B, EXP-14B, EXP-38B, EXP-38C). A medida livre usa 2 × cordão × espessura ÷ malha menor: confere com a série GME e fica cerca de 9% abaixo da série EXP.",
+   "bitolas": [
+    {
+     "nome": "EXP-9A · malha 9 × 20, chapa 1,25",
+     "medidas": {
+      "a": 9,
+      "c": 1.5,
+      "e": 1.25
+     },
+     "kgM2": 3.6
+    },
+    {
+     "nome": "EXP-12A · malha 12 × 25, chapa 1,25",
+     "medidas": {
+      "a": 12,
+      "c": 1.5,
+      "e": 1.25
+     },
+     "kgM2": 2.7
+    },
+    {
+     "nome": "EXP-12B · malha 12 × 25, chapa 1,5",
+     "medidas": {
+      "a": 12,
+      "c": 1.8,
+      "e": 1.5
+     },
+     "kgM2": 3.87
+    },
+    {
+     "nome": "EXP-12D · malha 12 × 25, chapa 2,0",
+     "medidas": {
+      "a": 12,
+      "c": 2.5,
+      "e": 2.0
+     },
+     "kgM2": 7.1
+    },
+    {
+     "nome": "EXP-13A · malha 13,5 × 45, chapa 1,25",
+     "medidas": {
+      "a": 13.5,
+      "c": 2.5,
+      "e": 1.25
+     },
+     "kgM2": 4.0
+    },
+    {
+     "nome": "EXP-13C · malha 13,5 × 45, chapa 2,65",
+     "medidas": {
+      "a": 13.5,
+      "c": 3.5,
+      "e": 2.65
+     },
+     "kgM2": 12.2
+    },
+    {
+     "nome": "EXP-20A · malha 20 × 50, chapa 2,0",
+     "medidas": {
+      "a": 20,
+      "c": 2.5,
+      "e": 2.0
+     },
+     "kgM2": 4.25
+    },
+    {
+     "nome": "EXP-20B · malha 20 × 50, chapa 3,0",
+     "medidas": {
+      "a": 20,
+      "c": 3.5,
+      "e": 3.0
+     },
+     "kgM2": 9.2
+    },
+    {
+     "nome": "GME-3 · malha 34 × 133, chapa 4,75",
+     "medidas": {
+      "a": 34,
+      "c": 4.7,
+      "e": 4.75
+     },
+     "kgM2": 10.3
+    },
+    {
+     "nome": "GME-4 · malha 34 × 133, chapa 4,75",
+     "medidas": {
+      "a": 34,
+      "c": 6.8,
+      "e": 4.75
+     },
+     "kgM2": 14.9
+    },
+    {
+     "nome": "GME-5 · malha 34 × 133, chapa 6,35",
+     "medidas": {
+      "a": 34,
+      "c": 7.6,
+      "e": 6.35
+     },
+     "kgM2": 22.3
+    },
+    {
+     "nome": "GME-6 · malha 34 × 133, chapa 6,35",
+     "medidas": {
+      "a": 34,
+      "c": 9.5,
+      "e": 6.35
+     },
+     "kgM2": 27.9
+    },
+    {
+     "nome": "GME-3C · malha 41 × 133, chapa 4,75",
+     "medidas": {
+      "a": 41,
+      "c": 4.8,
+      "e": 4.75
+     },
+     "kgM2": 8.7
+    },
+    {
+     "nome": "GME-4C · malha 41 × 133, chapa 4,75",
+     "medidas": {
+      "a": 41,
+      "c": 6.5,
+      "e": 4.75
+     },
+     "kgM2": 11.8
+    },
+    {
+     "nome": "GME-6A · malha 41 × 133, chapa 6,35",
+     "medidas": {
+      "a": 41,
+      "c": 9.5,
+      "e": 6.35
+     },
+     "kgM2": 23.1
+    }
+   ]
+  },
+  {
+   "perfil": "tela_soldada",
+   "fonte": "Gerdau, Catálogo Construção Civil, Tela Soldada Nervurada (série Q, malha quadrada). O kg/m² é calculado pelo fio e pela abertura; o do catálogo fica até 2% acima (pontas dos painéis).",
+   "bitolas": [
+    {
+     "nome": "Q 61 · malha 15 × 15 cm, fio 3,4",
+     "medidas": {
+      "d": 3.4,
+      "a": 146.6,
+      "b": 146.6
+     }
+    },
+    {
+     "nome": "Q 75 · malha 15 × 15 cm, fio 3,8",
+     "medidas": {
+      "d": 3.8,
+      "a": 146.2,
+      "b": 146.2
+     }
+    },
+    {
+     "nome": "Q 92 · malha 15 × 15 cm, fio 4,2",
+     "medidas": {
+      "d": 4.2,
+      "a": 145.8,
+      "b": 145.8
+     }
+    },
+    {
+     "nome": "Q 113 · malha 10 × 10 cm, fio 3,8",
+     "medidas": {
+      "d": 3.8,
+      "a": 96.2,
+      "b": 96.2
+     }
+    },
+    {
+     "nome": "Q 138 · malha 10 × 10 cm, fio 4,2",
+     "medidas": {
+      "d": 4.2,
+      "a": 95.8,
+      "b": 95.8
+     }
+    },
+    {
+     "nome": "Q 159 · malha 10 × 10 cm, fio 4,5",
+     "medidas": {
+      "d": 4.5,
+      "a": 95.5,
+      "b": 95.5
+     }
+    },
+    {
+     "nome": "Q 196 · malha 10 × 10 cm, fio 5,0",
+     "medidas": {
+      "d": 5.0,
+      "a": 95.0,
+      "b": 95.0
+     }
+    },
+    {
+     "nome": "Q 246 · malha 10 × 10 cm, fio 5,6",
+     "medidas": {
+      "d": 5.6,
+      "a": 94.4,
+      "b": 94.4
+     }
+    },
+    {
+     "nome": "Q 283 · malha 10 × 10 cm, fio 6,0",
+     "medidas": {
+      "d": 6.0,
+      "a": 94.0,
+      "b": 94.0
+     }
+    }
+   ]
+  },
+  {
+   "perfil": "tela_ondulada",
+   "fonte": "Telart, Tabela padronizada de telas com malha quadrada (classe leve). kg/m² pela fórmula de tela tecida da Haver & Boecker, G = 12,7 × d² ÷ (abertura + d), para aço.",
+   "bitolas": [
+    {
+     "nome": "Malha 1/4\" (6,3 mm), fio 2,7",
+     "medidas": {
+      "d": 2.7,
+      "a": 6.3
+     }
+    },
+    {
+     "nome": "Malha 3/8\" (9,5 mm), fio 3,4",
+     "medidas": {
+      "d": 3.4,
+      "a": 9.5
+     }
+    },
+    {
+     "nome": "Malha 1/2\" (12,7 mm), fio 4,1",
+     "medidas": {
+      "d": 4.1,
+      "a": 12.7
+     }
+    },
+    {
+     "nome": "Malha 3/4\" (19,0 mm), fio 4,7",
+     "medidas": {
+      "d": 4.7,
+      "a": 19.0
+     }
+    },
+    {
+     "nome": "Malha 1\" (25,4 mm), fio 5,1",
+     "medidas": {
+      "d": 5.1,
+      "a": 25.4
+     }
+    },
+    {
+     "nome": "Malha 1 1/2\" (38,1 mm), fio 5,6",
+     "medidas": {
+      "d": 5.6,
+      "a": 38.1
+     }
+    },
+    {
+     "nome": "Malha 2\" (50,8 mm), fio 6,3",
+     "medidas": {
+      "d": 6.3,
+      "a": 50.8
+     }
+    }
+   ]
   }
- ]
+ ],
+ "materiais": [
+  {
+   "id": "aco",
+   "nome": "Aço carbono",
+   "densidade": 7850,
+   "fonte": "Densidade nominal do aço usada nas tabelas de massa por metro (ABNT NBR 7480; catálogos Gerdau)."
+  },
+  {
+   "id": "galvanizado",
+   "nome": "Aço galvanizado",
+   "densidade": 7850,
+   "fonte": "Aço-base, 7.850 kg/m³. O zinco não entra na conta: na classe Z275 (ABNT NBR 7008) são 275 g/m² somando as duas faces, cerca de 1% de uma chapa de 3 mm."
+  },
+  {
+   "id": "inox",
+   "nome": "Inox 304",
+   "densidade": 7930,
+   "fonte": "Inox 304 (EN 1.4301): 7,9 g/cm³ na EN 10088-1; 7,93 g/cm³ nas tabelas ASTM A240 usadas pelos distribuidores."
+  },
+  {
+   "id": "inox316",
+   "nome": "Inox 316",
+   "densidade": 8000,
+   "fonte": "Inox 316 (EN 1.4401): 8,0 g/cm³ (EN 10088-1, propriedades físicas). A declaração ambiental da Aperam dá 7,9 g/cm³ para o 316L."
+  },
+  {
+   "id": "aluminio",
+   "nome": "Alumínio",
+   "densidade": 2700,
+   "fonte": "Alumínio e ligas comuns de serralheria (1100, 5052, 6063): 2,68 a 2,71 g/cm³ (Aluminum Association)."
+  },
+  {
+   "id": "latao",
+   "nome": "Latão",
+   "densidade": 8500,
+   "fonte": "Latão de usinagem e de chapa (C36000, C26000): 8,5 g/cm³ (Copper Development Association)."
+  },
+  {
+   "id": "cobre",
+   "nome": "Cobre",
+   "densidade": 8960,
+   "fonte": "Cobre puro: 8,96 g/cm³ (valor de referência do elemento; os cobres comerciais C10100 a C11000 ficam em 8,89 a 8,94)."
+  },
+  {
+   "id": "bronze",
+   "nome": "Bronze",
+   "densidade": 8910,
+   "fonte": "Bronze SAE 660 (UNS C93200), o mais vendido em barra e bucha: 8,91 g/cm³ a 20 °C (dados da Copper Development Association, ficha da Concast)."
+  },
+  {
+   "id": "ferro_fundido",
+   "nome": "Ferro fundido",
+   "densidade": 7200,
+   "fonte": "Ferro fundido cinzento (EN-GJL-250, antigo GG-25): 7,2 g/cm³ (EN 1561; Matmatch). O nodular fica perto de 7,1."
+  }
+ ],
+ "comuns": {
+  "barra_redonda": [
+   "aco",
+   "inox",
+   "inox316",
+   "aluminio",
+   "latao",
+   "bronze",
+   "cobre",
+   "ferro_fundido"
+  ],
+  "barra_quadrada": [
+   "aco",
+   "inox",
+   "aluminio",
+   "latao"
+  ],
+  "barra_chata": [
+   "aco",
+   "galvanizado",
+   "inox",
+   "aluminio",
+   "cobre",
+   "latao"
+  ],
+  "barra_sextavada": [
+   "aco",
+   "inox",
+   "latao",
+   "aluminio"
+  ],
+  "tubo_redondo": [
+   "aco",
+   "galvanizado",
+   "inox",
+   "inox316",
+   "aluminio",
+   "cobre"
+  ],
+  "tubo_quadrado": [
+   "aco",
+   "galvanizado",
+   "inox",
+   "aluminio"
+  ],
+  "tubo_retangular": [
+   "aco",
+   "galvanizado",
+   "inox",
+   "aluminio"
+  ],
+  "cantoneira_iguais": [
+   "aco",
+   "galvanizado",
+   "inox",
+   "aluminio"
+  ],
+  "cantoneira_desiguais": [
+   "aco",
+   "galvanizado",
+   "inox",
+   "aluminio"
+  ],
+  "u_dobrado": [
+   "aco",
+   "galvanizado",
+   "inox",
+   "aluminio"
+  ],
+  "u_laminado": [
+   "aco",
+   "galvanizado"
+  ],
+  "i_w": [
+   "aco",
+   "galvanizado"
+  ],
+  "t": [
+   "aco",
+   "aluminio"
+  ],
+  "chapa": [
+   "aco",
+   "galvanizado",
+   "inox",
+   "inox316",
+   "aluminio",
+   "cobre",
+   "latao"
+  ],
+  "chapa_xadrez": [
+   "aco",
+   "aluminio"
+  ],
+  "chapa_expandida": [
+   "aco",
+   "galvanizado",
+   "inox",
+   "aluminio"
+  ],
+  "tela_soldada": [
+   "aco",
+   "galvanizado",
+   "inox"
+  ],
+  "tela_ondulada": [
+   "aco",
+   "galvanizado",
+   "inox"
+  ],
+  "customizado": [
+   "aco",
+   "inox",
+   "aluminio"
+  ]
+ }
 }

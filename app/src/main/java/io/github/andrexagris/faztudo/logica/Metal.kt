@@ -4,29 +4,54 @@ import kotlinx.serialization.Serializable
 import kotlin.math.PI
 import kotlin.math.sqrt
 
-/** Uma medida da seção de um perfil, sempre em milímetros. */
-data class Medida(val id: String, val nome: String)
+/** Uma medida do formato, sempre em milímetros. [opcional]: pode ficar vazia (a tela soldada repete a abertura). */
+data class Medida(val id: String, val nome: String, val opcional: Boolean = false)
+
+/** Grupos da tela de escolha do formato. */
+enum class Grupo(val nome: String) { Barras("Barras"), Tubos("Tubos"), Perfis("Perfis"), Chapas("Chapas e telas"), Outros("Outros") }
 
 /**
- * Perfis do peso de metal. [area] recebe as medidas em mm e devolve a área da seção em mm².
- * [catalogo]: perfis laminados, cuja tabela traz o kg/m do catálogo do fabricante (aço carbono).
+ * Formatos do peso de metal. [area] recebe as medidas em mm e devolve a área da seção em mm² (barras, tubos e perfis);
+ * [kgPorM2] devolve o kg/m² das chapas e telas ([superficie]). [catalogo]: perfis laminados, cuja tabela traz o kg/m do
+ * catálogo do fabricante. [cartao]: nome curto no cartão, embaixo do título do grupo.
  */
-enum class Perfil(val id: String, val nome: String, val medidas: List<Medida>, val catalogo: Boolean = false) {
-    BarraRedonda("barra_redonda", "Barra redonda", listOf(Medida("d", "Diâmetro"))),
-    BarraQuadrada("barra_quadrada", "Barra quadrada", listOf(Medida("a", "Lado"))),
-    BarraChata("barra_chata", "Barra chata", listOf(Medida("l", "Largura"), Medida("e", "Espessura"))),
-    BarraSextavada("barra_sextavada", "Barra sextavada", listOf(Medida("d", "Entre faces"))),
-    TuboRedondo("tubo_redondo", "Tubo redondo", listOf(Medida("d", "Diâmetro externo"), Medida("e", "Parede"))),
-    TuboQuadrado("tubo_quadrado", "Tubo quadrado (metalon)", listOf(Medida("a", "Lado"), Medida("e", "Parede"))),
-    TuboRetangular("tubo_retangular", "Tubo retangular (metalon)", listOf(Medida("l", "Largura"), Medida("h", "Altura"), Medida("e", "Parede"))),
-    CantoneiraIguais("cantoneira_iguais", "Cantoneira de abas iguais", listOf(Medida("a", "Aba"), Medida("e", "Espessura")), catalogo = true),
-    CantoneiraDesiguais("cantoneira_desiguais", "Cantoneira de abas desiguais", listOf(Medida("a", "Aba maior"), Medida("b", "Aba menor"), Medida("e", "Espessura"))),
-    UDobrado("u_dobrado", "Perfil U dobrado", listOf(Medida("h", "Alma"), Medida("b", "Aba"), Medida("e", "Espessura"))),
-    ULaminado("u_laminado", "Perfil U laminado", listOf(Medida("h", "Altura"), Medida("b", "Aba"), Medida("tw", "Alma"), Medida("tf", "Mesa")), catalogo = true),
-    IW("i_w", "Perfil I / W", listOf(Medida("h", "Altura"), Medida("b", "Mesa"), Medida("tw", "Alma"), Medida("tf", "Espessura da mesa")), catalogo = true),
-    T("t", "Perfil T", listOf(Medida("b", "Mesa"), Medida("h", "Altura"), Medida("e", "Espessura")), catalogo = true),
-    Chapa("chapa", "Chapa", listOf(Medida("l", "Largura"), Medida("e", "Espessura"))),
-    Customizado("customizado", "Perfil customizado", emptyList());
+enum class Perfil(
+    val id: String,
+    val nome: String,
+    val cartao: String,
+    val grupo: Grupo,
+    val medidas: List<Medida>,
+    val catalogo: Boolean = false,
+    val superficie: Boolean = false,
+) {
+    BarraRedonda("barra_redonda", "Barra redonda", "Redonda", Grupo.Barras, listOf(Medida("d", "Diâmetro"))),
+    BarraQuadrada("barra_quadrada", "Barra quadrada", "Quadrada", Grupo.Barras, listOf(Medida("a", "Lado"))),
+    BarraChata("barra_chata", "Barra chata", "Chata", Grupo.Barras, listOf(Medida("l", "Largura"), Medida("e", "Espessura"))),
+    BarraSextavada("barra_sextavada", "Barra sextavada", "Sextavada", Grupo.Barras, listOf(Medida("d", "Entre faces"))),
+    TuboRedondo("tubo_redondo", "Tubo redondo", "Redondo", Grupo.Tubos, listOf(Medida("d", "Diâmetro externo"), Medida("e", "Parede"))),
+    TuboQuadrado("tubo_quadrado", "Tubo quadrado (metalon)", "Quadrado", Grupo.Tubos, listOf(Medida("a", "Lado"), Medida("e", "Parede"))),
+    TuboRetangular("tubo_retangular", "Tubo retangular (metalon)", "Retangular", Grupo.Tubos, listOf(Medida("l", "Largura"), Medida("h", "Altura"), Medida("e", "Parede"))),
+    CantoneiraIguais("cantoneira_iguais", "Cantoneira de abas iguais", "Cantoneira", Grupo.Perfis, listOf(Medida("a", "Aba"), Medida("e", "Espessura")), catalogo = true),
+    CantoneiraDesiguais("cantoneira_desiguais", "Cantoneira de abas desiguais", "Cantoneira desigual", Grupo.Perfis, listOf(Medida("a", "Aba maior"), Medida("b", "Aba menor"), Medida("e", "Espessura"))),
+    UDobrado("u_dobrado", "Perfil U dobrado", "U dobrado", Grupo.Perfis, listOf(Medida("h", "Alma"), Medida("b", "Aba"), Medida("e", "Espessura"))),
+    ULaminado("u_laminado", "Perfil U laminado", "U laminado", Grupo.Perfis, listOf(Medida("h", "Altura"), Medida("b", "Aba"), Medida("tw", "Alma"), Medida("tf", "Mesa")), catalogo = true),
+    IW("i_w", "Perfil I / W", "I / W", Grupo.Perfis, listOf(Medida("h", "Altura"), Medida("b", "Mesa"), Medida("tw", "Alma"), Medida("tf", "Espessura da mesa")), catalogo = true),
+    T("t", "Perfil T", "T", Grupo.Perfis, listOf(Medida("b", "Mesa"), Medida("h", "Altura"), Medida("e", "Espessura")), catalogo = true),
+    Chapa("chapa", "Chapa lisa", "Chapa lisa", Grupo.Chapas, listOf(Medida("e", "Espessura")), superficie = true),
+    ChapaXadrez("chapa_xadrez", "Chapa xadrez", "Chapa xadrez", Grupo.Chapas, listOf(Medida("e", "Espessura nominal")), catalogo = true, superficie = true),
+    ChapaExpandida(
+        "chapa_expandida", "Chapa expandida", "Chapa expandida", Grupo.Chapas,
+        listOf(Medida("a", "Malha menor (de centro a centro)"), Medida("c", "Cordão"), Medida("e", "Espessura")), catalogo = true, superficie = true,
+    ),
+    TelaSoldada(
+        "tela_soldada", "Tela soldada", "Tela metálica", Grupo.Chapas,
+        listOf(Medida("d", "Diâmetro do fio"), Medida("a", "Abertura da malha"), Medida("b", "Abertura no outro sentido", opcional = true)), superficie = true,
+    ),
+    TelaOndulada("tela_ondulada", "Tela ondulada", "Tela metálica", Grupo.Chapas, listOf(Medida("d", "Diâmetro do fio"), Medida("a", "Abertura da malha")), superficie = true),
+    Customizado("customizado", "Perfil customizado", "Perfil customizado", Grupo.Outros, emptyList());
+
+    /** As duas telas aparecem num cartão só; a escolha entre soldada e ondulada fica no passo da medida. */
+    val tela: Boolean get() = this == TelaSoldada || this == TelaOndulada
 
     /** Área da seção em mm², pelas medidas. Faltando medida ou com medida impossível, devolve null. */
     fun area(m: Map<String, Double>): Double? {
@@ -34,7 +59,7 @@ enum class Perfil(val id: String, val nome: String, val medidas: List<Medida>, v
         return when (this) {
             BarraRedonda -> v("d")?.let { PI * it * it / 4 }
             BarraQuadrada -> v("a")?.let { it * it }
-            BarraChata, Chapa -> v("l")?.let { l -> v("e")?.let { l * it } }
+            BarraChata -> v("l")?.let { l -> v("e")?.let { l * it } }
             BarraSextavada -> v("d")?.let { sqrt(3.0) / 2 * it * it }
             TuboRedondo -> { val d = v("d") ?: return null; val e = v("e") ?: return null; if (2 * e >= d) null else PI / 4 * (d * d - (d - 2 * e) * (d - 2 * e)) }
             TuboQuadrado -> { val a = v("a") ?: return null; val e = v("e") ?: return null; if (2 * e >= a) null else a * a - (a - 2 * e) * (a - 2 * e) }
@@ -60,23 +85,49 @@ enum class Perfil(val id: String, val nome: String, val medidas: List<Medida>, v
                 if (2 * tf >= h || tw >= b) null else 2 * b * tf + (h - 2 * tf) * tw
             }
             T -> { val b = v("b") ?: return null; val h = v("h") ?: return null; val e = v("e") ?: return null; if (e >= h || e >= b) null else b * e + (h - e) * e }
-            Customizado -> null
+            Chapa, ChapaXadrez, ChapaExpandida, TelaSoldada, TelaOndulada, Customizado -> null
+        }
+    }
+
+    /**
+     * kg/m² das chapas e telas pela geometria (medidas em mm, densidade em kg/m³). A chapa xadrez depende da tabela do
+     * fabricante (ver [Metal.xadrezKgM2]) e devolve null aqui, como os formatos que não são de superfície.
+     */
+    fun kgPorM2(m: Map<String, Double>, densidade: Double): Double? {
+        fun v(id: String) = m[id]?.takeIf { it > 0 }
+        if (densidade <= 0) return null
+        return when (this) {
+            Chapa -> v("e")?.let { it * densidade / 1000 }
+            ChapaExpandida -> {
+                // Cada losango tem dois cordões de largura c e espessura e a cada passo a da malha menor.
+                val a = v("a") ?: return null; val c = v("c") ?: return null; val e = v("e") ?: return null
+                if (2 * c >= a) null else 2 * c * e / a * densidade / 1000
+            }
+            TelaSoldada -> {
+                // Fios retos nos dois sentidos: (1000 / passo) fios por metro, passo = abertura + fio.
+                val d = v("d") ?: return null; val a = v("a") ?: return null; val b = v("b") ?: a
+                PI * d * d / 4 * densidade / 1000 * (1 / (a + d) + 1 / (b + d))
+            }
+            TelaOndulada -> {
+                // Haver & Boecker, tela tecida de aço: G = 12,7 × d² ÷ (abertura + d), já com a ondulação dos fios.
+                val d = v("d") ?: return null; val a = v("a") ?: return null
+                Metal.FATOR_TELA_TECIDA * d * d / (a + d) * densidade / Metal.DENSIDADE_ACO
+            }
+            else -> null
         }
     }
 
     companion object { fun deId(id: String) = entries.firstOrNull { it.id == id } }
 }
 
-/** Materiais, com a densidade em kg/m³. */
-enum class Material(val id: String, val nome: String, val densidade: Double) {
-    Aco("aco", "Aço carbono", 7850.0),
-    Inox("inox", "Inox 304", 7930.0),
-    Aluminio("aluminio", "Alumínio", 2700.0),
-    Latao("latao", "Latão", 8500.0),
-    Cobre("cobre", "Cobre", 8960.0),
-    Outro("outro", "Outra densidade", 0.0);
-
-    companion object { fun deId(id: String) = entries.firstOrNull { it.id == id } ?: Aco }
+/** Material, com a densidade em kg/m³ e a fonte (lidos do bitolas.json). */
+@Serializable
+data class Material(val id: String, val nome: String, val densidade: Double, val fonte: String = "") {
+    companion object {
+        const val ACO = "aco"
+        /** Densidade digitada pela pessoa. */
+        const val OUTRO = "outro"
+    }
 }
 
 /** Forma usada para montar um perfil customizado. Medidas em mm; [x] e [y] posicionam o centro na prévia. */
@@ -130,13 +181,40 @@ data class Peca(
     val quantidade: Int = 1,
     val kgPorMetro: Double,
     val customizado: PerfilCustomizado? = null,
+    /** Chapas e telas: largura da peça em metros (o comprimento fica em [comprimento]) e o kg/m². */
+    val largura: Double? = null,
+    val kgPorM2: Double? = null,
 ) {
     val pesoPeca: Double get() = kgPorMetro * comprimento
     val subtotal: Double get() = pesoPeca * quantidade
+    val superficie: Boolean get() = Perfil.deId(perfil)?.superficie == true
+
+    /** Largura em metros; nas chapas salvas antes da versão 0.2 ela estava em medidas["l"], em mm. */
+    val larguraM: Double? get() = largura ?: medidas["l"]?.takeIf { superficie }?.div(1000)
+    val kgM2: Double? get() = kgPorM2 ?: larguraM?.takeIf { it > 0 }?.let { kgPorMetro / it }
 }
 
 object Metal {
     const val DENSIDADE_ACO = 7850.0
+
+    /** Constante da fórmula de peso de tela tecida de aço da Haver & Boecker (kg/m², fio e abertura em mm). */
+    const val FATOR_TELA_TECIDA = 12.7
+
+    /**
+     * kg/m² da chapa xadrez pela espessura nominal [e] (mm), a partir da tabela do fabricante ([pontos]: espessura → kg/m²).
+     * Entre duas linhas, interpola; fora da tabela, soma à chapa lisa o relevo da linha mais próxima.
+     */
+    fun xadrezKgM2(e: Double, pontos: List<Pair<Double, Double>>, densidadeBase: Double): Double? {
+        if (e <= 0 || pontos.isEmpty()) return null
+        val p = pontos.sortedBy { it.first }
+        fun lisa(x: Double) = x * densidadeBase / 1000
+        fun comRelevo(ref: Pair<Double, Double>) = lisa(e) + ref.second - lisa(ref.first)
+        if (e <= p.first().first) return comRelevo(p.first())
+        if (e >= p.last().first) return comRelevo(p.last())
+        val i = p.indexOfFirst { it.first >= e }
+        val (e0, k0) = p[i - 1]; val (e1, k1) = p[i]
+        return k0 + (k1 - k0) * (e - e0) / (e1 - e0)
+    }
 
     /** kg/m a partir da área em mm² e da densidade em kg/m³ (1 mm² × 1 m = 1e-6 m³). */
     fun kgPorMetro(areaMm2: Double, densidade: Double) = areaMm2 * densidade / 1_000_000
@@ -151,13 +229,24 @@ object Metal {
         if (kg >= 1000) "${Formatos.numero(kg / 1000, 3)} t (${Formatos.numero(kg, 2)} kg)" else "${Formatos.numero(kg, 2)} kg"
 
     /** Resumo em texto para compartilhar. */
-    fun resumo(pecas: List<Peca>, nomeBitola: (Peca) -> String): String = buildString {
+    /** "3,978 kg/m" ou, nas chapas e telas, "27,00 kg/m²". */
+    fun taxa(valor: Double, superficie: Boolean) = if (superficie) "${Formatos.numero(valor, 2)} kg/m²" else "${Formatos.numero(valor, 3)} kg/m"
+
+    /** "2 × 6 m · 3,978 kg/m" ou, nas chapas e telas, "2 peças de 1,2 × 3 m · 27,00 kg/m²". */
+    fun detalhe(p: Peca): String {
+        val l = p.larguraM
+        val k = p.kgM2
+        return if (p.superficie && l != null && k != null) {
+            "${p.quantidade} peça${if (p.quantidade == 1) "" else "s"} de ${Formatos.numeroCurto(l)} × ${Formatos.numeroCurto(p.comprimento)} m · ${taxa(k, true)}"
+        } else "${p.quantidade} × ${Formatos.numeroCurto(p.comprimento)} m · ${taxa(p.kgPorMetro, false)}"
+    }
+
+    fun resumo(pecas: List<Peca>, nomeBitola: (Peca) -> String, nomeMaterial: (Peca) -> String): String = buildString {
         appendLine("Peso de metal (Faz Tudo)")
         appendLine()
         pecas.forEachIndexed { i, p ->
-            val material = Material.deId(p.material).let { if (it == Material.Outro) "${Formatos.numeroCurto(p.densidade, 0)} kg/m³" else it.nome }
-            appendLine("${i + 1}. ${nomeBitola(p)} — $material")
-            appendLine("   ${p.quantidade} × ${Formatos.numeroCurto(p.comprimento)} m · ${Formatos.numero(p.kgPorMetro, 3)} kg/m = ${formatarPeso(p.subtotal)}")
+            appendLine("${i + 1}. ${nomeBitola(p)} — ${nomeMaterial(p)}")
+            appendLine("   ${detalhe(p)} = ${formatarPeso(p.subtotal)}")
         }
         appendLine()
         appendLine("Total: ${formatarPeso(total(pecas))}")

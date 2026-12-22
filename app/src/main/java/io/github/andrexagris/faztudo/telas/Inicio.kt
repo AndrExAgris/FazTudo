@@ -31,7 +31,7 @@ private val documentos = listOf(
 
 private val calculos = listOf(
     Ferramenta(Rotas.TRIANGULO, "Triângulo retângulo", "Telhado, rampa, esquadro", Icones.Triangulo, OdCor.Violeta),
-    Ferramenta(Rotas.PESO, "Peso de metal", "Barras, tubos, perfis e chapas", Icones.Peso, OdCor.Cobre),
+    Ferramenta(Rotas.PESO, "Peso de metal", "Barras, tubos, perfis, chapas e telas", Icones.Peso, OdCor.Cobre),
     Ferramenta(Rotas.CONVERSOR, "Conversor", "Milímetro e polegada", Icones.Regua, OdCor.VerdePetroleo),
 )
 

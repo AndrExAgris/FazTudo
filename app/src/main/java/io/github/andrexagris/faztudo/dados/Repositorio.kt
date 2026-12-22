@@ -100,6 +100,8 @@ class Repositorio(private val dao: Acesso, val imagens: Imagens) {
     val pecas: Flow<List<Salvo<Peca>>> = dao.pecas().map { l -> l.map { Salvo(it.id, json.decodeFromString<Peca>(it.json)) } }
     suspend fun adicionarPeca(p: Peca) = dao.inserirPeca(PecaEntidade(0, dao.maiorOrdem() + 1, json.encodeToString(Peca.serializer(), p)))
     suspend fun excluirPeca(id: Long) = dao.excluirPeca(id)
+    suspend fun peca(id: Long) = dao.peca(id)?.let { Salvo(it.id, json.decodeFromString<Peca>(it.json)) }
+    suspend fun atualizarPeca(id: Long, p: Peca) = dao.atualizarPeca(id, json.encodeToString(Peca.serializer(), p))
     suspend fun limparPecas() = dao.limparPecas()
 
     // Backup

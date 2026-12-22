@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone de formato do Peso de metal (24 × 24, uma cor: o app aplica a cor do tema). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:fillType="evenOdd" android:pathData="M4.5,3.5h15a1,1 0 0 1 1,1v15a1,1 0 0 1 -1,1h-15a1,1 0 0 1 -1,-1v-15a1,1 0 0 1 1,-1zM6,6v12h12v-12z"/>
+</vector>

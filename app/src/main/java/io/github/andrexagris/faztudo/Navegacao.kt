@@ -8,7 +8,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import io.github.andrexagris.faztudo.telas.TelaAdicionarPeca
 import io.github.andrexagris.faztudo.telas.TelaCliente
 import io.github.andrexagris.faztudo.telas.TelaClientes
 import io.github.andrexagris.faztudo.telas.TelaConfiguracoes
@@ -19,6 +18,7 @@ import io.github.andrexagris.faztudo.telas.TelaInicio
 import io.github.andrexagris.faztudo.telas.TelaOrcamento
 import io.github.andrexagris.faztudo.telas.TelaOrcamentos
 import io.github.andrexagris.faztudo.telas.TelaPerfilCustomizado
+import io.github.andrexagris.faztudo.telas.TelaPeca
 import io.github.andrexagris.faztudo.telas.TelaPeso
 import io.github.andrexagris.faztudo.telas.TelaRecibo
 import io.github.andrexagris.faztudo.telas.TelaRecibos
@@ -33,7 +33,6 @@ object Rotas {
     const val RECIBOS = "recibos"
     const val TRIANGULO = "triangulo"
     const val PESO = "peso"
-    const val PESO_ADICIONAR = "peso/adicionar"
     const val CONVERSOR = "conversor"
     const val CONFIGURACOES = "configuracoes"
     const val SOBRE = "sobre"
@@ -45,6 +44,7 @@ object Rotas {
     fun emissor(id: Long) = "emissor/$id"
     fun cliente(id: Long) = "cliente/$id"
     fun perfil(id: Long) = "perfil/$id"
+    fun peca(id: Long) = "peso/peca/$id"
 }
 
 private fun longo(nome: String) = navArgument(nome) { type = NavType.LongType; defaultValue = -1L }
@@ -78,8 +78,8 @@ fun Navegacao(prefs: OdPreferencias, aoMudarPrefs: (OdPreferencias) -> Unit) {
         composable("cliente/{id}", listOf(longo("id"))) { e -> TelaCliente(e.arg("id"), voltar) }
 
         composable(Rotas.TRIANGULO) { TelaTriangulo(voltar) }
-        composable(Rotas.PESO) { TelaPeso(voltar) { ir(Rotas.PESO_ADICIONAR) } }
-        composable(Rotas.PESO_ADICIONAR) { TelaAdicionarPeca(voltar) { ir(Rotas.perfil(it)) } }
+        composable(Rotas.PESO) { TelaPeso(voltar) { ir(Rotas.peca(it)) } }
+        composable("peso/peca/{id}", listOf(longo("id"))) { e -> TelaPeca(e.arg("id"), voltar) { ir(Rotas.perfil(it)) } }
         composable("perfil/{id}", listOf(longo("id"))) { e -> TelaPerfilCustomizado(e.arg("id"), voltar) }
         composable(Rotas.CONVERSOR) { TelaConversor(voltar) }
     }
