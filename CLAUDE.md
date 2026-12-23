@@ -6,9 +6,9 @@ App Android (Kotlin, Jetpack Compose, Room) com ferramentas offline de trabalho.
 
 O visual vem do Open Design, copiado para `opendesign/` (módulo Gradle `:opendesign`) pelo `ferramentas/instalar.py` do repositório OpenDesign. Nunca edite essa cópia.
 
-1. Atualize o clone (`git -C ~/code/OpenDesign pull --ff-only`, se houver rede) e compare `OPEN-DESIGN-VERSAO` (raiz deste repositório) com `~/code/OpenDesign/VERSION`.
+1. Atualize o clone (`git -C ~/Projetos/OpenDesign pull --ff-only`, se houver rede) e compare `OPEN-DESIGN-VERSAO` (raiz deste repositório) com `~/Projetos/OpenDesign/VERSION`.
 2. Se a daqui for mais antiga, leia o `CHANGELOG.md` do OpenDesign das versões depois dela, reinstale com
-   `cd ~/code/OpenDesign && python3 ferramentas/instalar.py android ../FazTudo/opendesign`,
+   `cd ~/Projetos/OpenDesign && python3 ferramentas/instalar.py android ../FazTudo/opendesign`,
    faça o que a seção "Nos projetos" de cada versão pede, rode `./gradlew :app:testDebugUnitTest :app:assembleDebug` e grave a versão nova em `OPEN-DESIGN-VERSAO`.
 3. Só depois siga com a tarefa, e conte na resposta que o Open Design foi atualizado.
 
