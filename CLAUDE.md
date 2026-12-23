@@ -20,4 +20,4 @@ O visual vem do Open Design, copiado para `opendesign/` (módulo Gradle `:opende
 
 ## Release
 
-Enviar uma tag `vX.Y.Z` gera o APK assinado e o GitHub Release (`.github/workflows/release.yml`). Antes, suba `versionCode` e `versionName` em `app/build.gradle.kts`. A chave fica fora do repositório, em `~/Documents/Backup/ChavesApps/FazTudo/`, e nos secrets do GitHub.
+Enviar uma tag `vX.Y.Z` gera o APK assinado e o GitHub Release (`.github/workflows/release.yml`). Antes, suba `versionCode` e `versionName` em `app/build.gradle.kts`. A chave fica fora do repositório, em `~/ChavesApps/FazTudo/`, e nos secrets do GitHub.
