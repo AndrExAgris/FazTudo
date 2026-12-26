@@ -15,7 +15,6 @@ Itens adiados e ideias para depois.
 - Testar nos aparelhos reais (Galaxy S20 FE e Galaxy A24): os testes desta versão foram no emulador (Android 15) e nos testes unitários. Na 0.2.0, a grade de formatos foi conferida no emulador com a largura do A24 (384 dp): 3 por linha com fonte normal e 2 com fonte 1,3.
 - Na 0.3.0, só no aparelho dá para conferir: o PDF final com fotos (tamanho e aparência), o leitor de QR de um banco com o código do Pix, a escolha de fotos e a assinatura com o dedo.
 - Cantoneira de abas desiguais: ainda sem catálogo de fabricante; aparece no app como "não conferido".
-- Mesa e alma dos quatro U laminados de alma grossa vêm de uma tabela do padrão americano, não de fabricante. Só entram na superfície para pintura; o peso é o do catálogo.
 - Chapa xadrez de aço: a tabela é a da Fábrica do Projeto (peso teórico, sem fabricante citado), que bate com o SINAPI em 6,30 mm (54 contra 54,53 kg/m²). Os catálogos da ArcelorMittal (Chapa Piso) e da Cosiaço não publicam o kg/m² na página; vale trocar pela tabela de uma usina quando houver.
 - Chapa xadrez de alumínio: a tabela é de um fabricante inglês (F.H. Brundle, padrão 5 barras, de 2 a 6 mm). Não achei tabela de fabricante brasileiro; as espessuras de 1,2 e 1,5 mm comuns aqui saem pela interpolação, abaixo da tabela.
 - Chapa expandida: tabela da Fábrica do Projeto. A série GME bate com a fórmula; a série EXP fica cerca de 9% acima dela. Ficaram de fora quatro linhas incoerentes na fonte (EXP-5B, EXP-14B, EXP-38B, EXP-38C).

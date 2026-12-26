@@ -6,6 +6,7 @@ import io.github.andrexagris.faztudo.logica.Metal
 import io.github.andrexagris.faztudo.logica.Peca
 import io.github.andrexagris.faztudo.logica.Perfil
 import io.github.andrexagris.faztudo.logica.PerfilCustomizado
+import io.github.andrexagris.faztudo.telas.avisoContorno
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -46,6 +47,21 @@ class PinturaTest {
             val p = peca(Perfil.deId(t.perfil)!!, bitola = b.nome, largura = 1.0)
             assertNotNull("${t.perfil} ${b.nome}", Metal.pinturaPeca(p, bitolas.medidas(p)))
         }
+    }
+
+    /** Só as quatro almas grossas do U têm a mesa e a alma fora do catálogo de um fabricante, e o aviso cita só as que estão na lista. */
+    @Test fun contornoForaDoCatalogoAvisa() {
+        val grossas = listOf("U 3\" × 8,93 kg/m", "U 4\" × 10,8 kg/m", "U 6\" × 19,4 kg/m", "U 8\" × 27,9 kg/m")
+        assertEquals(grossas, bitolas.arquivo.tabelas.flatMap { it.bitolas }.filter { it.contornoNaoConferido }.map { it.nome })
+        val fina = peca(Perfil.ULaminado, bitola = "U 3\" × 6,1 kg/m"); val grossa = peca(Perfil.ULaminado, bitola = grossas[0]); val tubo = peca(Perfil.TuboQuadrado, mapOf("a" to 50.0, "e" to 3.0))
+        assertNull(avisoContorno(listOf(fina, tubo), bitolas))
+        val aviso = avisoContorno(listOf(fina, grossa, tubo, grossa), bitolas)!!
+        assertTrue(aviso, "Perfil ${grossas[0]} vêm" in aviso && "6,1" !in aviso)
+        // As medidas digitadas por cima do nome não mudam de onde a bitola veio; sem bitola, não há o que avisar.
+        assertNull(avisoContorno(listOf(peca(Perfil.ULaminado, mapOf("h" to 76.2, "b" to 40.5, "tw" to 9.04, "tf" to 6.93))), bitolas))
+        val texto = Metal.resumo(listOf(grossa), { "U" }, { "aço" }, m2(grossa), aviso)
+        assertTrue(texto, aviso in texto)
+        assertTrue("Não conferido" !in Metal.resumo(listOf(fina), { "U" }, { "aço" }, m2(fina)))
     }
 
     @Test fun comprimentoPeloPeso() {

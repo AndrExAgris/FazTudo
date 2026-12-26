@@ -16,7 +16,7 @@ O visual vem do Open Design, copiado para `opendesign/` (módulo Gradle `:opende
 
 - `app/src/main/java/io/github/andrexagris/faztudo/logica`: cálculos puros (testados em `app/src/test`).
 - `.../pdf`: montagem dos PDFs em operações de desenho (testável) e o desenho no `PdfDocument`.
-- `.../dados`: Room e backup. `.../telas`: telas Compose. `app/src/main/assets/bitolas.json`: tabelas de bitolas com a fonte de cada uma (`naoConferida: true` aparece no app como "não conferido"; ao renomear uma bitola, guarde o nome antigo em `nomesAntigos`).
+- `.../dados`: Room e backup. `.../telas`: telas Compose. `app/src/main/assets/bitolas.json`: tabelas de bitolas com a fonte de cada uma (`naoConferida: true` aparece no app como "não conferido"; `contornoNaoConferido: true`, só na superfície para pintura; ao renomear uma bitola, guarde o nome antigo em `nomesAntigos`).
 - `Pix.kt` e `QrCode.kt` seguem os manuais do Banco Central; `PixTest` confere os exemplos oficiais.
 
 ## Dados salvos

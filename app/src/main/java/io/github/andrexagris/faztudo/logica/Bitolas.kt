@@ -15,6 +15,8 @@ data class Bitola(
     val nomesAntigos: List<String> = emptyList(),
     /** true quando a linha não pôde ser conferida com o catálogo de um fabricante (o app avisa). */
     val naoConferida: Boolean = false,
+    /** true quando o peso é de catálogo, mas a mesa e a alma vêm de uma tabela que não é de fabricante: a superfície para pintura é menos certa. */
+    val contornoNaoConferido: Boolean = false,
 )
 
 /**
@@ -59,6 +61,9 @@ class Bitolas(val arquivo: ArquivoBitolas) {
     /** As medidas da peça, completadas pela tabela: peças salvas antes da 0.3 não guardavam a mesa e a alma dos perfis I, W e U. */
     fun medidas(p: Peca): Map<String, Double> =
         Perfil.deId(p.perfil)?.let { bitola(it, p.material, p.bitola) }?.medidas.orEmpty() + p.medidas
+
+    /** A superfície para pintura desta peça usa medidas que não vieram do catálogo de um fabricante? */
+    fun contornoNaoConferido(p: Peca): Boolean = Perfil.deId(p.perfil)?.let { bitola(it, p.material, p.bitola) }?.contornoNaoConferido == true
 
     /** Densidade do material para o qual a tabela foi feita. */
     fun densidadeBase(t: TabelaBitolas?): Double = t?.material?.let { material(it)?.densidade } ?: Metal.DENSIDADE_ACO

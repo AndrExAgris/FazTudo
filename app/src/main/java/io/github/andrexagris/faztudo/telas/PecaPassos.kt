@@ -458,8 +458,9 @@ private fun PassoMedida(perfil: Perfil, r: Rascunho, bitolas: Bitolas, densidade
         tabela.bitolas.forEach { b ->
             val v = bitolas.calcular(perfil, r.material, b, emptyMap(), densidade)
             OdLinhaOpcao(b.nome, !r.livre && b == escolhida, { mudar(r.copy(bitola = b.nome, livre = false)); avancar() },
-                descricao = v?.let { Metal.taxa(it, perfil.superficie) + (if (b.kgM != null || b.kgM2 != null) " (catálogo)" else " (calculado)") + if (b.naoConferida) " · não conferido" else "" })
+                descricao = v?.let { Metal.taxa(it, perfil.superficie) + (if (b.kgM != null || b.kgM2 != null) " (catálogo)" else " (calculado)") + if (b.naoConferida) " · não conferido" else if (b.contornoNaoConferido) " · superfície não conferida" else "" })
         }
     }
+    if (tabela?.bitolas.orEmpty().any { it.contornoNaoConferido }) OdAjuda("Superfície não conferida: nessas medidas, a mesa e a alma vêm de uma tabela do padrão americano, não de um fabricante. Só muda a superfície para pintura; o peso é o do catálogo.")
     tabela?.let { OdAjuda("Fonte: ${it.fonte}") }
 }

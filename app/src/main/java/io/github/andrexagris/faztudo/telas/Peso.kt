@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import io.github.andrexagris.faztudo.dados.Salvo
+import io.github.andrexagris.faztudo.logica.Bitolas
 import io.github.andrexagris.faztudo.logica.Formatos
 import io.github.andrexagris.faztudo.logica.Metal
 import io.github.andrexagris.faztudo.logica.Peca
@@ -52,6 +53,13 @@ import kotlinx.coroutines.launch
 const val AVISO_PESO = "O peso é uma estimativa: o próprio fabricante trabalha com tolerância (a Gerdau admite 6% no vergalhão, por exemplo)."
 
 const val AVISO_PINTURA = "Aproximada: contorno externo de cada barra vezes o comprimento, mais as duas faces das chapas. Não desconta soldas e encontros entre as peças, nem conta as pontas e o lado de dentro dos tubos."
+
+/** O aviso das peças da lista que têm o contorno tirado de tabela que não é de fabricante, ou null se não há nenhuma. */
+fun avisoContorno(pecas: List<Peca>, bitolas: Bitolas): String? {
+    val nomes = pecas.filter(bitolas::contornoNaoConferido).map(::descreverPeca).distinct()
+    if (nomes.isEmpty()) return null
+    return "Não conferido: as medidas da mesa e da alma de ${nomes.joinToString("; ")} vêm de uma tabela do padrão americano, não de um fabricante. A superfície pode mudar um pouco; o peso é o do catálogo."
+}
 
 /** "Barra redonda 1\" (25,4 mm)", "Tela soldada Q 138 · malha 10 × 10 cm, fio 4,2", "Perfil customizado: Trilho" */
 fun descreverPeca(p: Peca): String {
@@ -108,15 +116,17 @@ fun TelaPeso(aoVoltar: () -> Unit, abrirPeca: (Long) -> Unit, levarParaOrcamento
             }
             OdAjuda("Toque numa peça para editar.")
             val pintura = remember(lista) { Metal.pintura(lista.map { it.dados }, app.bitolas::medidas) }
+            val avisoContorno = remember(lista) { avisoContorno(lista.map { it.dados }, app.bitolas) }
             OdPainel(titulo = "Superfície para pintura") {
                 if (pintura.m2 > 0) Text("Cerca de ${Formatos.numero(pintura.m2, 2)} m²", style = OdTema.tipografia.titleLg, color = OdTema.cores.texto)
                 if (pintura.fora.isNotEmpty()) OdAjuda("Fora da conta, por não dar para saber o contorno: ${pintura.fora.map(::descreverPeca).distinct().joinToString("; ")}.")
+                avisoContorno?.let { OdAjuda(it) }
                 OdAjuda(AVISO_PINTURA)
             }
             OdBotao("Adicionar peça", adicionar, Modifier.fillMaxWidth(), tipo = OdTipoBotao.Primario, icone = OdIcones.Somar)
             OdBotao("Levar para um orçamento", { levar = true }, Modifier.fillMaxWidth(), icone = Icones.Orcamento)
             OdBotao("Compartilhar resumo", {
-                compartilharTexto(contexto, "Peso de metal", Metal.resumo(lista.map { it.dados }, ::descreverPeca, ::material, pintura))
+                compartilharTexto(contexto, "Peso de metal", Metal.resumo(lista.map { it.dados }, ::descreverPeca, ::material, pintura, avisoContorno))
             }, Modifier.fillMaxWidth(), icone = Icones.Compartilhar)
             OdBotao("Limpar lista", { limpar = true }, Modifier.fillMaxWidth(), tipo = OdTipoBotao.Destrutivo, icone = OdIcones.Lixeira)
             OdAjuda(AVISO_PESO)

@@ -325,7 +325,7 @@ object Metal {
     }
 
     /** Resumo em texto para compartilhar, com a superfície para pintura quando houver. */
-    fun resumo(pecas: List<Peca>, nomeBitola: (Peca) -> String, nomeMaterial: (Peca) -> String, pintura: Pintura? = null): String = buildString {
+    fun resumo(pecas: List<Peca>, nomeBitola: (Peca) -> String, nomeMaterial: (Peca) -> String, pintura: Pintura? = null, avisoPintura: String? = null): String = buildString {
         appendLine("Peso de metal (Faz Tudo)")
         appendLine()
         pecas.forEachIndexed { i, p ->
@@ -334,7 +334,7 @@ object Metal {
         }
         appendLine()
         appendLine("Total: ${formatarPeso(total(pecas))}")
-        if (pintura != null && pintura.m2 > 0) appendLine("Superfície para pintura: cerca de ${Formatos.numero(pintura.m2, 2)} m² (sem descontar soldas e encontros)")
+        if (pintura != null && pintura.m2 > 0) appendLine("Superfície para pintura: cerca de ${Formatos.numero(pintura.m2, 2)} m² (sem descontar soldas e encontros)" + if (avisoPintura == null) "" else ". $avisoPintura")
         append("Estimativa: o peso real varia com a tolerância de fabricação.")
     }
 }

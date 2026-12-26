@@ -114,6 +114,15 @@ class TelasTest : BaseTelas() {
         assertEquals(12500L, o.total)
     }
 
+    @Test fun avisoDaSuperficieDoPerfilU() {
+        runBlocking { repo.adicionarPeca(io.github.andrexagris.faztudo.logica.Peca("u_laminado", "aco", 7850.0, "U 4\" × 10,8 kg/m", emptyMap(), 6.0, 2, 10.8)) }
+        tocar("Peso de metal", parte = true)
+        esperarTexto("Superfície para pintura"); esperarTexto("Perfil U 4\" × 10,8 kg/m vêm de uma tabela do padrão americano"); foto("60-aviso-superficie")
+        // Na escolha da medida, as quatro linhas ficam marcadas.
+        tocar("Adicionar peça", indice = 1); tocar("U laminado", parte = true); tocar("Aço carbono", parte = true)
+        esperarTexto("superfície não conferida"); esperarTexto("Só muda a superfície para pintura"); foto("61-u-laminado")
+    }
+
     @Test fun pecasVaoParaOrcamentoNovoEExistente() {
         exemplo()
         tocar("Peso de metal", parte = true)

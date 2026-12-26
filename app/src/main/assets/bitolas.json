@@ -2415,7 +2415,8 @@
       "tw": 9.04,
       "tf": 6.93
      },
-     "kgM": 8.93
+     "kgM": 8.93,
+     "contornoNaoConferido": true
     },
     {
      "nome": "U 4\" × 8,04 kg/m",
@@ -2445,7 +2446,8 @@
       "tw": 8.13,
       "tf": 7.52
      },
-     "kgM": 10.8
+     "kgM": 10.8,
+     "contornoNaoConferido": true
     },
     {
      "nome": "U 6\" × 12,2 kg/m",
@@ -2475,7 +2477,8 @@
       "tw": 11.1,
       "tf": 8.71
      },
-     "kgM": 19.4
+     "kgM": 19.4,
+     "contornoNaoConferido": true
     },
     {
      "nome": "U 8\" × 17,1 kg/m",
@@ -2505,7 +2508,8 @@
       "tw": 12.4,
       "tf": 9.5
      },
-     "kgM": 27.9
+     "kgM": 27.9,
+     "contornoNaoConferido": true
     },
     {
      "nome": "U 10\" × 22,8 kg/m",
