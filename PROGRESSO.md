@@ -28,7 +28,7 @@ Ponto de partida: tag local `antes-rodada-dez-2026` (v0.2.1). Open Design 2.2.0,
 
 ### Entrega
 
-- [ ] Versão 0.3.0, documentos, envio e conferência da release
+- [x] Versão 0.3.0 publicada em 26/12/2026 pelo GitHub Actions; assinatura conferida, igual à da 0.2.1
 
 ### Conferência das tabelas
 
