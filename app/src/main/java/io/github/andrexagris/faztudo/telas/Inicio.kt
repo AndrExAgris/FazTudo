@@ -1,6 +1,5 @@
 package io.github.andrexagris.faztudo.telas
 
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -12,7 +11,6 @@ import io.github.andrexagris.opendesign.OdBotaoIcone
 import io.github.andrexagris.opendesign.OdCartaoAtalho
 import io.github.andrexagris.opendesign.OdColuna
 import io.github.andrexagris.opendesign.OdCor
-import io.github.andrexagris.opendesign.OdEspacos
 import io.github.andrexagris.opendesign.OdEstiloAtalho
 import io.github.andrexagris.opendesign.OdGradeAtalhos
 import io.github.andrexagris.opendesign.OdIcones
@@ -20,13 +18,14 @@ import io.github.andrexagris.opendesign.OdTelaApp
 import io.github.andrexagris.opendesign.OdTipoBotao
 import io.github.andrexagris.opendesign.OdTituloSecao
 import io.github.andrexagris.opendesign.odCorCategoria
-import androidx.compose.foundation.layout.Arrangement
 
 private data class Ferramenta(val rota: String, val nome: String, val texto: String, val icone: ImageVector, val cor: OdCor)
 
 private val documentos = listOf(
     Ferramenta(Rotas.ORCAMENTOS, "Orçamento", "Itens, totais e PDF para o cliente", Icones.Orcamento, OdCor.Laranja),
-    Ferramenta(Rotas.RECIBOS, "Recibo", "Valor por extenso, assinatura e PDF", Icones.Recibo, OdCor.Esmeralda),
+    Ferramenta(Rotas.RECIBOS, "Recibo", "Valor por extenso e PDF", Icones.Recibo, OdCor.Esmeralda),
+    Ferramenta(Rotas.ORDENS, "Ordem de serviço", "Etapas, assinatura e PDF", Icones.Ordem, OdCor.Dourado),
+    Ferramenta(Rotas.PIX, "Cobrança Pix", "Código com valor e QR Code", Icones.Pix, OdCor.AzulAbissal),
 )
 
 private val calculos = listOf(
@@ -45,10 +44,7 @@ fun TelaInicio(abrir: (String) -> Unit) {
             Grade(documentos, abrir)
             OdTituloSecao("Cálculos")
             Grade(calculos, abrir)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(OdEspacos.e3)) {
-                OdBotao("Configurações", { abrir(Rotas.CONFIGURACOES) }, Modifier.weight(1f), tipo = OdTipoBotao.Terciario, icone = OdIcones.Configuracoes, navega = true)
-                OdBotao("Sobre", { abrir(Rotas.SOBRE) }, Modifier.weight(1f), tipo = OdTipoBotao.Terciario, icone = OdIcones.Info, navega = true)
-            }
+            OdBotao("Sobre", { abrir(Rotas.SOBRE) }, Modifier.fillMaxWidth(), tipo = OdTipoBotao.Terciario, icone = OdIcones.Info, navega = true)
         }
     }
 }

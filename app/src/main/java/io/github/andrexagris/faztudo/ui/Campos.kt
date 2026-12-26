@@ -1,5 +1,8 @@
 package io.github.andrexagris.faztudo.ui
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -85,7 +88,8 @@ fun CampoData(rotulo: String, dia: Long?, aoMudar: (Long?) -> Unit, modifier: Mo
         // camada por cima para abrir o calendário sem abrir o teclado (deixa o X clicável)
         Box(
             Modifier.matchParentSize().padding(end = if (opcional && dia != null) 56.dp else 0.dp)
-                .clickable(remember { MutableInteractionSource() }, null, onClickLabel = "Escolher data") { aberto = true },
+                .clickable(remember { MutableInteractionSource() }, null, onClickLabel = "Escolher data", role = Role.Button) { aberto = true }
+                .semantics { contentDescription = "$rotulo, " + (dia?.let { Formatos.data(it) } ?: "sem data") },
         )
     }
     if (aberto) {

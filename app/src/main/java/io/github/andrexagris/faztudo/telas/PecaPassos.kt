@@ -1,27 +1,19 @@
 package io.github.andrexagris.faztudo.telas
 
 import androidx.activity.compose.BackHandler
-import io.github.andrexagris.opendesign.odFamiliaCategoria
-import io.github.andrexagris.opendesign.odClicavel
-import io.github.andrexagris.opendesign.OdRaios
-import io.github.andrexagris.opendesign.OdMedidas
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.Alignment
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -36,10 +28,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.andrexagris.faztudo.R
 import io.github.andrexagris.faztudo.dados.Salvo
@@ -68,21 +64,23 @@ import io.github.andrexagris.opendesign.OdIcones
 import io.github.andrexagris.opendesign.OdItemFolha
 import io.github.andrexagris.opendesign.OdLinhaAcao
 import io.github.andrexagris.opendesign.OdLinhaOpcao
-import io.github.andrexagris.opendesign.OdLinhaValor
+import io.github.andrexagris.opendesign.OdMedidas
 import io.github.andrexagris.opendesign.OdPainel
+import io.github.andrexagris.opendesign.OdRaios
 import io.github.andrexagris.opendesign.OdResultado
 import io.github.andrexagris.opendesign.OdSegmentado
 import io.github.andrexagris.opendesign.OdTelaApp
 import io.github.andrexagris.opendesign.OdTema
 import io.github.andrexagris.opendesign.OdTipoBotao
 import io.github.andrexagris.opendesign.OdTituloSecao
+import io.github.andrexagris.opendesign.odClicavel
 import io.github.andrexagris.opendesign.odCorCategoria
+import io.github.andrexagris.opendesign.odFamiliaCategoria
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-/** Os passos de adicionar ou editar uma peça. */
-/** [rotulo]: nome curto na lista do que já foi escolhido. */
+/** Os passos de adicionar ou editar uma peça. [rotulo]: nome curto na lista do que já foi escolhido. */
 enum class Passo(val titulo: String, val rotulo: String = titulo) { Formato("Formato"), Material("Material"), Medida("Medida"), Quantidade("Comprimento e quantidade", "Tamanho"), Resumo("Resumo") }
 
 /**
@@ -105,6 +103,9 @@ data class Rascunho(
     val largura: Double? = null,
     val comprimentoChapa: Double? = null,
     val quantidade: Double? = null,
+    /** O comprimento sai do peso total digitado em [pesoAlvo] (kg), em vez de ser digitado. */
+    val peloPeso: Boolean = false,
+    val pesoAlvo: Double? = null,
 ) {
     /** Os padrões do passo de comprimento e quantidade, sem trocar o que a pessoa já digitou. */
     fun comPadroes(superficie: Boolean) = if (superficie) copy(largura = largura ?: 1.0, comprimentoChapa = comprimentoChapa ?: 2.0, quantidade = quantidade ?: 1.0)
@@ -202,8 +203,7 @@ fun TelaPeca(id: Long, aoVoltar: () -> Unit, editarCustomizado: (Long) -> Unit) 
     val perfil = r.perfil?.let { Perfil.deId(it) }
     val custom: PerfilCustomizado? = salvos?.firstOrNull { it.id == r.customizado }?.dados ?: r.customizadoEmbutido
     val densidade = if (r.material == Material.OUTRO) r.densidade ?: 0.0 else r.material?.let { bitolas.material(it)?.densidade } ?: 0.0
-    val tabela = perfil?.let { bitolas.tabela(it, r.material) }
-    val bitola: Bitola? = tabela?.bitolas?.firstOrNull { it.nome == r.bitola }.takeIf { !r.livre }
+    val bitola: Bitola? = perfil?.let { bitolas.bitola(it, r.material, r.bitola) }.takeIf { !r.livre }
     val livres = perfil?.medidas?.let { ms -> r.medidas.filterKeys { k -> ms.any { it.id == k } } }.orEmpty()
     /** kg/m (barras, tubos, perfis, customizado) ou kg/m² (chapas e telas). */
     val valor: Double? = when {
@@ -213,9 +213,9 @@ fun TelaPeca(id: Long, aoVoltar: () -> Unit, editarCustomizado: (Long) -> Unit) 
         else -> bitolas.calcular(perfil, r.material, bitola, livres, densidade)
     }
     val sup = perfil?.superficie == true
-    val comp = (if (sup) r.comprimentoChapa else r.comprimento) ?: 0.0
     val larg = if (sup) r.largura ?: 0.0 else 1.0
     val qtd = r.quantidade?.toInt() ?: 0
+    val comp = (if (r.peloPeso) Metal.comprimentoPeloPeso(r.pesoAlvo ?: 0.0, (valor ?: 0.0) * larg, qtd) else if (sup) r.comprimentoChapa else r.comprimento) ?: 0.0
     val pesoPeca = valor?.let { it * larg * comp }
 
     val formatoOk = perfil != null && (perfil != Perfil.Customizado || custom != null)
@@ -254,7 +254,7 @@ fun TelaPeca(id: Long, aoVoltar: () -> Unit, editarCustomizado: (Long) -> Unit) 
         editarCustomizado(-1)
     }
 
-    OdTelaApp(if (id > 0) "Editar peça" else "Adicionar peça", aoVoltar = ::voltar) { padding ->
+    OdTelaApp(if (id > 0) "Editar peça" else "Adicionar peça", aoVoltar = { voltar() }) { padding ->
         key(passo) {
             OdColuna(padding) {
                 Text("Passo ${passo.ordinal + 1} de ${Passo.entries.size}: ${passo.titulo}", style = OdTema.tipografia.uiSubtitulo, color = OdTema.cores.texto)
@@ -271,7 +271,7 @@ fun TelaPeca(id: Long, aoVoltar: () -> Unit, editarCustomizado: (Long) -> Unit) 
                     }
                 }, iconeFormato(perfil)) { passo = it }
                 when (passo) {
-                    Passo.Formato -> PassoFormato(perfil, ::escolherFormato) {
+                    Passo.Formato -> PassoFormato(perfil, { escolherFormato(it) }) {
                         if (salvos.isNullOrEmpty()) criarCustom() else folhaCustom = true
                     }
                     Passo.Material -> PassoMaterial(perfil, r, bitolas, todosMateriais, { todosMateriais = true }, { novo ->
@@ -287,13 +287,18 @@ fun TelaPeca(id: Long, aoVoltar: () -> Unit, editarCustomizado: (Long) -> Unit) 
                         OdBotao("Continuar", { avancar(Passo.Quantidade) }, Modifier.fillMaxWidth(), tipo = OdTipoBotao.Primario, habilitado = medidaOk)
                     } else if (perfil != null) PassoMedida(perfil, r, bitolas, densidade, valor, { r = it }, { avancar(Passo.Quantidade) })
                     Passo.Quantidade -> {
-                        if (sup) {
+                        OdSegmentado(listOf(false to "Sei o comprimento", true to "Sei o peso"), r.peloPeso, { r = r.copy(peloPeso = it) })
+                        if (r.peloPeso) {
+                            CampoNumero("Peso total", r.pesoAlvo, { r = r.copy(pesoAlvo = it) }, sufixo = "kg", ajuda = "De todas as peças juntas. O comprimento é calculado.")
+                            if (sup) CampoNumero("Largura", r.largura, { r = r.copy(largura = it) }, sufixo = "m")
+                        } else if (sup) {
                             Row(horizontalArrangement = Arrangement.spacedBy(OdEspacos.e2)) {
                                 CampoNumero("Largura", r.largura, { r = r.copy(largura = it) }, Modifier.weight(1f), sufixo = "m")
                                 CampoNumero("Comprimento", r.comprimentoChapa, { r = r.copy(comprimentoChapa = it) }, Modifier.weight(1f), sufixo = "m")
                             }
                         } else CampoNumero("Comprimento de cada peça", r.comprimento, { r = r.copy(comprimento = it) }, sufixo = "m", ajuda = "Barras e perfis costumam vir com 6 m.")
                         CampoNumero("Quantidade", r.quantidade, { r = r.copy(quantidade = it) }, casas = 0, inteiro = true)
+                        if (r.peloPeso && comp > 0) OdResultado("${Formatos.numeroCurto(comp)} m", legenda = if (qtd == 1) "Comprimento da peça" else "Comprimento de cada uma das $qtd peças")
                         if (pesoPeca != null && comp > 0 && larg > 0) OdAjuda("Cada peça: ${Metal.formatarPeso(pesoPeca)}.")
                         OdBotao("Ver resumo", { passo = Passo.Resumo }, Modifier.fillMaxWidth(), tipo = OdTipoBotao.Primario, habilitado = quantidadeOk)
                     }
@@ -402,9 +407,9 @@ private fun PassoMaterial(
     val outros = bitolas.materiais - comuns.toSet()
     fun escolher(m: String) {
         // A bitola continua escolhida se existir na tabela do novo material, pelo nome ou pelas mesmas medidas.
-        val antiga = perfil?.let { bitolas.tabela(it, r.material) }?.bitolas?.firstOrNull { it.nome == r.bitola }
+        val antiga = perfil?.let { bitolas.bitola(it, r.material, r.bitola) }
         val nova = if (perfil == null || r.bitola == null) null else bitolas.tabela(perfil, m)?.bitolas?.let { lista ->
-            lista.firstOrNull { it.nome == r.bitola } ?: antiga?.let { a -> lista.firstOrNull { it.medidas.isNotEmpty() && it.medidas == a.medidas } }
+            lista.firstOrNull { it.nome == antiga?.nome } ?: antiga?.let { a -> lista.firstOrNull { it.medidas.isNotEmpty() && it.medidas == a.medidas } }
         }
         // Sem correspondente, as medidas da bitola vão para a medida livre, para não se perderem.
         val perdeu = antiga != null && nova == null && antiga.medidas.isNotEmpty()
@@ -447,11 +452,13 @@ private fun PassoMedida(perfil: Perfil, r: Rascunho, bitolas: Bitolas, densidade
         if (perfil == Perfil.ChapaXadrez) OdAjuda("Pela tabela do fabricante: entre duas espessuras, o peso é interpolado.")
         OdBotao("Continuar", avancar, Modifier.fillMaxWidth(), tipo = OdTipoBotao.Primario, habilitado = valor != null)
     }
+    val escolhida = bitolas.bitola(perfil, r.material, r.bitola)
+    if (tabela?.bitolas.orEmpty().any { it.naoConferida }) OdAjuda("Não conferido: esta tabela não foi confirmada no catálogo de um fabricante. Confira o peso com o seu fornecedor.")
     if (tabela != null && tabela.bitolas.isNotEmpty()) OdGrupoConfig("Medidas padrão") {
         tabela.bitolas.forEach { b ->
             val v = bitolas.calcular(perfil, r.material, b, emptyMap(), densidade)
-            OdLinhaOpcao(b.nome, !r.livre && b.nome == r.bitola, { mudar(r.copy(bitola = b.nome, livre = false)); avancar() },
-                descricao = v?.let { Metal.taxa(it, perfil.superficie) + if (b.kgM != null || b.kgM2 != null) " (catálogo)" else "" })
+            OdLinhaOpcao(b.nome, !r.livre && b == escolhida, { mudar(r.copy(bitola = b.nome, livre = false)); avancar() },
+                descricao = v?.let { Metal.taxa(it, perfil.superficie) + (if (b.kgM != null || b.kgM2 != null) " (catálogo)" else " (calculado)") + if (b.naoConferida) " · não conferido" else "" })
         }
     }
     tabela?.let { OdAjuda("Fonte: ${it.fonte}") }

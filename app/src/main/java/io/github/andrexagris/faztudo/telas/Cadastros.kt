@@ -20,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -27,9 +28,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import io.github.andrexagris.faztudo.dados.EmissorSalvo
 import io.github.andrexagris.faztudo.logica.DadosCliente
@@ -40,6 +42,7 @@ import io.github.andrexagris.faztudo.ui.Icones
 import io.github.andrexagris.faztudo.ui.LinhaLista
 import io.github.andrexagris.faztudo.ui.TelaAssinatura
 import io.github.andrexagris.faztudo.ui.TipoCampo
+import io.github.andrexagris.faztudo.ui.LinhaBotoes
 import io.github.andrexagris.faztudo.ui.app
 import io.github.andrexagris.opendesign.OdAjuda
 import io.github.andrexagris.opendesign.OdBotao
@@ -60,7 +63,9 @@ import io.github.andrexagris.opendesign.OdTipoBotao
 import io.github.andrexagris.opendesign.OdTipoToast
 import io.github.andrexagris.opendesign.OdVazio
 import io.github.andrexagris.opendesign.rememberOdToasts
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 // ───────────── Emissores ─────────────
 
@@ -112,7 +117,7 @@ fun TelaEmissor(id: Long, aoVoltar: () -> Unit) {
     val erroDoc = Documento.erro(dados.documento)
     val escolherLogo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) escopo.launch {
-            val nome = repo.imagens.importar(uri)
+            val nome = withContext(Dispatchers.IO) { repo.imagens.importar(uri) }
             if (nome != null) dados = dados.copy(logo = nome) else toasts.mostrar("Não deu para abrir essa imagem.", OdTipoToast.Erro)
         }
     }
@@ -188,13 +193,15 @@ fun DialogoSair(aoSalvar: () -> Unit, aoDescartar: () -> Unit, aoFechar: () -> U
 @Composable
 fun MiniImagem(nome: String?, lado: Int, larga: Boolean = false) {
     val repo = app().repositorio
-    val bmp = remember(nome) { repo.imagens.carregar(nome)?.asImageBitmap() }
+    val px = with(LocalDensity.current) { (lado * if (larga) 2 else 1).dp.roundToPx() }
+    val bmp by produceState<ImageBitmap?>(null, nome) { value = withContext(Dispatchers.IO) { repo.imagens.miniatura(nome, px)?.asImageBitmap() } }
     val forma = RoundedCornerShape(OdRaios.controle)
     val mod = Modifier.height(lado.dp).then(if (larga) Modifier.size((lado * 2).dp, lado.dp) else Modifier.size(lado.dp))
         .clip(forma).background(if (larga) Color.White else OdTema.cores.superficieAlta)
     Box(mod, contentAlignment = Alignment.Center) {
-        if (bmp != null) Image(bmp, null, Modifier.fillMaxWidth(), contentScale = ContentScale.Fit)
-        else Text("—", color = OdTema.cores.texto3)
+        val pronta = bmp
+        if (pronta != null) Image(pronta, null, Modifier.fillMaxWidth(), contentScale = ContentScale.Fit)
+        else Text("-", color = OdTema.cores.texto3)
     }
 }
 
@@ -239,11 +246,11 @@ fun TelaCliente(id: Long, aoVoltar: () -> Unit) {
     BackHandler(alterado) { sair = true }
     OdTelaApp(if (id > 0) "Cliente" else "Novo cliente", aoVoltar = { if (alterado) sair = true else aoVoltar() }, toasts = toasts, acoes = {
         if (id > 0) OdBotaoIcone(OdIcones.Lixeira, "Excluir cliente", { excluir = true })
-        OdBotaoIcone(Icones.Salvar, "Salvar", ::salvar)
+        OdBotaoIcone(Icones.Salvar, "Salvar", { salvar() })
     }) { padding ->
         OdColuna(padding) {
             CamposCliente(dados, { dados = it })
-            OdBotao("Salvar", ::salvar, Modifier.fillMaxWidth(), tipo = OdTipoBotao.Primario, icone = Icones.Salvar)
+            OdBotao("Salvar", { salvar() }, Modifier.fillMaxWidth(), tipo = OdTipoBotao.Primario, icone = Icones.Salvar)
         }
     }
     if (excluir) OdDialogo("Excluir cliente?", "Os documentos já salvos continuam com os dados dele.", "Excluir", {
@@ -294,9 +301,9 @@ fun BlocoEmissor(dados: DadosEmissor, aoMudar: (DadosEmissor, Long?) -> Unit, ca
             Campo("E-mail", dados.email, { aoMudar(dados.copy(email = it), null) }, tipo = TipoCampo.Email)
             Campo("Chave Pix", dados.pix, { aoMudar(dados.copy(pix = it), null) }, tipo = TipoCampo.Email)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(OdEspacos.e2)) {
-            OdBotao("Escolher", { escolher = true }, Modifier.weight(1f), icone = Icones.Empresa)
-            OdBotao(if (editar) "Pronto" else "Digitar", { editar = !editar }, Modifier.weight(1f), tipo = OdTipoBotao.Contornado, icone = Icones.Editar)
+        LinhaBotoes { m ->
+            OdBotao("Escolher", { escolher = true }, m, icone = Icones.Empresa)
+            OdBotao(if (editar) "Pronto" else "Digitar", { editar = !editar }, m, tipo = OdTipoBotao.Contornado, icone = Icones.Editar)
         }
     }
     if (escolher) OdFolhaInferior({ escolher = false }, "Escolher emissor") {

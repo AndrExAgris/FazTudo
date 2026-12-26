@@ -18,7 +18,7 @@ fun TelaSobre(aoVoltar: () -> Unit) {
             OdPainel(titulo = "Faz Tudo") {
                 Text(
                     "Ferramentas offline para autônomos, serralheiros, marceneiros e quem trabalha em obra: orçamento, recibo, " +
-                        "triângulo retângulo, peso de metal e conversor de medidas.",
+                        "ordem de serviço, cobrança Pix, triângulo retângulo, peso de metal e conversor de medidas.",
                     style = OdTema.tipografia.bodyMdParagrafo,
                 )
             }
@@ -28,6 +28,7 @@ fun TelaSobre(aoVoltar: () -> Unit) {
                 OdLinhaConfig("Versão") { Text(BuildConfig.VERSION_NAME, style = OdTema.tipografia.ui) }
                 OdLinhaConfig("Licença", descricao = "GNU GPL 3.0: software livre, código aberto") {}
                 OdLinhaConfig("Visual", descricao = "Open Design") {}
+                OdLinhaConfig("Gerador de QR Code", descricao = "ZXing, licença Apache 2.0") {}
             }
             OdAjuda("Sem conta, sem anúncios, sem internet e sem coleta de dados. Tudo fica guardado só neste aparelho.")
         }

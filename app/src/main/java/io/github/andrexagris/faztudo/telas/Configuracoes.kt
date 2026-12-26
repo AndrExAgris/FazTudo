@@ -10,28 +10,29 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import io.github.andrexagris.opendesign.OdDialogo
-import io.github.andrexagris.opendesign.OdLinhaAcao
-import io.github.andrexagris.opendesign.OdTipoToast
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.time.LocalDate
-import java.time.LocalDateTime
 import io.github.andrexagris.faztudo.Ajustes
 import io.github.andrexagris.faztudo.FormatoRecibo
 import io.github.andrexagris.faztudo.Rotas
 import io.github.andrexagris.faztudo.logica.Unidade
 import io.github.andrexagris.faztudo.ui.Icones
+import io.github.andrexagris.opendesign.OdDialogo
 import io.github.andrexagris.opendesign.OdGrupoConfig
 import io.github.andrexagris.opendesign.OdIcones
+import io.github.andrexagris.opendesign.OdLinhaAcao
 import io.github.andrexagris.opendesign.OdLinhaEmpilhada
 import io.github.andrexagris.opendesign.OdLinhaInterruptor
 import io.github.andrexagris.opendesign.OdLinhaValor
 import io.github.andrexagris.opendesign.OdPreferencias
 import io.github.andrexagris.opendesign.OdSegmentado
 import io.github.andrexagris.opendesign.OdTelaConfiguracoes
+import io.github.andrexagris.opendesign.OdTipoToast
 import io.github.andrexagris.opendesign.rememberOdToasts
+import java.time.LocalDate
+import java.time.LocalDateTime
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun TelaConfiguracoes(
@@ -47,11 +48,13 @@ fun TelaConfiguracoes(
     val contexto = LocalContext.current
     val escopo = rememberCoroutineScope()
     var importar by remember { mutableStateOf<Uri?>(null) }
-    val exportar = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+    val exportar = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         if (uri != null) escopo.launch {
             try {
-                val texto = repo.exportar(LocalDateTime.now().toString())
-                withContext(Dispatchers.IO) { contexto.contentResolver.openOutputStream(uri)?.use { it.write(texto.toByteArray()) } }
+                withContext(Dispatchers.IO) {
+                    val saida = contexto.contentResolver.openOutputStream(uri, "wt") ?: error("sem acesso ao arquivo")
+                    saida.use { repo.exportar(it, LocalDateTime.now().toString()) }
+                }
                 toasts.mostrar("Backup salvo.")
             } catch (e: Exception) {
                 toasts.mostrar("Não deu para salvar o backup.", OdTipoToast.Erro)
@@ -77,13 +80,14 @@ fun TelaConfiguracoes(
         OdGrupoConfig("Cadastros") {
             OdLinhaValor("Emissores", null, { abrir(Rotas.EMISSORES) }, "Seus dados, logo, Pix e assinatura", Icones.Empresa)
             OdLinhaValor("Clientes", null, { abrir(Rotas.CLIENTES) }, "Sugeridos ao digitar o nome", Icones.Pessoa)
+            OdLinhaValor("Itens e serviços", null, { abrir(Rotas.CATALOGO) }, "Para reutilizar nos orçamentos", Icones.Livro)
         }
         OdGrupoConfig("Backup") {
             OdLinhaAcao("Exportar dados", {
-                exportar.launch("faztudo-backup-${LocalDate.now()}.json")
-            }, Icones.Exportar, descricao = "Emissores, clientes, orçamentos, recibos, perfis e a lista de peças num arquivo")
-            OdLinhaAcao("Importar dados", { abrir_.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }, Icones.Importar,
-                descricao = "Substitui os dados deste aparelho pelos do arquivo")
+                exportar.launch("faztudo-backup-${LocalDate.now()}.zip")
+            }, Icones.Exportar, descricao = "Cadastros, orçamentos com fotos, recibos, ordens de serviço, perfis e a lista de peças num arquivo")
+            OdLinhaAcao("Importar dados", { abrir_.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/json", "application/octet-stream", "text/plain")) }, Icones.Importar,
+                descricao = "Substitui os dados deste aparelho pelos do arquivo. Abre também os backups antigos (.json)")
         }
         extras()
         OdGrupoConfig(null) {
@@ -97,9 +101,10 @@ fun TelaConfiguracoes(
                 importar = null
                 escopo.launch {
                     try {
-                        val texto = withContext(Dispatchers.IO) { contexto.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() } } ?: error("vazio")
-                        val b = repo.importar(texto)
-                        toasts.mostrar("Backup importado: ${b.orcamentos.size} orçamento(s), ${b.recibos.size} recibo(s), ${b.emissores.size} emissor(es), ${b.clientes.size} cliente(s).")
+                        val b = withContext(Dispatchers.IO) { contexto.contentResolver.openInputStream(uri)?.use { repo.importar(it) } } ?: error("vazio")
+                        toasts.mostrar("Backup importado: ${b.orcamentos.size} orçamento(s), ${b.recibos.size} recibo(s), ${b.ordens.size} ordem(ns) de serviço, ${b.emissores.size} emissor(es), ${b.clientes.size} cliente(s).")
+                    } catch (e: CancellationException) {
+                        throw e
                     } catch (e: IllegalArgumentException) {
                         toasts.mostrar(e.message ?: "Arquivo inválido.", OdTipoToast.Erro)
                     } catch (e: Exception) {

@@ -7,7 +7,10 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -17,9 +20,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import io.github.andrexagris.opendesign.OdEspacos
 import io.github.andrexagris.opendesign.OdMedidas
@@ -80,6 +87,17 @@ fun Campo(
     )
 }
 
+/** Tela estreita ou letra grande: o que fica lado a lado não cabe mais. */
+@Composable
+fun telaApertada(): Boolean = LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale < 330
+
+/** Botões lado a lado, com a mesma largura; empilhados quando a tela está apertada. Passe o modificador recebido a cada um. */
+@Composable
+fun LinhaBotoes(botoes: @Composable (Modifier) -> Unit) {
+    if (telaApertada()) Column(verticalArrangement = Arrangement.spacedBy(OdEspacos.e2)) { botoes(Modifier.fillMaxWidth()) }
+    else Row(horizontalArrangement = Arrangement.spacedBy(OdEspacos.e2)) { botoes(Modifier.weight(1f)) }
+}
+
 /** Linha de lista tocável: título, descrição, valor à direita. Usada nas listas de documentos e cadastros. */
 @Composable
 fun LinhaLista(
@@ -93,6 +111,8 @@ fun LinhaLista(
     final: @Composable RowScope.() -> Unit = {},
 ) {
     val c = OdTema.cores
+    // Apertado, o valor vai para baixo do título, que precisa da largura toda.
+    val apertado = valor != null && telaApertada()
     Row(
         modifier.fillMaxWidth().heightIn(min = OdMedidas.alvoToque + 8.dp()).odClicavel(aoClicar)
             .padding(horizontal = OdEspacos.e4, vertical = OdEspacos.e2),
@@ -101,11 +121,28 @@ fun LinhaLista(
     ) {
         if (icone != null) Icon(icone, null, tint = corIcone ?: c.texto2)
         Column(Modifier.weight(1f)) {
-            Text(titulo, style = OdTema.tipografia.uiMedio, color = c.texto, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(titulo, style = OdTema.tipografia.uiMedio, color = c.texto, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (descricao != null) Text(descricao, style = OdTema.tipografia.uiPequeno, color = c.texto2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (apertado) Text(valor.orEmpty(), style = OdTema.tipografia.uiMedio, color = c.texto)
         }
-        if (valor != null) Text(valor, style = OdTema.tipografia.uiMedio, color = c.texto)
+        if (valor != null && !apertado) Text(valor, style = OdTema.tipografia.uiMedio, color = c.texto)
         final()
+    }
+}
+
+/** Linha com caixa de marcar; a linha inteira responde ao toque e o leitor de tela diz se está marcada. */
+@Composable
+fun LinhaMarcavel(titulo: String, marcada: Boolean, aoMudar: (Boolean) -> Unit, descricao: String? = null, riscada: Boolean = false, modifier: Modifier = Modifier) {
+    val c = OdTema.cores
+    Row(
+        modifier.fillMaxWidth().heightIn(min = OdMedidas.alvoToque).toggleable(marcada, role = Role.Checkbox, onValueChange = aoMudar).padding(vertical = OdEspacos.e1),
+        horizontalArrangement = Arrangement.spacedBy(OdEspacos.e3), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(marcada, null, colors = CheckboxDefaults.colors(checkedColor = c.primaria.cor, checkmarkColor = c.primaria.sobre, uncheckedColor = c.bordaControle))
+        Column(Modifier.weight(1f)) {
+            Text(titulo, style = OdTema.tipografia.uiMedio, color = if (riscada) c.texto2 else c.texto, textDecoration = if (riscada) TextDecoration.LineThrough else null)
+            if (descricao != null) Text(descricao, style = OdTema.tipografia.uiPequeno, color = c.texto2)
+        }
     }
 }
 

@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,6 +33,7 @@ import io.github.andrexagris.faztudo.ui.TelaAssinatura
 import io.github.andrexagris.faztudo.ui.TipoCampo
 import io.github.andrexagris.faztudo.ui.app
 import io.github.andrexagris.faztudo.ui.compartilharPdf
+import io.github.andrexagris.faztudo.ui.guardarEmJson
 import io.github.andrexagris.faztudo.ui.hoje
 import io.github.andrexagris.opendesign.OdAjuda
 import io.github.andrexagris.opendesign.OdBotao
@@ -72,7 +74,7 @@ fun TelaRecibos(aoVoltar: () -> Unit, abrir: (Long) -> Unit, duplicar: (Long) ->
                 }
             },
             AcaoDocumento("Duplicar", OdIcones.Copiar) { duplicar(it.id) },
-            AcaoDocumento("Excluir", OdIcones.Lixeira, perigo = true) { excluir = it.id },
+            AcaoDocumento("Excluir", OdIcones.Lixeira) { excluir = it.id },
         ),
         toasts, "Faça recibos com valor por extenso e assinatura. Um orçamento salvo também vira recibo com um toque.",
     )
@@ -91,13 +93,14 @@ fun TelaRecibo(id: Long, duplicarDe: Long, deOrcamento: Long, aoVoltar: () -> Un
     val toasts = rememberOdToasts()
     val contexto = LocalContext.current
     val emissores by repo.emissores.collectAsState(emptyList())
-    var r by remember { mutableStateOf<Recibo?>(null) }
-    var original by remember { mutableStateOf<Recibo?>(null) }
-    var idAtual by remember { mutableLongStateOf(id) }
+    var r by rememberSaveable(stateSaver = guardarEmJson(Recibo.serializer())) { mutableStateOf(null) }
+    var original by rememberSaveable(stateSaver = guardarEmJson(Recibo.serializer())) { mutableStateOf(null) }
+    var idAtual by rememberSaveable { mutableLongStateOf(id) }
     var sair by remember { mutableStateOf(false) }
-    var assinando by remember { mutableStateOf<String?>(null) } // "recebedor" ou "pagador"
+    var assinando by rememberSaveable { mutableStateOf<String?>(null) } // "recebedor" ou "pagador"
 
     LaunchedEffect(id, duplicarDe, deOrcamento) {
+        if (r != null) return@LaunchedEffect // voltou depois de o Android recriar a tela
         val base = when {
             id > 0 -> repo.recibo(id)
             duplicarDe > 0 -> repo.recibo(duplicarDe)?.let {
@@ -211,7 +214,7 @@ fun TelaRecibo(id: Long, duplicarDe: Long, deOrcamento: Long, aoVoltar: () -> Un
 }
 
 @Composable
-private fun BlocoAssinatura(quem: String, arquivo: String?, assinar: () -> Unit, remover: () -> Unit, usarSalva: (() -> Unit)? = null) {
+fun BlocoAssinatura(quem: String, arquivo: String?, assinar: () -> Unit, remover: () -> Unit, usarSalva: (() -> Unit)? = null) {
     Row(horizontalArrangement = Arrangement.spacedBy(OdEspacos.e3), verticalAlignment = Alignment.CenterVertically) {
         MiniImagem(arquivo, 56, larga = true)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(OdEspacos.e1)) {
