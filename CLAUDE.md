@@ -1,6 +1,6 @@
 # Faz Tudo
 
-App Android (Kotlin, Jetpack Compose, Room) com ferramentas offline de trabalho. O plano está em `PLANO.md` e o que ficou para depois em `PENDENCIAS.md`.
+App Android (Kotlin, Jetpack Compose, Room) com ferramentas offline de trabalho. O que ficou para depois está em `PENDENCIAS.md`.
 
 ## Antes de qualquer tarefa: versão do Open Design
 
