@@ -11,6 +11,10 @@ data class Bitola(
     val kgM: Double? = null,
     /** kg/m² de catálogo (chapas e telas); null = calcular pela geometria. */
     val kgM2: Double? = null,
+    /** Nomes desta linha em versões anteriores: as peças salvas guardam o nome. */
+    val nomesAntigos: List<String> = emptyList(),
+    /** true quando a linha não pôde ser conferida com o catálogo de um fabricante (o app avisa). */
+    val naoConferida: Boolean = false,
 )
 
 /**
@@ -45,6 +49,16 @@ class Bitolas(val arquivo: ArquivoBitolas) {
         val doFormato = arquivo.tabelas.filter { it.perfil == perfil.id }
         return doFormato.firstOrNull { material != null && it.material == material } ?: doFormato.firstOrNull { it.material == null }
     }
+
+    /** A linha da tabela com esse nome, atual ou de uma versão anterior. */
+    fun bitola(perfil: Perfil, material: String?, nome: String?): Bitola? {
+        val lista = nome?.let { tabela(perfil, material)?.bitolas } ?: return null
+        return lista.firstOrNull { it.nome == nome } ?: lista.firstOrNull { nome in it.nomesAntigos }
+    }
+
+    /** As medidas da peça, completadas pela tabela: peças salvas antes da 0.3 não guardavam a mesa e a alma dos perfis I, W e U. */
+    fun medidas(p: Peca): Map<String, Double> =
+        Perfil.deId(p.perfil)?.let { bitola(it, p.material, p.bitola) }?.medidas.orEmpty() + p.medidas
 
     /** Densidade do material para o qual a tabela foi feita. */
     fun densidadeBase(t: TabelaBitolas?): Double = t?.material?.let { material(it)?.densidade } ?: Metal.DENSIDADE_ACO

@@ -90,6 +90,48 @@ enum class Perfil(
     }
 
     /**
+     * Contorno externo da seção em mm, pelas medidas: o que o pincel alcança numa barra solta. Nos tubos, só o lado de
+     * fora; cantos vivos, sem descontar raios. null se faltar medida ou se o formato não tiver contorno definido.
+     */
+    fun contorno(m: Map<String, Double>): Double? {
+        fun v(id: String) = m[id]?.takeIf { it > 0 }
+        fun soma(vararg partes: Pair<String, Int>): Double? {
+            var total = 0.0
+            for ((id, vezes) in partes) total += (v(id) ?: return null) * vezes
+            return total.takeIf { it > 0 }
+        }
+        return when (this) {
+            BarraRedonda, TuboRedondo -> v("d")?.let { PI * it }
+            BarraQuadrada, TuboQuadrado -> soma("a" to 4)
+            BarraChata -> soma("l" to 2, "e" to 2)
+            BarraSextavada -> v("d")?.let { 2 * sqrt(3.0) * it }
+            TuboRetangular -> soma("l" to 2, "h" to 2)
+            CantoneiraIguais -> soma("a" to 4)
+            CantoneiraDesiguais -> soma("a" to 2, "b" to 2)
+            UDobrado -> soma("h" to 2, "b" to 4, "e" to -2)
+            ULaminado, IW -> soma("h" to 2, "b" to 4, "tw" to -2)
+            T -> soma("b" to 2, "h" to 2)
+            Chapa, ChapaXadrez, ChapaExpandida, TelaSoldada, TelaOndulada, Customizado -> null
+        }
+    }
+
+    /**
+     * Superfície para pintar de cada m² de chapa ou tela: as duas faces na chapa lisa e na xadrez; nas telas e na chapa
+     * expandida, o contorno dos fios ou cordões vezes o comprimento deles (o mesmo que entra no cálculo do peso).
+     */
+    fun pinturaPorM2(m: Map<String, Double>): Double? {
+        fun v(id: String) = m[id]?.takeIf { it > 0 }
+        // kg/m² com densidade 1000 = volume em mm (m³ de metal por mil m²).
+        fun fios(contorno: Double, area: Double) = kgPorM2(m, 1000.0)?.let { it * contorno / area }
+        return when (this) {
+            Chapa, ChapaXadrez -> 2.0
+            ChapaExpandida -> { val c = v("c") ?: return null; val e = v("e") ?: return null; fios(2 * (c + e), c * e) }
+            TelaSoldada, TelaOndulada -> { val d = v("d") ?: return null; fios(PI * d, PI * d * d / 4) }
+            else -> null
+        }
+    }
+
+    /**
      * kg/m² das chapas e telas pela geometria (medidas em mm, densidade em kg/m³). A chapa xadrez depende da tabela do
      * fabricante (ver [Metal.xadrezKgM2]) e devolve null aqui, como os formatos que não são de superfície.
      */
@@ -160,11 +202,22 @@ data class Forma(
     }
 }
 
+/** Perímetro externo da forma, em mm. */
+private fun Forma.perimetro(): Double = when (tipo) {
+    "retangulo" -> 2 * (a + b)
+    "circulo", "tubo" -> PI * a
+    "triangulo" -> a + 2 * sqrt(a * a / 4 + b * b) // isósceles, como na prévia
+    else -> 0.0
+}
+
 /** Perfil customizado salvo com nome. */
 @Serializable
 data class PerfilCustomizado(val nome: String, val formas: List<Forma>) {
     /** Soma das formas, descontando as que subtraem. */
     fun area(): Double = formas.sumOf { if (it.subtrai) -it.area() else it.area() }
+
+    /** Contorno externo em mm quando há uma só forma cheia; com várias, elas podem se encostar e o app não adivinha (null). */
+    fun contorno(): Double? = formas.filter { !it.subtrai }.singleOrNull()?.perimetro()?.takeIf { it > 0 }
 }
 
 /** Uma peça da lista do peso de metal. */
@@ -216,6 +269,41 @@ object Metal {
         return k0 + (k1 - k0) * (e - e0) / (e1 - e0)
     }
 
+    /** A peça como item de orçamento: descrição, quantidade e peso. O valor fica para a pessoa digitar. */
+    fun paraItem(p: Peca, nome: String, material: String): Item {
+        val l = p.larguraM
+        val tamanho = if (p.superficie && l != null) "${Formatos.numeroCurto(l)} × ${Formatos.numeroCurto(p.comprimento)} m" else "${Formatos.numeroCurto(p.comprimento)} m"
+        return Item("$nome, ${material.replaceFirstChar { it.lowercase() }}, $tamanho", p.quantidade.toDouble(), "un", 0, p.pesoPeca)
+    }
+
+    /** Superfície para pintura da lista: o total em m² e as peças que ficaram fora da conta. */
+    data class Pintura(val m2: Double, val fora: List<Peca>)
+
+    /** m² para pintar em cada peça ([medidas] completas), ou null quando não dá para saber o contorno. */
+    fun pinturaPeca(p: Peca, medidas: Map<String, Double>): Double? {
+        val perfil = Perfil.deId(p.perfil) ?: return null
+        if (perfil.superficie) {
+            val largura = p.larguraM ?: return null
+            return perfil.pinturaPorM2(medidas)?.let { it * largura * p.comprimento }
+        }
+        val contorno = if (perfil == Perfil.Customizado) p.customizado?.contorno() else perfil.contorno(medidas)
+        return contorno?.let { it / 1000 * p.comprimento }
+    }
+
+    fun pintura(pecas: List<Peca>, medidas: (Peca) -> Map<String, Double>): Pintura {
+        var total = 0.0
+        val fora = mutableListOf<Peca>()
+        for (p in pecas) pinturaPeca(p, medidas(p))?.let { total += it * p.quantidade } ?: fora.add(p)
+        return Pintura(total, fora)
+    }
+
+    /**
+     * Comprimento de cada peça, em metros, para que [quantidade] peças somem [pesoTotal] kg. [kgPorMetro] é o peso de um
+     * metro da peça (nas chapas, já vezes a largura).
+     */
+    fun comprimentoPeloPeso(pesoTotal: Double, kgPorMetro: Double, quantidade: Int): Double? =
+        if (pesoTotal > 0 && kgPorMetro > 0 && quantidade > 0) pesoTotal / (kgPorMetro * quantidade) else null
+
     /** kg/m a partir da área em mm² e da densidade em kg/m³ (1 mm² × 1 m = 1e-6 m³). */
     fun kgPorMetro(areaMm2: Double, densidade: Double) = areaMm2 * densidade / 1_000_000
 
@@ -228,7 +316,6 @@ object Metal {
     fun formatarPeso(kg: Double): String =
         if (kg >= 1000) "${Formatos.numero(kg / 1000, 3)} t (${Formatos.numero(kg, 2)} kg)" else "${Formatos.numero(kg, 2)} kg"
 
-    /** Resumo em texto para compartilhar. */
     /** "3,978 kg/m" ou, nas chapas e telas, "27,00 kg/m²". */
     fun taxa(valor: Double, superficie: Boolean) = if (superficie) "${Formatos.numero(valor, 2)} kg/m²" else "${Formatos.numero(valor, 3)} kg/m"
 
@@ -241,15 +328,17 @@ object Metal {
         } else "${p.quantidade} × ${Formatos.numeroCurto(p.comprimento)} m · ${taxa(p.kgPorMetro, false)}"
     }
 
-    fun resumo(pecas: List<Peca>, nomeBitola: (Peca) -> String, nomeMaterial: (Peca) -> String): String = buildString {
+    /** Resumo em texto para compartilhar, com a superfície para pintura quando houver. */
+    fun resumo(pecas: List<Peca>, nomeBitola: (Peca) -> String, nomeMaterial: (Peca) -> String, pintura: Pintura? = null): String = buildString {
         appendLine("Peso de metal (Faz Tudo)")
         appendLine()
         pecas.forEachIndexed { i, p ->
-            appendLine("${i + 1}. ${nomeBitola(p)} — ${nomeMaterial(p)}")
+            appendLine("${i + 1}. ${nomeBitola(p)}, ${nomeMaterial(p)}")
             appendLine("   ${detalhe(p)} = ${formatarPeso(p.subtotal)}")
         }
         appendLine()
         appendLine("Total: ${formatarPeso(total(pecas))}")
+        if (pintura != null && pintura.m2 > 0) appendLine("Superfície para pintura: cerca de ${Formatos.numero(pintura.m2, 2)} m² (sem descontar soldas e encontros)")
         append("Estimativa: o peso real varia com a tolerância de fabricação.")
     }
 }

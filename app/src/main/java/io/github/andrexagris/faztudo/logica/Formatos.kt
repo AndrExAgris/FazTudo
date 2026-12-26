@@ -32,7 +32,7 @@ object Formatos {
 
     /** Número com [casas] decimais fixas: 1234.5 → "1.234,50". */
     fun numero(valor: Double, casas: Int = 2): String {
-        if (valor.isNaN() || valor.isInfinite()) return "—"
+        if (valor.isNaN() || valor.isInfinite()) return "-"
         val fator = Math.pow(10.0, casas.toDouble())
         val arredondado = (abs(valor) * fator).roundToLong()
         val inteiro = arredondado / fator.toLong()

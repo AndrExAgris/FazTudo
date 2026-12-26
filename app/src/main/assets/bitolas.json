@@ -1770,7 +1770,7 @@
   },
   {
    "perfil": "cantoneira_iguais",
-   "fonte": "Cantoneiras laminadas de abas iguais, ASTM A36: kg/m de catálogo (Gerdau, Catálogo de Perfis e Cantoneiras). Conferir com a edição atual do catálogo.",
+   "fonte": "Gerdau, lâmina Cantoneiras de Abas Iguais (peso nominal). Conferida linha a linha em 12/2026.",
    "bitolas": [
     {
      "nome": "1/2\" × 1/8\"",
@@ -1922,7 +1922,7 @@
       "a": 50.8,
       "e": 6.35
      },
-     "kgM": 4.75
+     "kgM": 4.74
     },
     {
      "nome": "2\" × 5/16\"",
@@ -1986,7 +1986,7 @@
       "a": 76.2,
       "e": 7.94
      },
-     "kgM": 9.08
+     "kgM": 9.07
     },
     {
      "nome": "3\" × 3/8\"",
@@ -2010,7 +2010,7 @@
       "a": 101.6,
       "e": 6.35
      },
-     "kgM": 9.82
+     "kgM": 9.81
     },
     {
      "nome": "4\" × 5/16\"",
@@ -2018,7 +2018,7 @@
       "a": 101.6,
       "e": 7.94
      },
-     "kgM": 12.2
+     "kgM": 12.19
     },
     {
      "nome": "4\" × 3/8\"",
@@ -2026,7 +2026,7 @@
       "a": 101.6,
       "e": 9.52
      },
-     "kgM": 14.58
+     "kgM": 14.57
     },
     {
      "nome": "4\" × 1/2\"",
@@ -2034,13 +2034,13 @@
       "a": 101.6,
       "e": 12.7
      },
-     "kgM": 19.05
+     "kgM": 19.03
     }
    ]
   },
   {
    "perfil": "cantoneira_desiguais",
-   "fonte": "Medidas comuns de cantoneira de abas desiguais. kg/m calculado pela geometria.",
+   "fonte": "Medidas comuns de cantoneira de abas desiguais, sem catálogo de fabricante para conferir. kg/m calculado pela geometria.",
    "bitolas": [
     {
      "nome": "1 1/2\" × 1\" × 1/8\"",
@@ -2048,7 +2048,8 @@
       "a": 38.1,
       "b": 25.4,
       "e": 3.17
-     }
+     },
+     "naoConferida": true
     },
     {
      "nome": "2\" × 1 1/2\" × 3/16\"",
@@ -2056,7 +2057,8 @@
       "a": 50.8,
       "b": 38.1,
       "e": 4.76
-     }
+     },
+     "naoConferida": true
     },
     {
      "nome": "2 1/2\" × 1 1/2\" × 1/4\"",
@@ -2064,7 +2066,8 @@
       "a": 63.5,
       "b": 38.1,
       "e": 6.35
-     }
+     },
+     "naoConferida": true
     },
     {
      "nome": "3\" × 2\" × 1/4\"",
@@ -2072,7 +2075,8 @@
       "a": 76.2,
       "b": 50.8,
       "e": 6.35
-     }
+     },
+     "naoConferida": true
     },
     {
      "nome": "4\" × 3\" × 5/16\"",
@@ -2080,7 +2084,8 @@
       "a": 101.6,
       "b": 76.2,
       "e": 7.94
-     }
+     },
+     "naoConferida": true
     }
    ]
   },
@@ -2380,308 +2385,651 @@
   },
   {
    "perfil": "u_laminado",
-   "fonte": "Perfil U laminado (padrão americano, ASTM A36): kg/m de catálogo (Gerdau, Catálogo de Perfis). Conferir com a edição atual do catálogo.",
+   "fonte": "Gerdau, lâmina Perfil I e U (peso nominal). As almas mais grossas (3\" × 8,93; 4\" × 10,8; 6\" × 19,4; 8\" × 27,9) vêm do Product Handbook da Gerdau América do Norte (C 3×6, 4×7,25, 6×13 e 8×18,75 lb/pé). Conferida linha a linha em 12/2026.",
    "bitolas": [
     {
      "nome": "U 3\" × 6,1 kg/m",
      "medidas": {
-      "h": 76.2
+      "h": 76.2,
+      "b": 35.81,
+      "tw": 4.32,
+      "tf": 6.93
      },
      "kgM": 6.1
     },
     {
      "nome": "U 3\" × 7,44 kg/m",
      "medidas": {
-      "h": 76.2
+      "h": 76.2,
+      "b": 38.05,
+      "tw": 6.55,
+      "tf": 6.93
      },
      "kgM": 7.44
     },
     {
      "nome": "U 3\" × 8,93 kg/m",
      "medidas": {
-      "h": 76.2
+      "h": 76.2,
+      "b": 40.5,
+      "tw": 9.04,
+      "tf": 6.93
      },
      "kgM": 8.93
     },
     {
      "nome": "U 4\" × 8,04 kg/m",
      "medidas": {
-      "h": 101.6
+      "h": 101.6,
+      "b": 40.23,
+      "tw": 4.67,
+      "tf": 7.52
      },
      "kgM": 8.04
     },
     {
+     "nome": "U 4\" × 9,3 kg/m",
+     "medidas": {
+      "h": 101.6,
+      "b": 41.83,
+      "tw": 6.27,
+      "tf": 7.52
+     },
+     "kgM": 9.3
+    },
+    {
      "nome": "U 4\" × 10,8 kg/m",
      "medidas": {
-      "h": 101.6
+      "h": 101.6,
+      "b": 43.7,
+      "tw": 8.13,
+      "tf": 7.52
      },
      "kgM": 10.8
     },
     {
      "nome": "U 6\" × 12,2 kg/m",
      "medidas": {
-      "h": 152.4
+      "h": 152.4,
+      "b": 48.77,
+      "tw": 5.08,
+      "tf": 8.71
      },
      "kgM": 12.2
     },
     {
      "nome": "U 6\" × 15,6 kg/m",
      "medidas": {
-      "h": 152.4
+      "h": 152.4,
+      "b": 51.66,
+      "tw": 7.98,
+      "tf": 8.71
      },
-     "kgM": 15.6
+     "kgM": 15.62
     },
     {
      "nome": "U 6\" × 19,4 kg/m",
      "medidas": {
-      "h": 152.4
+      "h": 152.4,
+      "b": 54.8,
+      "tw": 11.1,
+      "tf": 8.71
      },
      "kgM": 19.4
     },
     {
      "nome": "U 8\" × 17,1 kg/m",
      "medidas": {
-      "h": 203.2
+      "h": 203.2,
+      "b": 57.4,
+      "tw": 5.59,
+      "tf": 9.5
      },
      "kgM": 17.1
     },
     {
      "nome": "U 8\" × 20,5 kg/m",
      "medidas": {
-      "h": 203.2
+      "h": 203.2,
+      "b": 59.51,
+      "tw": 7.7,
+      "tf": 9.5
      },
      "kgM": 20.5
     },
     {
      "nome": "U 8\" × 27,9 kg/m",
      "medidas": {
-      "h": 203.2
+      "h": 203.2,
+      "b": 64.2,
+      "tw": 12.4,
+      "tf": 9.5
      },
      "kgM": 27.9
     },
     {
      "nome": "U 10\" × 22,8 kg/m",
      "medidas": {
-      "h": 254.0
+      "h": 254.0,
+      "b": 66.04,
+      "tw": 6.1,
+      "tf": 11.1
      },
-     "kgM": 22.8
+     "kgM": 22.77
     },
     {
      "nome": "U 10\" × 29,8 kg/m",
      "medidas": {
-      "h": 254.0
+      "h": 254.0,
+      "b": 69.57,
+      "tw": 9.63,
+      "tf": 11.1
      },
-     "kgM": 29.8
+     "kgM": 29.76
     },
     {
      "nome": "U 12\" × 30,8 kg/m",
      "medidas": {
-      "h": 304.8
+      "h": 305.0,
+      "b": 74.0,
+      "tw": 7.2,
+      "tf": 12.7
      },
      "kgM": 30.8
     },
     {
-     "nome": "U 12\" × 37,2 kg/m",
+     "nome": "U 12\" × 37,0 kg/m",
      "medidas": {
-      "h": 304.8
+      "h": 305.0,
+      "b": 77.0,
+      "tw": 9.8,
+      "tf": 12.7
      },
-     "kgM": 37.2
+     "kgM": 37.0,
+     "nomesAntigos": [
+      "U 12\" × 37,2 kg/m"
+     ]
     }
    ]
   },
   {
    "perfil": "i_w",
-   "fonte": "Perfis I (padrão americano) e W (abas paralelas, ASTM A572): kg/m de catálogo (Gerdau, Catálogo de Perfis Estruturais). No W, o segundo número já é o kg/m.",
+   "fonte": "W: Gerdau, Perfis Estruturais, Tabela de Bitolas (10/18). I de 3\" a 6\": Gerdau, lâmina Perfil I e U; I de 8\" a 12\": Gerdau América do Norte, Product Handbook (S 8×18,4, 10×25,4 e 12×31,8). Conferida linha a linha em 12/2026. No W, o segundo número já é o kg/m.",
    "bitolas": [
     {
      "nome": "I 3\" × 8,48 kg/m",
+     "medidas": {
+      "h": 76.2,
+      "b": 59.18,
+      "tw": 4.32,
+      "tf": 6.6
+     },
      "kgM": 8.48
     },
     {
      "nome": "I 4\" × 11,46 kg/m",
+     "medidas": {
+      "h": 101.6,
+      "b": 67.6,
+      "tw": 4.9,
+      "tf": 7.44
+     },
      "kgM": 11.46
     },
     {
      "nome": "I 5\" × 14,88 kg/m",
+     "medidas": {
+      "h": 127.0,
+      "b": 76.3,
+      "tw": 5.44,
+      "tf": 8.28
+     },
      "kgM": 14.88
     },
     {
      "nome": "I 6\" × 18,6 kg/m",
+     "medidas": {
+      "h": 152.4,
+      "b": 84.63,
+      "tw": 5.89,
+      "tf": 9.12
+     },
      "kgM": 18.6
     },
     {
-     "nome": "I 8\" × 27,38 kg/m",
-     "kgM": 27.38
+     "nome": "I 8\" × 27,4 kg/m",
+     "medidas": {
+      "h": 203.0,
+      "b": 102.0,
+      "tw": 6.9,
+      "tf": 10.8
+     },
+     "kgM": 27.4,
+     "nomesAntigos": [
+      "I 8\" × 27,38 kg/m"
+     ]
     },
     {
      "nome": "I 10\" × 37,8 kg/m",
+     "medidas": {
+      "h": 254.0,
+      "b": 118.0,
+      "tw": 7.9,
+      "tf": 12.5
+     },
      "kgM": 37.8
     },
     {
-     "nome": "I 12\" × 47,32 kg/m",
-     "kgM": 47.32
+     "nome": "I 12\" × 47,3 kg/m",
+     "medidas": {
+      "h": 305.0,
+      "b": 127.0,
+      "tw": 8.9,
+      "tf": 13.8
+     },
+     "kgM": 47.3,
+     "nomesAntigos": [
+      "I 12\" × 47,32 kg/m"
+     ]
     },
     {
      "nome": "W 150 × 13,0",
+     "medidas": {
+      "h": 148.0,
+      "b": 100.0,
+      "tw": 4.3,
+      "tf": 4.9
+     },
      "kgM": 13.0
     },
     {
      "nome": "W 150 × 18,0",
+     "medidas": {
+      "h": 153.0,
+      "b": 102.0,
+      "tw": 5.8,
+      "tf": 7.1
+     },
      "kgM": 18.0
     },
     {
      "nome": "W 150 × 22,5",
+     "medidas": {
+      "h": 152.0,
+      "b": 152.0,
+      "tw": 5.8,
+      "tf": 6.6
+     },
      "kgM": 22.5
     },
     {
      "nome": "W 150 × 24,0",
+     "medidas": {
+      "h": 160.0,
+      "b": 102.0,
+      "tw": 6.6,
+      "tf": 10.3
+     },
      "kgM": 24.0
     },
     {
      "nome": "W 150 × 29,8",
+     "medidas": {
+      "h": 157.0,
+      "b": 153.0,
+      "tw": 6.6,
+      "tf": 9.3
+     },
      "kgM": 29.8
     },
     {
      "nome": "W 150 × 37,1",
+     "medidas": {
+      "h": 162.0,
+      "b": 154.0,
+      "tw": 8.1,
+      "tf": 11.6
+     },
      "kgM": 37.1
     },
     {
      "nome": "W 200 × 15,0",
+     "medidas": {
+      "h": 200.0,
+      "b": 100.0,
+      "tw": 4.3,
+      "tf": 5.2
+     },
      "kgM": 15.0
     },
     {
      "nome": "W 200 × 19,3",
+     "medidas": {
+      "h": 203.0,
+      "b": 102.0,
+      "tw": 5.8,
+      "tf": 6.5
+     },
      "kgM": 19.3
     },
     {
      "nome": "W 200 × 22,5",
+     "medidas": {
+      "h": 206.0,
+      "b": 102.0,
+      "tw": 6.2,
+      "tf": 8.0
+     },
      "kgM": 22.5
     },
     {
      "nome": "W 200 × 26,6",
+     "medidas": {
+      "h": 207.0,
+      "b": 133.0,
+      "tw": 5.8,
+      "tf": 8.4
+     },
      "kgM": 26.6
     },
     {
      "nome": "W 200 × 31,3",
+     "medidas": {
+      "h": 210.0,
+      "b": 134.0,
+      "tw": 6.4,
+      "tf": 10.2
+     },
      "kgM": 31.3
     },
     {
      "nome": "W 200 × 35,9",
+     "medidas": {
+      "h": 201.0,
+      "b": 165.0,
+      "tw": 6.2,
+      "tf": 10.2
+     },
      "kgM": 35.9
     },
     {
      "nome": "W 200 × 46,1",
+     "medidas": {
+      "h": 203.0,
+      "b": 203.0,
+      "tw": 7.2,
+      "tf": 11.0
+     },
      "kgM": 46.1
     },
     {
      "nome": "W 250 × 17,9",
+     "medidas": {
+      "h": 251.0,
+      "b": 101.0,
+      "tw": 4.8,
+      "tf": 5.3
+     },
      "kgM": 17.9
     },
     {
      "nome": "W 250 × 22,3",
+     "medidas": {
+      "h": 254.0,
+      "b": 102.0,
+      "tw": 5.8,
+      "tf": 6.9
+     },
      "kgM": 22.3
     },
     {
      "nome": "W 250 × 25,3",
+     "medidas": {
+      "h": 257.0,
+      "b": 102.0,
+      "tw": 6.1,
+      "tf": 8.4
+     },
      "kgM": 25.3
     },
     {
      "nome": "W 250 × 28,4",
+     "medidas": {
+      "h": 260.0,
+      "b": 102.0,
+      "tw": 6.4,
+      "tf": 10.0
+     },
      "kgM": 28.4
     },
     {
      "nome": "W 250 × 32,7",
+     "medidas": {
+      "h": 258.0,
+      "b": 146.0,
+      "tw": 6.1,
+      "tf": 9.1
+     },
      "kgM": 32.7
     },
     {
      "nome": "W 250 × 38,5",
+     "medidas": {
+      "h": 262.0,
+      "b": 147.0,
+      "tw": 6.6,
+      "tf": 11.2
+     },
      "kgM": 38.5
     },
     {
      "nome": "W 250 × 44,8",
+     "medidas": {
+      "h": 266.0,
+      "b": 148.0,
+      "tw": 7.6,
+      "tf": 13.0
+     },
      "kgM": 44.8
     },
     {
      "nome": "W 310 × 21,0",
+     "medidas": {
+      "h": 303.0,
+      "b": 101.0,
+      "tw": 5.1,
+      "tf": 5.7
+     },
      "kgM": 21.0
     },
     {
      "nome": "W 310 × 23,8",
+     "medidas": {
+      "h": 305.0,
+      "b": 101.0,
+      "tw": 5.6,
+      "tf": 6.7
+     },
      "kgM": 23.8
     },
     {
      "nome": "W 310 × 28,3",
+     "medidas": {
+      "h": 309.0,
+      "b": 102.0,
+      "tw": 6.0,
+      "tf": 8.9
+     },
      "kgM": 28.3
     },
     {
      "nome": "W 310 × 32,7",
+     "medidas": {
+      "h": 313.0,
+      "b": 102.0,
+      "tw": 6.6,
+      "tf": 10.8
+     },
      "kgM": 32.7
     },
     {
      "nome": "W 310 × 38,7",
+     "medidas": {
+      "h": 310.0,
+      "b": 165.0,
+      "tw": 5.8,
+      "tf": 9.7
+     },
      "kgM": 38.7
     },
     {
      "nome": "W 310 × 44,5",
+     "medidas": {
+      "h": 313.0,
+      "b": 166.0,
+      "tw": 6.6,
+      "tf": 11.2
+     },
      "kgM": 44.5
     },
     {
      "nome": "W 310 × 52,0",
+     "medidas": {
+      "h": 317.0,
+      "b": 167.0,
+      "tw": 7.6,
+      "tf": 13.2
+     },
      "kgM": 52.0
     },
     {
      "nome": "W 360 × 32,9",
+     "medidas": {
+      "h": 349.0,
+      "b": 127.0,
+      "tw": 5.8,
+      "tf": 8.5
+     },
      "kgM": 32.9
     },
     {
      "nome": "W 360 × 39,0",
+     "medidas": {
+      "h": 353.0,
+      "b": 128.0,
+      "tw": 6.5,
+      "tf": 10.7
+     },
      "kgM": 39.0
     },
     {
-     "nome": "W 360 × 44,0",
-     "kgM": 44.0
+     "nome": "W 360 × 44,6",
+     "medidas": {
+      "h": 352.0,
+      "b": 171.0,
+      "tw": 6.9,
+      "tf": 9.8
+     },
+     "kgM": 44.6,
+     "nomesAntigos": [
+      "W 360 × 44,0"
+     ]
     },
     {
      "nome": "W 360 × 51,0",
+     "medidas": {
+      "h": 355.0,
+      "b": 171.0,
+      "tw": 7.2,
+      "tf": 11.6
+     },
      "kgM": 51.0
     },
     {
      "nome": "W 410 × 38,8",
+     "medidas": {
+      "h": 399.0,
+      "b": 140.0,
+      "tw": 6.4,
+      "tf": 8.8
+     },
      "kgM": 38.8
     },
     {
      "nome": "W 410 × 46,1",
+     "medidas": {
+      "h": 403.0,
+      "b": 140.0,
+      "tw": 7.0,
+      "tf": 11.2
+     },
      "kgM": 46.1
     },
     {
      "nome": "W 410 × 53,0",
+     "medidas": {
+      "h": 403.0,
+      "b": 177.0,
+      "tw": 7.5,
+      "tf": 10.9
+     },
      "kgM": 53.0
     },
     {
      "nome": "W 460 × 52,0",
+     "medidas": {
+      "h": 450.0,
+      "b": 152.0,
+      "tw": 7.6,
+      "tf": 10.8
+     },
      "kgM": 52.0
     },
     {
      "nome": "W 460 × 60,0",
+     "medidas": {
+      "h": 455.0,
+      "b": 153.0,
+      "tw": 8.0,
+      "tf": 13.3
+     },
      "kgM": 60.0
     },
     {
      "nome": "W 530 × 66,0",
+     "medidas": {
+      "h": 525.0,
+      "b": 165.0,
+      "tw": 8.9,
+      "tf": 11.4
+     },
      "kgM": 66.0
     },
     {
      "nome": "W 530 × 72,0",
+     "medidas": {
+      "h": 524.0,
+      "b": 207.0,
+      "tw": 9.0,
+      "tf": 10.9
+     },
      "kgM": 72.0
     },
     {
      "nome": "W 610 × 101,0",
+     "medidas": {
+      "h": 603.0,
+      "b": 228.0,
+      "tw": 10.5,
+      "tf": 14.9
+     },
      "kgM": 101.0
     }
    ]
   },
   {
    "perfil": "t",
-   "fonte": "Perfil T de abas iguais em medidas comuns. kg/m calculado pela geometria (sem tabela de catálogo nesta versão).",
+   "fonte": "Gerdau, lâmina Perfil T (peso nominal). Conferida linha a linha em 12/2026.",
    "bitolas": [
     {
      "nome": "1\" × 1\" × 1/8\"",
@@ -2689,7 +3037,8 @@
       "b": 25.4,
       "h": 25.4,
       "e": 3.17
-     }
+     },
+     "kgM": 1.18
     },
     {
      "nome": "1 1/4\" × 1 1/4\" × 1/8\"",
@@ -2697,7 +3046,8 @@
       "b": 31.75,
       "h": 31.75,
       "e": 3.17
-     }
+     },
+     "kgM": 1.5
     },
     {
      "nome": "1 1/2\" × 1 1/2\" × 1/8\"",
@@ -2705,7 +3055,8 @@
       "b": 38.1,
       "h": 38.1,
       "e": 3.17
-     }
+     },
+     "kgM": 1.82
     },
     {
      "nome": "1 1/2\" × 1 1/2\" × 3/16\"",
@@ -2713,7 +3064,8 @@
       "b": 38.1,
       "h": 38.1,
       "e": 4.76
-     }
+     },
+     "kgM": 2.65
     },
     {
      "nome": "2\" × 2\" × 3/16\"",
@@ -2721,7 +3073,8 @@
       "b": 50.8,
       "h": 50.8,
       "e": 4.76
-     }
+     },
+     "kgM": 3.62
     },
     {
      "nome": "2\" × 2\" × 1/4\"",
@@ -2729,7 +3082,8 @@
       "b": 50.8,
       "h": 50.8,
       "e": 6.35
-     }
+     },
+     "kgM": 4.74
     }
    ]
   },
@@ -2849,7 +3203,7 @@
   },
   {
    "perfil": "chapa_xadrez",
-   "fonte": "Fábrica do Projeto, Tabela de Chapa Xadrez – Chapa Piso (peso teórico, atualizada em 29/04/2024). Confere com o SINAPI (chapa xadrez 6,30 mm: 54,53 kg/m²).",
+   "fonte": "Fábrica do Projeto, Tabela de Chapa Xadrez, Chapa Piso (peso teórico, atualizada em 29/04/2024). Confere com o SINAPI (chapa xadrez 6,30 mm: 54,53 kg/m²).",
    "bitolas": [
     {
      "nome": "1/8\" (3,00 mm)",
