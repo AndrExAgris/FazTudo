@@ -2,14 +2,20 @@ package io.github.andrexagris.faztudo
 
 import io.github.andrexagris.faztudo.logica.Ajuste
 import io.github.andrexagris.faztudo.logica.Categoria
+import io.github.andrexagris.faztudo.logica.CondicaoPagamento
 import io.github.andrexagris.faztudo.logica.DadosCliente
 import io.github.andrexagris.faztudo.logica.DadosEmissor
+import io.github.andrexagris.faztudo.logica.Etapa
+import io.github.andrexagris.faztudo.logica.Foto
 import io.github.andrexagris.faztudo.logica.Item
 import io.github.andrexagris.faztudo.logica.Orcamento
+import io.github.andrexagris.faztudo.logica.OrdemServico
 import io.github.andrexagris.faztudo.logica.Recibo
 import io.github.andrexagris.faztudo.pdf.OpImagem
 import io.github.andrexagris.faztudo.pdf.OpTexto
+import io.github.andrexagris.faztudo.pdf.Pagina
 import io.github.andrexagris.faztudo.pdf.PdfOrcamento
+import io.github.andrexagris.faztudo.pdf.PdfOrdem
 import io.github.andrexagris.faztudo.pdf.PdfRecibo
 import io.github.andrexagris.faztudo.pdf.Tamanhos
 import io.github.andrexagris.faztudo.pdf.medidorAproximado
@@ -134,5 +140,51 @@ class PdfTest {
         val r = Recibo(emissor = emissor, pagador = DadosCliente("Ana"), numero = 1, valor = 100, dataEmissao = hoje, assinaturaRecebedor = "ass1.png", assinaturaPagador = "ass2.png")
         val imagens = PdfRecibo(medidorAproximado).montar(r).ops.filterIsInstance<OpImagem>().map { it.arquivo }
         assertEquals(listOf("logo.png", "ass1.png", "ass2.png"), imagens)
+    }
+
+    @Test fun orcamentoComParcelasFotosEPeso() {
+        val o = orcamento().copy(
+            condicao = CondicaoPagamento(Ajuste("Sinal", taxa = 50.0), hoje, 2, hoje + 30),
+            fotos = List(5) { Foto("foto-$it.jpg", if (it == 0) "Portão antigo" else "") },
+        ).comItens(listOf(Item("Barra redonda", 4.0, "un", 0, 5.95)))
+        val paginas = PdfOrcamento(medidorAproximado).montar(o)
+        val t = paginas.flatMap { it.textos }
+        assertTrue(t.toString(), "Portão antigo" in t)
+        assertTrue(t.any { "Parcela 2 de 2" in it })
+        assertTrue(t.any { "23,80 kg" in it })
+        val fotos = paginas.flatMap { p -> p.ops.filterIsInstance<OpImagem>().filter { it.arquivo.endsWith(".jpg") } }
+        assertEquals(o.fotos.map { it.arquivo }, fotos.map { it.arquivo })
+        conferirAreaUtil(paginas)
+    }
+
+    /** Muitos tamanhos diferentes: nada sai da folha nem do cabeçalho de página. */
+    @Test fun nadaSaiDaFolha() {
+        for (n in 1..70) {
+            val o = orcamento(n).copy(condicao = CondicaoPagamento(parcelas = n % 61), fotos = List(n % 13) { Foto("foto-$it.jpg", "Legenda comprida da foto ".repeat(n % 9)) }, observacoes = "Linha\n".repeat(n))
+            conferirAreaUtil(PdfOrcamento(medidorAproximado).montar(o))
+            val s = OrdemServico.deOrcamento(o, 1, hoje).copy(etapas = List(n) { Etapa("Etapa $it " + "bem comprida ".repeat(it % 12), it % 2 == 0) }, observacoes = "x ".repeat(n * 20))
+            conferirAreaUtil(PdfOrdem(medidorAproximado).montar(s))
+        }
+    }
+
+    private fun conferirAreaUtil(paginas: List<Pagina>) = paginas.forEachIndexed { i, p ->
+        for (op in p.ops) when (op) {
+            is OpTexto -> assertTrue("página ${i + 1}: ${op.texto} em ${op.y}", op.y - op.tamanho >= 39f - op.tamanho * 0.5f && op.y <= p.altura - 39f)
+            is OpImagem -> assertTrue("página ${i + 1}: ${op.arquivo}", op.y >= 39f && op.y + op.altura <= p.altura - 39f && op.x >= 39f && op.x + op.largura <= p.largura - 39f)
+            else -> {}
+        }
+        assertTrue("Página ${i + 1} de ${paginas.size}" in p.textos)
+    }
+
+    @Test fun ordemDeServico() {
+        val s = OrdemServico.deOrcamento(orcamento(), 3, hoje).copy(etapas = listOf(Etapa("Medir", true), Etapa("Soldar")), assinaturaCliente = "ass.png", dataAssinatura = hoje)
+        val p = PdfOrdem(medidorAproximado).montar(s).single()
+        assertTrue("ORDEM DE SERVIÇO Nº 3" in p.textos)
+        assertTrue("Medir" in p.textos && "Soldar" in p.textos)
+        assertTrue("Assinado em 17/12/2026" in p.textos)
+        assertTrue("sem valores", p.textos.none { "R$" in it })
+        assertTrue("Cliente: Maria Souza" in p.textos)
+        // Vazia também sai.
+        assertEquals(1, PdfOrdem(medidorAproximado).montar(OrdemServico()).size)
     }
 }

@@ -1,12 +1,13 @@
 package io.github.andrexagris.faztudo.pdf
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import io.github.andrexagris.faztudo.dados.Imagens
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.OutputStream
 
@@ -32,11 +33,25 @@ class DesenhoAndroid(private val pastaImagens: File) : Medidor {
                 desenhar(pagina.canvas, p, imagens)
                 doc.finishPage(pagina)
             }
-            doc.writeTo(saida)
+            val temFoto = paginas.any { p -> p.ops.any { it is OpImagem && it.arquivo.endsWith(".jpg") } }
+            if (!temFoto) doc.writeTo(saida)
+            else saida.write(CompactarPdf.compactar(ByteArrayOutputStream().also { doc.writeTo(it) }.toByteArray(), ::jpeg))
         } finally {
             doc.close()
             imagens.values.forEach { it?.recycle() }
         }
+    }
+
+    private fun jpeg(rgb: ByteArray, largura: Int, altura: Int): ByteArray? {
+        val cores = IntArray(largura * altura) { i ->
+            val k = i * 3
+            (0xFF shl 24) or ((rgb[k].toInt() and 0xFF) shl 16) or ((rgb[k + 1].toInt() and 0xFF) shl 8) or (rgb[k + 2].toInt() and 0xFF)
+        }
+        val bmp = Bitmap.createBitmap(cores, largura, altura, Bitmap.Config.ARGB_8888)
+        val saida = ByteArrayOutputStream()
+        val ok = bmp.compress(Bitmap.CompressFormat.JPEG, 80, saida)
+        bmp.recycle()
+        return if (ok) saida.toByteArray() else null
     }
 
     private fun desenhar(c: Canvas, p: Pagina, imagens: MutableMap<String, Bitmap?>) {
@@ -65,7 +80,10 @@ class DesenhoAndroid(private val pastaImagens: File) : Medidor {
                 op.borda?.let { tinta.style = Paint.Style.STROKE; tinta.strokeWidth = 0.6f; tinta.color = it.toInt(); c.drawRect(r, tinta) }
             }
             is OpImagem -> {
-                val bmp = imagens.getOrPut(op.arquivo) { BitmapFactory.decodeFile(File(pastaImagens, op.arquivo).path) } ?: continue
+                val bmp = imagens.getOrPut(op.arquivo) {
+                    // Cerca de 200 pontos por polegada no tamanho impresso: nítido no papel sem pesar na memória.
+                    Imagens.lerReduzida(File(pastaImagens, op.arquivo), (maxOf(op.largura, op.altura) / 72 * 200).toInt())
+                } ?: continue
                 val escala = minOf(op.largura / bmp.width, op.altura / bmp.height)
                 val w = bmp.width * escala
                 val h = bmp.height * escala
