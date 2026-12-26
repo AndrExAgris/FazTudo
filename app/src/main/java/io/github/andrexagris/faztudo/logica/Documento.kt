@@ -15,8 +15,15 @@ object Documento {
         return dv(9) == d[9] && dv(10) == d[10]
     }
 
-    fun cnpjValido(t: String): Boolean {
-        val d = soDigitos(t).map { it - '0' }
+    fun cnpjValido(t: String): Boolean = digitosCnpjValidos(soDigitos(t).map { it - '0' })
+
+    /** CNPJ novo, com letras nas 12 primeiras posições: no cálculo, cada caractere vale o código ASCII menos 48. */
+    fun cnpjAlfanumericoValido(t: String): Boolean {
+        val s = t.filter { it.isLetterOrDigit() }.uppercase()
+        return Regex("[0-9A-Z]{12}[0-9]{2}").matches(s) && digitosCnpjValidos(s.map { it.code - 48 })
+    }
+
+    private fun digitosCnpjValidos(d: List<Int>): Boolean {
         if (d.size != 14 || d.distinct().size == 1) return false
         val p1 = listOf(5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
         val p2 = listOf(6) + p1

@@ -19,8 +19,8 @@ android {
         applicationId = "io.github.andrexagris.faztudo"
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.2.1"
+        versionCode = 5
+        versionName = "0.3.0"
     }
 
     signingConfigs {
@@ -50,6 +50,20 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions {
+        // Testes de banco e de tela sem emulador (Robolectric): precisam dos recursos do app.
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            it.maxHeapSize = "768m"
+            // ./gradlew testDebugUnitTest --tests '*FotosTest' -Pfotos=/pasta grava uma imagem de cada tela.
+            val fotos = (project.findProperty("fotos") as String?).orEmpty()
+            it.inputs.property("fotos", fotos)
+            it.systemProperty("fotos", fotos)
+            it.systemProperty("robolectric.graphicsMode", "NATIVE")
+            it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+            if (fotos.isNotEmpty()) it.systemProperty("roborazzi.test.record", "true")
+        }
+    }
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
@@ -74,5 +88,13 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
     implementation(libs.kotlinx.serialization.json)
+    // Só o gerador de QR Code (cobrança Pix) entra no APK; o leitor é usado nos testes.
+    implementation(libs.zxing.core)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
