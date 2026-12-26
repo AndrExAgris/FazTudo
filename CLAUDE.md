@@ -16,7 +16,20 @@ O visual vem do Open Design, copiado para `opendesign/` (módulo Gradle `:opende
 
 - `app/src/main/java/io/github/andrexagris/faztudo/logica`: cálculos puros (testados em `app/src/test`).
 - `.../pdf`: montagem dos PDFs em operações de desenho (testável) e o desenho no `PdfDocument`.
-- `.../dados`: Room e backup. `.../telas`: telas Compose. `app/src/main/assets/bitolas.json`: tabelas de bitolas com a fonte de cada uma.
+- `.../dados`: Room e backup. `.../telas`: telas Compose. `app/src/main/assets/bitolas.json`: tabelas de bitolas com a fonte de cada uma (`naoConferida: true` aparece no app como "não conferido"; ao renomear uma bitola, guarde o nome antigo em `nomesAntigos`).
+- `Pix.kt` e `QrCode.kt` seguem os manuais do Banco Central; `PixTest` confere os exemplos oficiais.
+
+## Dados salvos
+
+- Cada linha do banco guarda o documento inteiro na coluna `json`: campo novo com valor padrão não precisa de migração. Coluna ou tabela nova precisa (`Banco.kt`), com teste em `DadosAntigosTest`.
+- O backup é um ZIP (`dados.json` e `imagens/`). O formato da versão 1 (JSON com imagens em base64, até a 0.2.1) tem de continuar abrindo.
+- Imagem sem documento some sozinha depois de uma semana: campo novo que guarda nome de imagem precisa entrar em `Backup.imagensUsadas()`.
+
+## Testes
+
+- `./gradlew :app:testDebugUnitTest`: lógica, PDF, banco e telas (Robolectric, sem emulador).
+- `./gradlew :app:testDebugUnitTest --tests '*FotosTest' -Pfotos=/uma/pasta`: grava uma imagem de cada tela para olhar, e em `problemas.txt` textos cortados e alvos pequenos.
+- O Robolectric não tem o `PdfDocument`: o arquivo PDF final só se confere num aparelho.
 
 ## Release
 
