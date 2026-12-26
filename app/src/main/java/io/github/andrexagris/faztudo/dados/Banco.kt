@@ -1,6 +1,7 @@
 package io.github.andrexagris.faztudo.dados
 
 import android.content.Context
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -11,6 +12,8 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Transaction
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 /*
@@ -35,6 +38,7 @@ data class OrcamentoEntidade(
     val busca: String,
     val atualizado: Long,
     val json: String,
+    @ColumnInfo(defaultValue = "rascunho") val status: String = "rascunho",
 )
 
 @Entity(tableName = "recibos")
@@ -55,6 +59,23 @@ data class PerfilEntidade(@PrimaryKey(autoGenerate = true) val id: Long = 0, val
 
 @Entity(tableName = "pecas")
 data class PecaEntidade(@PrimaryKey(autoGenerate = true) val id: Long = 0, val ordem: Long, val json: String)
+
+/** Meus itens e serviços, para reutilizar nos orçamentos. */
+@Entity(tableName = "catalogo")
+data class CatalogoEntidade(@PrimaryKey(autoGenerate = true) val id: Long = 0, val nome: String, val json: String)
+
+@Entity(tableName = "ordens")
+data class OrdemEntidade(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val emissorId: Long?,
+    val numero: Int,
+    val cliente: String,
+    val data: Long,
+    val andamento: String,
+    val busca: String,
+    val atualizado: Long,
+    val json: String,
+)
 
 @Dao
 interface Acesso {
@@ -77,6 +98,19 @@ interface Acesso {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun salvarOrcamento(o: OrcamentoEntidade): Long
     @Query("DELETE FROM orcamentos WHERE id = :id") suspend fun excluirOrcamento(id: Long)
     @Query("SELECT MAX(numero) FROM orcamentos WHERE emissorId IS :emissorId") suspend fun maiorNumeroOrcamento(emissorId: Long?): Int?
+
+    @Query("SELECT * FROM catalogo ORDER BY nome COLLATE NOCASE") fun catalogo(): Flow<List<CatalogoEntidade>>
+    @Query("SELECT * FROM catalogo ORDER BY nome COLLATE NOCASE") suspend fun catalogoAgora(): List<CatalogoEntidade>
+    @Query("SELECT * FROM catalogo WHERE id = :id") suspend fun itemCatalogo(id: Long): CatalogoEntidade?
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun salvarCatalogo(c: CatalogoEntidade): Long
+    @Query("DELETE FROM catalogo WHERE id = :id") suspend fun excluirCatalogo(id: Long)
+
+    @Query("SELECT * FROM ordens ORDER BY data DESC, numero DESC") fun ordens(): Flow<List<OrdemEntidade>>
+    @Query("SELECT * FROM ordens") suspend fun ordensAgora(): List<OrdemEntidade>
+    @Query("SELECT * FROM ordens WHERE id = :id") suspend fun ordem(id: Long): OrdemEntidade?
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun salvarOrdem(o: OrdemEntidade): Long
+    @Query("DELETE FROM ordens WHERE id = :id") suspend fun excluirOrdem(id: Long)
+    @Query("SELECT MAX(numero) FROM ordens WHERE emissorId IS :emissorId") suspend fun maiorNumeroOrdem(emissorId: Long?): Int?
 
     @Query("SELECT * FROM recibos ORDER BY data DESC, numero DESC") fun recibos(): Flow<List<ReciboEntidade>>
     @Query("SELECT * FROM recibos") suspend fun recibosAgora(): List<ReciboEntidade>
@@ -105,30 +139,48 @@ interface Acesso {
     @Query("DELETE FROM orcamentos") suspend fun apagarOrcamentos()
     @Query("DELETE FROM recibos") suspend fun apagarRecibos()
     @Query("DELETE FROM perfis") suspend fun apagarPerfis()
+    @Query("DELETE FROM catalogo") suspend fun apagarCatalogo()
+    @Query("DELETE FROM ordens") suspend fun apagarOrdens()
 
     @Transaction
     suspend fun substituirTudo(
         emissores: List<EmissorEntidade>, clientes: List<ClienteEntidade>, orcamentos: List<OrcamentoEntidade>,
         recibos: List<ReciboEntidade>, perfis: List<PerfilEntidade>, pecas: List<PecaEntidade>,
+        catalogo: List<CatalogoEntidade>, ordens: List<OrdemEntidade>,
     ) {
-        apagarEmissores(); apagarClientes(); apagarOrcamentos(); apagarRecibos(); apagarPerfis(); limparPecas()
+        apagarEmissores(); apagarClientes(); apagarOrcamentos(); apagarRecibos(); apagarPerfis(); limparPecas(); apagarCatalogo(); apagarOrdens()
         emissores.forEach { salvarEmissor(it) }
         clientes.forEach { salvarCliente(it) }
         orcamentos.forEach { salvarOrcamento(it) }
         recibos.forEach { salvarRecibo(it) }
         perfis.forEach { salvarPerfil(it) }
         pecas.forEach { inserirPeca(it) }
+        catalogo.forEach { salvarCatalogo(it) }
+        ordens.forEach { salvarOrdem(it) }
     }
 }
 
 @Database(
-    entities = [EmissorEntidade::class, ClienteEntidade::class, OrcamentoEntidade::class, ReciboEntidade::class, PerfilEntidade::class, PecaEntidade::class],
-    version = 1,
+    entities = [EmissorEntidade::class, ClienteEntidade::class, OrcamentoEntidade::class, ReciboEntidade::class, PerfilEntidade::class, PecaEntidade::class,
+        CatalogoEntidade::class, OrdemEntidade::class],
+    version = 2,
 )
 abstract class Banco : RoomDatabase() {
     abstract fun dao(): Acesso
 
     companion object {
-        fun abrir(contexto: Context): Banco = Room.databaseBuilder(contexto, Banco::class.java, "faztudo.db").build()
+        fun abrir(contexto: Context): Banco = Room.databaseBuilder(contexto, Banco::class.java, "faztudo.db").addMigrations(MIGRACAO_1_2).build()
+    }
+}
+
+/** Da 0.2.1 para a 0.3.0: situação do orçamento, catálogo de itens e ordens de serviço. Nada do que existe muda. */
+val MIGRACAO_1_2 = object : Migration(1, 2) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE orcamentos ADD COLUMN status TEXT NOT NULL DEFAULT 'rascunho'")
+        db.execSQL("CREATE TABLE IF NOT EXISTS catalogo (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, nome TEXT NOT NULL, json TEXT NOT NULL)")
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS ordens (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, emissorId INTEGER, numero INTEGER NOT NULL, cliente TEXT NOT NULL, " +
+                "data INTEGER NOT NULL, andamento TEXT NOT NULL, busca TEXT NOT NULL, atualizado INTEGER NOT NULL, json TEXT NOT NULL)",
+        )
     }
 }

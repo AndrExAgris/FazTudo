@@ -1,0 +1,279 @@
+{
+ "app": "FazTudo",
+ "versao": 1,
+ "criadoEm": "2026-12-17T10:00",
+ "emissores": [
+  {
+   "id": 3,
+   "dados": {
+    "nome": "José da Silva Serralheria ME",
+    "fantasia": "Serralheria Silva",
+    "documento": "11222333000181",
+    "endereco": "Rua das Flores, 100",
+    "cidadeUf": "Joinville/SC",
+    "telefone": "(47) 99999-0000",
+    "email": "silva@exemplo.com",
+    "pix": "silva@exemplo.com",
+    "logo": "img-logo.png",
+    "assinatura": "img-ass.png"
+   },
+   "padrao": true
+  },
+  {
+   "id": 5,
+   "dados": {
+    "nome": "Outra",
+    "fantasia": "",
+    "documento": "",
+    "endereco": "",
+    "cidadeUf": "",
+    "telefone": "",
+    "email": "",
+    "pix": "",
+    "logo": null,
+    "assinatura": null
+   },
+   "padrao": false
+  }
+ ],
+ "clientes": [
+  {
+   "id": 2,
+   "dados": {
+    "nome": "Maria Souza",
+    "documento": "52998224725",
+    "telefone": "(47) 98888-1111",
+    "endereco": "Av. Brasil, 200"
+   },
+   "padrao": false
+  }
+ ],
+ "orcamentos": [
+  {
+   "id": 9,
+   "dados": {
+    "emissorId": 3,
+    "emissor": {
+     "nome": "José da Silva Serralheria ME",
+     "fantasia": "Serralheria Silva",
+     "documento": "11222333000181",
+     "endereco": "Rua das Flores, 100",
+     "cidadeUf": "Joinville/SC",
+     "telefone": "(47) 99999-0000",
+     "email": "silva@exemplo.com",
+     "pix": "silva@exemplo.com",
+     "logo": "img-logo.png",
+     "assinatura": "img-ass.png"
+    },
+    "cliente": {
+     "nome": "Maria Souza",
+     "documento": "52998224725",
+     "telefone": "(47) 98888-1111",
+     "endereco": "Av. Brasil, 200"
+    },
+    "numero": 7,
+    "emissao": 20804,
+    "validadeDias": 15,
+    "inicio": 20810,
+    "fim": 20820,
+    "categorias": [
+     {
+      "nome": "Fabricação",
+      "itens": [
+       {
+        "descricao": "Portão basculante",
+        "quantidade": 2.0,
+        "unidade": "m²",
+        "valorUnitario": 45000
+       }
+      ]
+     },
+     {
+      "nome": "Instalação",
+      "itens": [
+       {
+        "descricao": "Mão de obra",
+        "quantidade": 8.0,
+        "unidade": "h",
+        "valorUnitario": 6000
+       }
+      ]
+     }
+    ],
+    "desconto": {
+     "nome": "Desconto",
+     "percentual": true,
+     "taxa": 10.0,
+     "valor": 0
+    },
+    "taxa": {
+     "nome": "Deslocamento",
+     "percentual": false,
+     "taxa": 0.0,
+     "valor": 3000
+    },
+    "imposto": {
+     "nome": "ISS",
+     "percentual": true,
+     "taxa": 5.0,
+     "valor": 0
+    },
+    "pagamento": "Pix",
+    "observacoes": "Pintura preta."
+   },
+   "padrao": false
+  }
+ ],
+ "recibos": [
+  {
+   "id": 8,
+   "dados": {
+    "emissorId": 3,
+    "emissor": {
+     "nome": "José da Silva Serralheria ME",
+     "fantasia": "Serralheria Silva",
+     "documento": "11222333000181",
+     "endereco": "Rua das Flores, 100",
+     "cidadeUf": "Joinville/SC",
+     "telefone": "(47) 99999-0000",
+     "email": "silva@exemplo.com",
+     "pix": "silva@exemplo.com",
+     "logo": "img-logo.png",
+     "assinatura": "img-ass.png"
+    },
+    "pagador": {
+     "nome": "Maria Souza",
+     "documento": "52998224725",
+     "telefone": "(47) 98888-1111",
+     "endereco": "Av. Brasil, 200"
+    },
+    "numero": 4,
+    "valor": 134100,
+    "extenso": "mil trezentos e quarenta e um reais",
+    "extensoEditado": false,
+    "referente": "Orçamento nº 7: Portão basculante, Mão de obra",
+    "pagamento": "Pix",
+    "dataPagamento": 20821,
+    "periodo": "",
+    "local": "Joinville/SC",
+    "dataEmissao": 20821,
+    "observacoes": "",
+    "assinaturaRecebedor": null,
+    "assinaturaPagador": "img-pagador.png",
+    "rodape": true,
+    "orcamentoNumero": 7
+   },
+   "padrao": false
+  }
+ ],
+ "perfis": [
+  {
+   "id": 1,
+   "dados": {
+    "nome": "Trilho",
+    "formas": [
+     {
+      "tipo": "retangulo",
+      "subtrai": false,
+      "a": 50.0,
+      "b": 10.0,
+      "x": 0.0,
+      "y": 0.0
+     },
+     {
+      "tipo": "circulo",
+      "subtrai": true,
+      "a": 5.0,
+      "b": 0.0,
+      "x": 25.0,
+      "y": 5.0
+     }
+    ]
+   },
+   "padrao": false
+  }
+ ],
+ "pecas": [
+  {
+   "perfil": "i_w",
+   "material": "aco",
+   "densidade": 7850.0,
+   "bitola": "W 360 × 44,0",
+   "medidas": {},
+   "comprimento": 6.0,
+   "quantidade": 2,
+   "kgPorMetro": 44.0,
+   "customizado": null,
+   "largura": null,
+   "kgPorM2": null
+  },
+  {
+   "perfil": "barra_redonda",
+   "material": "aco",
+   "densidade": 7850.0,
+   "bitola": "1/2\"",
+   "medidas": {
+    "d": 12.7
+   },
+   "comprimento": 6.0,
+   "quantidade": 4,
+   "kgPorMetro": 0.99,
+   "customizado": null,
+   "largura": null,
+   "kgPorM2": null
+  },
+  {
+   "perfil": "chapa",
+   "material": "aco",
+   "densidade": 7850.0,
+   "bitola": "1/4\"",
+   "medidas": {
+    "e": 6.35
+   },
+   "comprimento": 2.0,
+   "quantidade": 1,
+   "kgPorMetro": 49.8,
+   "customizado": null,
+   "largura": 1.2,
+   "kgPorM2": 49.8
+  },
+  {
+   "perfil": "customizado",
+   "material": "aco",
+   "densidade": 7850.0,
+   "bitola": null,
+   "medidas": {},
+   "comprimento": 1.5,
+   "quantidade": 1,
+   "kgPorMetro": 3.77,
+   "customizado": {
+    "nome": "Trilho",
+    "formas": [
+     {
+      "tipo": "retangulo",
+      "subtrai": false,
+      "a": 50.0,
+      "b": 10.0,
+      "x": 0.0,
+      "y": 0.0
+     },
+     {
+      "tipo": "circulo",
+      "subtrai": true,
+      "a": 5.0,
+      "b": 0.0,
+      "x": 25.0,
+      "y": 5.0
+     }
+    ]
+   },
+   "largura": null,
+   "kgPorM2": null
+  }
+ ],
+ "imagens": {
+  "img-logo.png": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "img-ass.png": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "img-pagador.png": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+ }
+}
