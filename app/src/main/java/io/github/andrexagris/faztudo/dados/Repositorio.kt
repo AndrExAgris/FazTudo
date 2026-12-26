@@ -206,6 +206,8 @@ class Repositorio(private val dao: Acesso, val imagens: Imagens) {
             if (zip) lerZip(entrada, imagensEm) else json.decodeFromString(Backup.serializer(), entrada.readBytes().decodeToString())
         } catch (e: Exception) {
             throw IllegalArgumentException(ARQUIVO_INVALIDO, e)
+        } catch (e: OutOfMemoryError) {
+            throw IllegalArgumentException("O arquivo é grande demais para este aparelho.", e)
         }
         if (b == null || b.app != "FazTudo") throw IllegalArgumentException(ARQUIVO_INVALIDO)
         if (b.versao > VERSAO_BACKUP) throw IllegalArgumentException("Este backup é de uma versão mais nova do Faz Tudo. Atualize o app para abrir.")

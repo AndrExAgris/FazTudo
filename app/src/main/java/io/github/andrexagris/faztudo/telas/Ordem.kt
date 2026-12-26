@@ -32,6 +32,7 @@ import io.github.andrexagris.faztudo.ui.CampoData
 import io.github.andrexagris.faztudo.ui.CampoNumero
 import io.github.andrexagris.faztudo.ui.Icones
 import io.github.andrexagris.faztudo.ui.LinhaLista
+import io.github.andrexagris.faztudo.ui.LinhasAosPoucos
 import io.github.andrexagris.faztudo.ui.LinhaMarcavel
 import io.github.andrexagris.faztudo.ui.TelaAssinatura
 import io.github.andrexagris.faztudo.ui.TipoCampo
@@ -59,6 +60,8 @@ import io.github.andrexagris.opendesign.OdTipoToast
 import io.github.andrexagris.opendesign.OdVazio
 import io.github.andrexagris.opendesign.rememberOdToasts
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 @Composable
 fun TelaOrdens(aoVoltar: () -> Unit, abrir: (Long) -> Unit, deOrcamento: (Long) -> Unit) {
@@ -86,7 +89,7 @@ fun TelaOrdens(aoVoltar: () -> Unit, abrir: (Long) -> Unit, deOrcamento: (Long) 
             val filtrados = lista.filter { d -> termos.all { d.busca.contains(it) } }
             if (filtrados.isEmpty()) OdAjuda("Nada encontrado para \"${busca.trim()}\".")
             else OdGrupoConfig(null) {
-                filtrados.forEach { d ->
+                LinhasAosPoucos(filtrados) { d ->
                     LinhaLista(
                         "Nº ${d.numero} · ${d.cliente.ifBlank { "Sem nome" }}", { abrir(d.id) }, Modifier.background(OdTema.cores.superficie),
                         descricao = listOf(Formatos.data(d.data), d.andamento).filter { it.isNotEmpty() }.joinToString(" · "),
@@ -99,7 +102,7 @@ fun TelaOrdens(aoVoltar: () -> Unit, abrir: (Long) -> Unit, deOrcamento: (Long) 
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(OdEspacos.e2)) {
             OdBotao("Em branco", { nova = false; abrir(-1) }, Modifier.fillMaxWidth(), icone = Icones.Editar)
             OdGrupoConfig("Ou a partir de um orçamento") {
-                orcamentos.forEach { o ->
+                LinhasAosPoucos(orcamentos) { o ->
                     LinhaLista(
                         "Nº ${o.numero} · ${o.nome.ifBlank { "Sem nome" }}", { nova = false; deOrcamento(o.id) }, Modifier.background(OdTema.cores.superficie),
                         descricao = listOfNotNull(Formatos.data(o.data), o.status?.nome).joinToString(" · "),
@@ -137,6 +140,7 @@ fun TelaOrdem(id: Long, deOrcamento: Long, aoVoltar: () -> Unit, abrirEmissores:
     val emissores by repo.emissores.collectAsState(emptyList())
     var o by rememberSaveable(stateSaver = guardarEmJson(OrdemServico.serializer())) { mutableStateOf(null) }
     var original by rememberSaveable(stateSaver = guardarEmJson(OrdemServico.serializer())) { mutableStateOf(null) }
+    val trava = remember { Mutex() } // dois toques seguidos em Salvar não criam dois documentos
     var idAtual by rememberSaveable { mutableLongStateOf(id) }
     var sair by remember { mutableStateOf(false) }
     var ocupado by remember { mutableStateOf(false) }
@@ -159,7 +163,7 @@ fun TelaOrdem(id: Long, deOrcamento: Long, aoVoltar: () -> Unit, abrirEmissores:
     val atual = o ?: return
     val alterado = atual != original
     fun mudar(nova: OrdemServico) { o = nova }
-    suspend fun gravar() {
+    suspend fun gravar() = trava.withLock {
         idAtual = repo.salvarOrdem(idAtual.takeIf { it > 0 }, atual)
         original = atual
     }

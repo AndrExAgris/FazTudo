@@ -25,6 +25,7 @@ import io.github.andrexagris.faztudo.logica.Peca
 import io.github.andrexagris.faztudo.logica.Perfil
 import io.github.andrexagris.faztudo.ui.Icones
 import io.github.andrexagris.faztudo.ui.LinhaLista
+import io.github.andrexagris.faztudo.ui.LinhasAosPoucos
 import io.github.andrexagris.faztudo.ui.LinhaMarcavel
 import io.github.andrexagris.faztudo.ui.app
 import io.github.andrexagris.faztudo.ui.compartilharTexto
@@ -140,7 +141,7 @@ private fun FolhaLevar(pecas: List<Salvo<Peca>>, levar: (Long, List<Long>) -> Un
             }
             OdBotao("Novo orçamento", { levar(-1, ids) }, Modifier.fillMaxWidth(), tipo = OdTipoBotao.Primario, icone = OdIcones.Somar, habilitado = ids.isNotEmpty())
             if (orcamentos.isNotEmpty()) OdGrupoConfig("Ou num já salvo") {
-                orcamentos.forEach { o ->
+                LinhasAosPoucos(orcamentos) { o ->
                     LinhaLista(
                         "Nº ${o.numero} · ${o.nome.ifBlank { "Sem nome" }}", { if (ids.isNotEmpty()) levar(o.id, ids) }, Modifier.background(OdTema.cores.superficie),
                         descricao = listOfNotNull(Formatos.data(o.data), o.status?.nome).joinToString(" · "), valor = Formatos.moeda(o.valor),

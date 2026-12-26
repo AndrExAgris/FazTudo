@@ -105,6 +105,7 @@ fun TelaEmissor(id: Long, aoVoltar: () -> Unit) {
     var padrao by remember { mutableStateOf(false) }
     var original by remember { mutableStateOf<Pair<DadosEmissor, Boolean>?>(null) }
     var assinando by remember { mutableStateOf(false) }
+    var salvando by remember { mutableStateOf(false) }
     var excluir by remember { mutableStateOf(false) }
     var sair by remember { mutableStateOf(false) }
     LaunchedEffect(id) {
@@ -123,9 +124,12 @@ fun TelaEmissor(id: Long, aoVoltar: () -> Unit) {
     }
     fun salvar(depois: () -> Unit = {}) {
         if (dados.vazio) { toasts.mostrar("Preencha o nome.", OdTipoToast.Aviso); return }
+        if (salvando) return
+        salvando = true
         escopo.launch {
             repo.salvarEmissor(id.takeIf { it > 0 }, dados, padrao)
             original = dados to padrao
+            salvando = false
             depois()
         }
     }
@@ -235,12 +239,15 @@ fun TelaCliente(id: Long, aoVoltar: () -> Unit) {
     val toasts = rememberOdToasts()
     var dados by remember { mutableStateOf(DadosCliente()) }
     var original by remember { mutableStateOf<DadosCliente?>(null) }
+    var salvando by remember { mutableStateOf(false) }
     var excluir by remember { mutableStateOf(false) }
     var sair by remember { mutableStateOf(false) }
     LaunchedEffect(id) { dados = (if (id > 0) repo.cliente(id)?.dados else null) ?: DadosCliente(); original = dados }
     val alterado = original != null && original != dados
     fun salvar() {
         if (dados.nome.isBlank()) { toasts.mostrar("Preencha o nome.", OdTipoToast.Aviso); return }
+        if (salvando) return
+        salvando = true
         escopo.launch { repo.salvarCliente(id.takeIf { it > 0 }, dados); original = dados; aoVoltar() }
     }
     BackHandler(alterado) { sair = true }

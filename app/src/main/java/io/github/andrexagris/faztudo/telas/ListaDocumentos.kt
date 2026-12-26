@@ -21,6 +21,7 @@ import io.github.andrexagris.faztudo.logica.StatusOrcamento
 import io.github.andrexagris.faztudo.ui.Campo
 import io.github.andrexagris.faztudo.ui.Icones
 import io.github.andrexagris.faztudo.ui.LinhaLista
+import io.github.andrexagris.faztudo.ui.LinhasAosPoucos
 import io.github.andrexagris.opendesign.OdAjuda
 import io.github.andrexagris.opendesign.OdBotao
 import io.github.andrexagris.opendesign.OdBotaoIcone
@@ -85,7 +86,7 @@ fun ListaDocumentos(
             val filtrados = lista.filter { d -> (filtro == null || d.status == filtro) && termos.all { d.busca.contains(it) } }
             if (filtrados.isEmpty()) OdAjuda(if (termos.isEmpty()) "Nenhum ${tipo.lowercase()} nessa situação." else "Nada encontrado para \"${busca.trim()}\".")
             else OdGrupoConfig(null) {
-                filtrados.forEach { d ->
+                LinhasAosPoucos(filtrados) { d ->
                     LinhaLista(
                         "Nº ${d.numero} · ${d.nome.ifBlank { "Sem nome" }}", { aoAbrir(d) },
                         Modifier.background(OdTema.cores.superficie),

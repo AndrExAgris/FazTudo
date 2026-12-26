@@ -29,6 +29,7 @@ import io.github.andrexagris.faztudo.ui.Campo
 import io.github.andrexagris.faztudo.ui.CampoMoeda
 import io.github.andrexagris.faztudo.ui.Icones
 import io.github.andrexagris.faztudo.ui.LinhaLista
+import io.github.andrexagris.faztudo.ui.LinhasAosPoucos
 import io.github.andrexagris.faztudo.ui.LinhaMarcavel
 import io.github.andrexagris.faztudo.ui.TipoCampo
 import io.github.andrexagris.faztudo.ui.app
@@ -67,7 +68,7 @@ fun TelaCatalogo(aoVoltar: () -> Unit, abrir: (Long) -> Unit) {
             val achados = filtrarCatalogo(l, busca)
             if (achados.isEmpty()) OdAjuda("Nada encontrado para \"${busca.trim()}\".")
             else OdGrupoConfig(null) {
-                achados.forEach { c ->
+                LinhasAosPoucos(achados) { c ->
                     LinhaLista(c.dados.descricao, { abrir(c.id) }, Modifier.background(OdTema.cores.superficie), descricao = precoCatalogo(c.dados), icone = Icones.Livro)
                 }
             }
@@ -89,6 +90,7 @@ fun TelaItemCatalogo(id: Long, aoVoltar: () -> Unit) {
     val toasts = rememberOdToasts()
     var dados by rememberSaveable(stateSaver = guardarEmJson(ItemCatalogo.serializer())) { mutableStateOf(null) }
     var original by rememberSaveable(stateSaver = guardarEmJson(ItemCatalogo.serializer())) { mutableStateOf(null) }
+    var salvando by remember { mutableStateOf(false) }
     var excluir by remember { mutableStateOf(false) }
     var sair by remember { mutableStateOf(false) }
     LaunchedEffect(id) {
@@ -100,6 +102,8 @@ fun TelaItemCatalogo(id: Long, aoVoltar: () -> Unit) {
     val alterado = c != original
     fun salvar() {
         if (c.descricao.isBlank()) { toasts.mostrar("Preencha a descrição.", OdTipoToast.Aviso); return }
+        if (salvando) return
+        salvando = true
         escopo.launch { repo.salvarCatalogo(id.takeIf { it > 0 }, c.copy(descricao = c.descricao.trim())); aoVoltar() }
     }
     BackHandler(alterado) { sair = true }

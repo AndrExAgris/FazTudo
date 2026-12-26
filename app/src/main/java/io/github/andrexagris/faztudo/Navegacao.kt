@@ -2,6 +2,7 @@ package io.github.andrexagris.faztudo
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -66,7 +67,10 @@ private fun NavBackStackEntry.arg(nome: String) = arguments?.getLong(nome) ?: -1
 fun Navegacao(prefs: OdPreferencias, aoMudarPrefs: (OdPreferencias) -> Unit) {
     val nav = rememberNavController()
     val app = LocalContext.current.applicationContext as FazTudoApp
-    val voltar: () -> Unit = { nav.popBackStack() }
+    val voltar: () -> Unit = {
+        // Toque duplo em voltar: o segundo cai durante a transição e não pode fechar mais uma tela (nem a inicial).
+        if (nav.previousBackStackEntry != null && nav.currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) nav.popBackStack()
+    }
     val ir: (String) -> Unit = { nav.navigate(it) { launchSingleTop = true } }
     NavHost(nav, startDestination = Rotas.INICIO) {
         composable(Rotas.INICIO) { TelaInicio(abrir = ir) }

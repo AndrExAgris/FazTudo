@@ -31,10 +31,13 @@ fun hoje(): Long = LocalDate.now().toEpochDay()
 /** Nome de arquivo sem caracteres problemáticos. */
 fun nomeArquivo(t: String) = t.replace(Regex("[^A-Za-z0-9À-ú _.-]"), "").trim().replace(' ', '-').ifBlank { "documento" }
 
-/** Guarda um rascunho de documento em JSON, para ele voltar igual quando o Android recria a tela. */
+/** O Android derruba o app se o estado guardado passar de 1 MB; um documento desse tamanho não é guardado. */
+private const val MAX_RASCUNHO = 100_000
+
+/** Guarda um rascunho de documento em JSON, para ele voltar igual quando o Android fecha o app e a pessoa volta. */
 fun <T : Any> guardarEmJson(tipo: KSerializer<T>): Saver<T?, String> {
     val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
-    return Saver({ v -> v?.let { json.encodeToString(tipo, it) } }, { json.decodeFromString(tipo, it) })
+    return Saver({ v -> v?.let { json.encodeToString(tipo, it) }?.takeIf { it.length <= MAX_RASCUNHO } }, { json.decodeFromString(tipo, it) })
 }
 
 /**

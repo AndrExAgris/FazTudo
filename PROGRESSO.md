@@ -20,9 +20,9 @@ Ponto de partida: tag local `antes-rodada-dez-2026` (v0.2.1). Open Design 2.2.0,
 
 ### Rodadas de autocrítica
 
-- [ ] 1. Pedido e regras
-- [ ] 2. Erros e dados
-- [ ] 3. Uso e aparência
+- [x] **1. Pedido e regras.** Comparado item por item com a seção 3; nada faltando. Achados e corrigidos: na cobrança Pix do orçamento, parcelas de mesmo valor apareciam como uma só; CPF com pontos também era oferecido como celular; "Perfil I / W W 200 × 26,6" virou "Perfil W 200 × 26,6"; W 360 × 44,0 passou ao valor do catálogo e a peça antiga continua com o peso salvo; erro de lint antigo na tela de assinatura.
+- [x] **2. Erros e dados.** Achados e corrigidos: marcar uma etapa e adicionar outra desmarcava a primeira (função guardada com dados velhos; o mesmo risco existia no Salvar dos cadastros); dois toques em Salvar podiam criar dois documentos; dois toques em Voltar podiam deixar a tela inicial em branco; documento em edição se perdia quando o Android fechava o app; orçamento gigante passaria do limite de estado do Android. Conferidos com teste: banco da 0.2.1, backup da 0.2.1, backup novo, 11 arquivos inválidos, nome de imagem com caminho, limpeza de imagens.
+- [x] **3. Uso e aparência.** 60 imagens olhadas ou medidas (384 × 832, 320 × 568 com letra 1,3, e deitado). Corrigidos: nome do cliente cortado na lista, botões lado a lado cortados com letra grande (agora empilham), título "Orçamento nº 7" cortado, rótulo "Sobre o subtotal" cortado, campos de data sem nome para o leitor de tela, nome da categoria colado na borda no PDF. Alvos de toque: nenhum menor que 48 dp.
 - [ ] 4. Desempenho
 - [ ] 5. Revisão final
 

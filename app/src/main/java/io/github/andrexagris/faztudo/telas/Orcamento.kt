@@ -82,6 +82,8 @@ import io.github.andrexagris.opendesign.odClicavel
 import io.github.andrexagris.opendesign.rememberOdToasts
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 @Composable
@@ -141,6 +143,7 @@ fun TelaOrcamento(
     val catalogo by repo.catalogo.collectAsState(emptyList())
     var o by rememberSaveable(stateSaver = guardarEmJson(Orcamento.serializer())) { mutableStateOf(null) }
     var original by rememberSaveable(stateSaver = guardarEmJson(Orcamento.serializer())) { mutableStateOf(null) }
+    val trava = remember { Mutex() } // dois toques seguidos em Salvar não criam dois documentos
     var idAtual by rememberSaveable { mutableLongStateOf(id) }
     var ocupado by remember { mutableStateOf(false) }
     var puxarPara by rememberSaveable { mutableStateOf<Int?>(null) } // categoria que recebe itens do catálogo
@@ -169,11 +172,10 @@ fun TelaOrcamento(
     val alterado = atual != original
 
     fun mudar(novo: Orcamento) { o = novo }
-    suspend fun gravar(): Long {
-        val novoId = repo.salvarOrcamento(idAtual.takeIf { it > 0 }, atual)
-        idAtual = novoId
+    suspend fun gravar(): Long = trava.withLock {
+        idAtual = repo.salvarOrcamento(idAtual.takeIf { it > 0 }, atual)
         original = atual
-        return novoId
+        idAtual
     }
     fun salvar(depois: (Long) -> Unit = {}) { escopo.launch { val n = gravar(); toasts.mostrar("Orçamento salvo."); depois(n) } }
     fun pdf() {

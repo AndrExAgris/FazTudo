@@ -15,7 +15,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -130,9 +135,19 @@ fun LinhaLista(
     }
 }
 
+private const val LINHAS_POR_VEZ = 40
+
+/** Linhas de uma lista comprida, um tanto por vez: com centenas de documentos a tela continua abrindo rápido. */
+@Composable
+fun <T> LinhasAosPoucos(itens: List<T>, linha: @Composable (T) -> Unit) {
+    var mostrar by rememberSaveable { mutableIntStateOf(LINHAS_POR_VEZ) }
+    itens.take(mostrar).forEach { linha(it) }
+    if (itens.size > mostrar) LinhaLista("Mostrar mais", { mostrar += LINHAS_POR_VEZ }, Modifier.background(OdTema.cores.superficie), descricao = "Faltam ${itens.size - mostrar}")
+}
+
 /** Linha com caixa de marcar; a linha inteira responde ao toque e o leitor de tela diz se está marcada. */
 @Composable
-fun LinhaMarcavel(titulo: String, marcada: Boolean, aoMudar: (Boolean) -> Unit, descricao: String? = null, riscada: Boolean = false, modifier: Modifier = Modifier) {
+fun LinhaMarcavel(titulo: String, marcada: Boolean, aoMudar: (Boolean) -> Unit, descricao: String? = null, modifier: Modifier = Modifier, riscada: Boolean = false) {
     val c = OdTema.cores
     Row(
         modifier.fillMaxWidth().heightIn(min = OdMedidas.alvoToque).toggleable(marcada, role = Role.Checkbox, onValueChange = aoMudar).padding(vertical = OdEspacos.e1),

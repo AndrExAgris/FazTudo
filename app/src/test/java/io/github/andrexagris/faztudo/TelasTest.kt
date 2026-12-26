@@ -1,6 +1,11 @@
 package io.github.andrexagris.faztudo
 
 import android.content.ClipboardManager
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasContentDescription
+import io.github.andrexagris.faztudo.logica.Categoria
+import io.github.andrexagris.faztudo.logica.Item
+import io.github.andrexagris.faztudo.logica.Orcamento
 import io.github.andrexagris.faztudo.logica.Pix
 import io.github.andrexagris.faztudo.logica.StatusOrcamento
 import kotlinx.coroutines.flow.first
@@ -16,7 +21,7 @@ class TelasTest : BaseTelas() {
 
     @Test fun inicioTemUmSoBotaoDeConfiguracoes() {
         esperarTexto("Cobrança Pix")
-        assertEquals(1, tela.onAllNodes(androidx.compose.ui.test.hasContentDescription("Configurações") or androidx.compose.ui.test.hasText("Configurações")).fetchSemanticsNodes().size)
+        assertEquals(1, tela.onAllNodes(hasContentDescription("Configurações") or androidx.compose.ui.test.hasText("Configurações")).fetchSemanticsNodes().size)
         tocar("Configurações")
         tocar("Itens e serviços", parte = true)
         esperarTexto("Catálogo vazio")
@@ -186,5 +191,45 @@ class TelasTest : BaseTelas() {
         val p = runBlocking { repo.pecas.first().single().dados }
         assertEquals(47.73, p.subtotal, 1e-6)
         assertEquals(6.0, p.comprimento, 0.01)
+    }
+
+    @Test fun doisToquesEmSalvarNaoDuplicam() {
+        tocar("Orçamento", parte = true)
+        tocar("Novo orçamento")
+        digitar("Nome", "Carla")
+        val salvar = tela.onAllNodes(hasContentDescription("Salvar"))[0].fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
+        tela.runOnUiThread { salvar(); salvar(); salvar() }
+        esperar("salvar") { runBlocking { repo.orcamentos.first().isNotEmpty() } }
+        assentar(); Thread.sleep(300); assentar()
+        assertEquals(1, runBlocking { repo.orcamentos.first().size })
+    }
+
+    @Test fun voltarDuasVezesNaoFechaATelaInicial() {
+        tocar("Conversor", parte = true)
+        val voltar = tela.onAllNodes(hasContentDescription("Voltar"))[0].fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
+        tela.runOnUiThread { voltar(); voltar(); voltar() }
+        assentar()
+        assertTrue(existe("Cobrança Pix"))
+    }
+
+    @Test fun listaCompridaMostraAosPoucos() {
+        runBlocking { repeat(95) { repo.salvarOrcamento(null, Orcamento(numero = it + 1)) } }
+        tocar("Orçamento", parte = true)
+        esperarTexto("Faltam 55")
+        tocar("Mostrar mais", parte = true)
+        esperarTexto("Faltam 15")
+        tocar("Mostrar mais", parte = true)
+        assertTrue(existe("Nº 1 · Sem nome") && !existe("Mostrar mais"))
+    }
+
+    @Test fun orcamentoEnormeNaoDerrubaOApp() {
+        val item = Item("Item com uma descrição de tamanho comum, cor preta")
+        runBlocking { repo.salvarOrcamento(null, Orcamento(numero = 1, categorias = listOf(Categoria("", List(1500) { item })))) }
+        val o = runBlocking { repo.orcamento(1)!! }
+        val guardar = io.github.andrexagris.faztudo.ui.guardarEmJson(Orcamento.serializer())
+        val escopo = androidx.compose.runtime.saveable.SaverScope { true }
+        assertEquals(null, with(guardar) { escopo.save(o) })
+        val pequeno = o.copy(categorias = emptyList())
+        assertEquals(pequeno, guardar.restore(with(guardar) { escopo.save(pequeno) }!!))
     }
 }

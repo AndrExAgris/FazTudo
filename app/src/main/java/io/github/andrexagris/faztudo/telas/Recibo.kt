@@ -51,6 +51,8 @@ import io.github.andrexagris.opendesign.OdTipoBotao
 import io.github.andrexagris.opendesign.OdTipoToast
 import io.github.andrexagris.opendesign.rememberOdToasts
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 private const val VALOR_MAXIMO = 999_999_999_999_99L
 
@@ -95,6 +97,7 @@ fun TelaRecibo(id: Long, duplicarDe: Long, deOrcamento: Long, aoVoltar: () -> Un
     val emissores by repo.emissores.collectAsState(emptyList())
     var r by rememberSaveable(stateSaver = guardarEmJson(Recibo.serializer())) { mutableStateOf(null) }
     var original by rememberSaveable(stateSaver = guardarEmJson(Recibo.serializer())) { mutableStateOf(null) }
+    val trava = remember { Mutex() } // dois toques seguidos em Salvar não criam dois documentos
     var idAtual by rememberSaveable { mutableLongStateOf(id) }
     var sair by remember { mutableStateOf(false) }
     var assinando by rememberSaveable { mutableStateOf<String?>(null) } // "recebedor" ou "pagador"
@@ -126,10 +129,9 @@ fun TelaRecibo(id: Long, duplicarDe: Long, deOrcamento: Long, aoVoltar: () -> Un
     val alterado = atual != original
     fun mudar(novo: Recibo) { r = novo }
 
-    suspend fun gravar(): Long {
-        val n = repo.salvarRecibo(idAtual.takeIf { it > 0 }, atual)
-        idAtual = n; original = atual
-        return n
+    suspend fun gravar() = trava.withLock {
+        idAtual = repo.salvarRecibo(idAtual.takeIf { it > 0 }, atual)
+        original = atual
     }
     fun salvar(depois: () -> Unit = {}) { escopo.launch { gravar(); toasts.mostrar("Recibo salvo."); depois() } }
     fun pdf() = escopo.launch {
