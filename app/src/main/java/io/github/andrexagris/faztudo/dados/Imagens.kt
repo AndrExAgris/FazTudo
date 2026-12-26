@@ -86,7 +86,6 @@ class Imagens(contexto: Context) {
         return nome
     }
 
-
     /** Carrega com o lado maior perto de [lado] px, sem ler a imagem inteira para a memória. */
     fun miniatura(nome: String?, lado: Int): Bitmap? = nome?.let { arquivo(it) }?.takeIf { it.exists() }?.let { lerReduzida(it, lado) }
 

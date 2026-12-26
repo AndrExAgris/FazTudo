@@ -1,6 +1,10 @@
 package io.github.andrexagris.faztudo
 
 import android.database.sqlite.SQLiteDatabase
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Color
+import android.net.Uri
 import io.github.andrexagris.faztudo.dados.Backup
 import io.github.andrexagris.faztudo.dados.Repositorio
 import io.github.andrexagris.faztudo.logica.Categoria
@@ -30,6 +34,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -42,6 +47,7 @@ import java.util.zip.ZipOutputStream
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class DadosAntigosTest {
     private val app get() = RuntimeEnvironment.getApplication() as FazTudoApp
     private val antigo = javaClass.getResource("/backup-v0.2.1.json")!!.readText()
@@ -175,5 +181,23 @@ class DadosAntigosTest {
         assertFalse(sobra.exists())
         assertTrue(recente.exists() && r.imagens.arquivo("foto-1.jpg").exists() && r.imagens.arquivo("img-ass.png").exists())
         assertNotNull(r.orcamento(1))
+    }
+
+    @Test fun fotoDaCameraFicaPequenaEArquivoRuimNaoEntra() {
+        val im = app.repositorio.imagens
+        fun arquivo(nome: String, l: Int, a: Int, f: Bitmap.CompressFormat, fundo: Int) = File(app.cacheDir, nome).also { f2 ->
+            val b = Bitmap.createBitmap(l, a, Bitmap.Config.ARGB_8888); b.eraseColor(fundo); f2.outputStream().use { b.compress(f, 95, it) }
+        }
+        val foto = im.arquivo(im.importarFoto(Uri.fromFile(arquivo("a.jpg", 4000, 3000, Bitmap.CompressFormat.JPEG, Color.BLUE)))!!)
+        val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }.also { BitmapFactory.decodeFile(foto.path, it) }
+        assertEquals(1600 to 1200, o.outWidth to o.outHeight)
+        assertTrue(foto.length() < 500_000)
+        // PNG transparente vira fundo branco, não preto.
+        val png = im.arquivo(im.importarFoto(Uri.fromFile(arquivo("b.png", 100, 50, Bitmap.CompressFormat.PNG, Color.TRANSPARENT)))!!)
+        assertTrue(Color.red(BitmapFactory.decodeFile(png.path).getPixel(50, 25)) > 250)
+        val antes = im.pasta.list()!!.size
+        assertEquals(null, im.importarFoto(Uri.fromFile(File(app.cacheDir, "c.jpg").apply { writeText("não é imagem") })))
+        assertEquals(null, im.importarFoto(Uri.fromFile(File(app.cacheDir, "sumiu.jpg"))))
+        assertEquals(antes, im.pasta.list()!!.size)
     }
 }

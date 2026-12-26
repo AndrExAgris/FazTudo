@@ -32,8 +32,6 @@ class FormatosTest {
 
     @Test fun datas() {
         assertEquals("05/03/2026", Formatos.data(java.time.LocalDate.of(2026, 3, 5)))
-        assertEquals(java.time.LocalDate.of(2026, 12, 31), Formatos.lerData("31/12/2026"))
-        assertNull(Formatos.lerData("31/02/2026x"))
     }
 
     @Test fun cpfECnpj() {

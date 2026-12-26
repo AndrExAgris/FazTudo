@@ -54,7 +54,7 @@ class DesenhoAndroid(private val pastaImagens: File) : Medidor {
         return if (ok) saida.toByteArray() else null
     }
 
-    private fun desenhar(c: Canvas, p: Pagina, imagens: MutableMap<String, Bitmap?>) {
+    internal fun desenhar(c: Canvas, p: Pagina, imagens: MutableMap<String, Bitmap?>) {
         val tinta = Paint(Paint.ANTI_ALIAS_FLAG)
         for (op in p.ops) when (op) {
             is OpTexto -> {
