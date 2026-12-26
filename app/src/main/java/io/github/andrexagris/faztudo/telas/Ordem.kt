@@ -67,7 +67,8 @@ import kotlinx.coroutines.sync.withLock
 fun TelaOrdens(aoVoltar: () -> Unit, abrir: (Long) -> Unit, deOrcamento: (Long) -> Unit) {
     val repo = app().repositorio
     val itens by repo.ordens.collectAsState(null)
-    val orcamentos by repo.orcamentos.collectAsState(emptyList())
+    val salvos by repo.orcamentos.collectAsState(null)
+    val orcamentos = salvos.orEmpty()
     val toasts = rememberOdToasts()
     val escopo = rememberCoroutineScope()
     val contexto = LocalContext.current
@@ -75,7 +76,9 @@ fun TelaOrdens(aoVoltar: () -> Unit, abrir: (Long) -> Unit, deOrcamento: (Long) 
     var menu by rememberSaveable { mutableStateOf<Long?>(null) }
     var nova by rememberSaveable { mutableStateOf(false) }
     var excluir by remember { mutableStateOf<Long?>(null) }
-    val aoNova = { if (orcamentos.isEmpty()) abrir(-1) else nova = true }
+    // o toque espera os orçamentos carregarem: só então dá para saber se há o que oferecer
+    val aoNova = { nova = true }
+    LaunchedEffect(nova, salvos) { if (nova && salvos?.isEmpty() == true) { nova = false; abrir(-1) } }
     OdTelaApp("Ordens de serviço", aoVoltar = aoVoltar, toasts = toasts, acoes = { OdBotaoIcone(OdIcones.Somar, "Nova ordem de serviço", aoNova) }) { padding ->
         OdColuna(padding) {
             val lista = itens ?: return@OdColuna
@@ -98,7 +101,7 @@ fun TelaOrdens(aoVoltar: () -> Unit, abrir: (Long) -> Unit, deOrcamento: (Long) 
             }
         }
     }
-    if (nova) OdFolhaInferior({ nova = false }, "Nova ordem de serviço") {
+    if (nova && orcamentos.isNotEmpty()) OdFolhaInferior({ nova = false }, "Nova ordem de serviço") {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(OdEspacos.e2)) {
             OdBotao("Em branco", { nova = false; abrir(-1) }, Modifier.fillMaxWidth(), icone = Icones.Editar)
             OdGrupoConfig("Ou a partir de um orçamento") {
