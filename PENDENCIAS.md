@@ -8,6 +8,7 @@ Itens adiados e ideias para depois.
 - Ícones de formato do Peso de metal (`res/drawable/ic_formato_*.xml`): anotados em `OpenDesign/PENDENCIAS.md`.
 - Ícones de traço que o app desenhou no estilo Tabler (`ui/Icones.kt`): documento, recibo, triângulo, peso, régua, pessoa, empresa, compartilhar, salvar, editar, buscar, setas, assinatura, imagem, exportar, importar, calendário, pasta, livro, formas, ordem de serviço, QR Code e bandeira.
 - Linha com caixa de marcar (`ui/Componentes.kt`, `LinhaMarcavel`): usada nas etapas da ordem de serviço e nas escolhas de várias peças ou itens. O Open Design só tem linha com interruptor e linha de opção única.
+- Par de botões que empilha em tela estreita ou com letra grande (`ui/Componentes.kt`, `LinhaBotoes`).
 
 ## Para conferir
 

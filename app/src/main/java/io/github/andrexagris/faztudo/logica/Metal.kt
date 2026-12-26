@@ -192,7 +192,6 @@ data class Forma(
 
     companion object {
         val tipos = listOf("retangulo" to "Retângulo", "circulo" to "Círculo", "tubo" to "Tubo", "triangulo" to "Triângulo")
-        fun nomeTipo(t: String) = tipos.firstOrNull { it.first == t }?.second ?: t
         fun nomesMedidas(t: String): Pair<String, String?> = when (t) {
             "retangulo" -> "Largura" to "Altura"
             "circulo" -> "Diâmetro" to null
@@ -306,9 +305,6 @@ object Metal {
 
     /** kg/m a partir da área em mm² e da densidade em kg/m³ (1 mm² × 1 m = 1e-6 m³). */
     fun kgPorMetro(areaMm2: Double, densidade: Double) = areaMm2 * densidade / 1_000_000
-
-    /** kg/m de catálogo (aço) ajustado para outro material pela razão das densidades. */
-    fun kgPorMetroCatalogo(kgAco: Double, densidade: Double) = kgAco * densidade / DENSIDADE_ACO
 
     fun total(pecas: List<Peca>) = pecas.sumOf { it.subtotal }
 

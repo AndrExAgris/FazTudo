@@ -51,13 +51,6 @@ object Formatos {
     fun data(dia: LocalDate): String = dia.format(formatoData)
     fun data(epochDay: Long): String = data(LocalDate.ofEpochDay(epochDay))
 
-    /** Lê "dd/mm/aaaa"; null se inválida. */
-    fun lerData(texto: String): LocalDate? = try {
-        LocalDate.parse(texto.trim(), formatoData)
-    } catch (e: Exception) {
-        null
-    }
-
     /**
      * Lê um número digitado no padrão brasileiro ou com ponto decimal: "1.234,56", "1234,56", "1234.56", "0,5".
      * Regra: havendo vírgula, ela é a decimal e os pontos são de milhar; sem vírgula, um único ponto seguido de

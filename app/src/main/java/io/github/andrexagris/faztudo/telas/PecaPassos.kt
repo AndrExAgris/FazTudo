@@ -413,7 +413,7 @@ private fun PassoMaterial(
         }
         // Sem correspondente, as medidas da bitola vão para a medida livre, para não se perderem.
         val perdeu = antiga != null && nova == null && antiga.medidas.isNotEmpty()
-        mudar(r.copy(material = m, bitola = nova?.nome, livre = r.livre || perdeu, medidas = if (perdeu) antiga!!.medidas else r.medidas))
+        mudar(r.copy(material = m, bitola = nova?.nome, livre = r.livre || perdeu, medidas = if (perdeu) antiga.medidas else r.medidas))
     }
     @Composable fun linha(m: Material) = OdLinhaOpcao(m.nome, r.material == m.id, { escolher(m.id) }, descricao = "${Formatos.milhares(m.densidade.toLong())} kg/m³")
     OdGrupoConfig(if (perfil != null) "Comuns em ${perfil.nome.lowercase()}" else null) { comuns.forEach { linha(it) } }

@@ -77,7 +77,7 @@ O Faz Tudo reúne cinco ferramentas offline para autônomos, serralheiros, marce
 - Calculadoras mostram o passo a passo: fórmula, valores substituídos e resultado.
 - PDFs com o PdfDocument nativo do Android, sem biblioteca externa, compartilhados pela folha de compartilhar do Android.
 
-**Tela inicial:** dois grupos de cartões grandes, **Documentos** (Orçamento, Recibo) e **Cálculos** (Triângulo retângulo, Peso de metal, Conversor), mais Configurações e Sobre.
+**Tela inicial:** dois grupos de cartões grandes, **Documentos** (Orçamento, Recibo, Ordem de serviço, Cobrança Pix) e **Cálculos** (Triângulo retângulo, Peso de metal, Conversor), com Sobre no fim e Configurações só no topo.
 
 ### Cadastros compartilhados (opcionais)
 
@@ -140,7 +140,7 @@ O Faz Tudo reúne cinco ferramentas offline para autônomos, serralheiros, marce
 
 - Fundo: cinza neutro, cinza azulado ou OLED.
 - Unidade padrão das calculadoras e formato padrão do recibo.
-- Backup: exportar e importar todos os dados (emissores, clientes, orçamentos, recibos, perfis customizados) num arquivo.
+- Backup: exportar e importar todos os dados (cadastros, orçamentos com fotos, recibos, ordens de serviço, perfis customizados e lista de peças) num arquivo .zip; os .json até a 0.2.1 continuam abrindo.
 
 ### Testes obrigatórios
 

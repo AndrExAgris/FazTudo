@@ -8,8 +8,8 @@ import io.github.andrexagris.faztudo.logica.Orcamento
 
 /**
  * PDF A4 do orçamento: logo no canto superior esquerdo, dados do emissor ao lado, título e datas à direita, cliente,
- * tabelas por categoria com subtotal, quadro de totais, sinal e parcelas, condições, observações e fotos. Em várias páginas, repete o cabeçalho
- * da tabela e numera as páginas.
+ * tabelas por categoria com subtotal, quadro de totais, sinal e parcelas, condições, observações e fotos. Em várias
+ * páginas, repete o cabeçalho da tabela e numera as páginas.
  */
 class PdfOrcamento(m: Medidor) : FolhaA4(m) {
     // Colunas: descrição | qtd. | un. | valor unit. | total
